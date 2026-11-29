@@ -1,0 +1,89 @@
+VNA_state_enable_have_marana = {
+	OR = {
+		state = 569
+		state = 587
+		state = 590
+		state = 591
+		state = 604
+		state = 613
+		state = 630
+		state = 635
+		state = 648
+		state = 660
+	}
+}
+
+VNA_is_not_solving_marana = {
+	custom_trigger_tooltip = {
+		tooltip = VNA_is_not_solving_marana_tooltip
+		NOT = {
+			has_decision = VNA_solve_marana_state_569
+			has_decision = VNA_solve_marana_state_587
+			has_decision = VNA_solve_marana_state_590
+			has_decision = VNA_solve_marana_state_591
+			has_decision = VNA_solve_marana_state_604
+			has_decision = VNA_solve_marana_state_613
+			has_decision = VNA_solve_marana_state_630
+			has_decision = VNA_solve_marana_state_635
+			has_decision = VNA_solve_marana_state_648
+			has_decision = VNA_solve_marana_state_660
+		}
+	}
+}
+
+VNA_has_no_marana = {
+	custom_trigger_tooltip = {
+		tooltip = VNA_has_no_marana_tooltip
+		NOT = {
+			any_state = {
+				VNA_state_enable_have_marana = yes
+				has_dynamic_modifier = { modifier = VNA_Marana_state_dynamic_modifier }
+			}
+		}
+	}
+}
+
+VNA_all_state_once_have_marana = {
+	custom_trigger_tooltip = {
+		tooltip = VNA_has_no_marana_tooltip # 隐藏的effect，tooltip可忽略
+		NOT = {
+			any_state = {
+				VNA_state_enable_have_marana = yes
+				NOT = { has_state_flag = VNA_state_once_has_marana }
+			}
+		}
+	}
+}
+
+VNA_is_independent = {
+	custom_trigger_tooltip = {
+		tooltip = VNA_is_independent_tooltip
+		NOT = {
+			OR = {
+				is_puppet_of = SUM
+				has_autonomy_state = auto_SUM_New_Sumeru
+			}
+		}
+	}
+}
+
+VNA_political_thoughts_akademiya_enough = {
+	custom_trigger_tooltip = {
+		tooltip = VNA_political_thoughts_akademiya_enough_tooltip
+		check_variable = { VNA_political_thoughts_akademiya = 50 compare = greater_than_or_equals }
+	}
+}
+
+VNA_political_thoughts_aranism_enough = {
+	custom_trigger_tooltip = {
+		tooltip = VNA_political_thoughts_aranism_enough_tooltip
+		check_variable = { VNA_political_thoughts_aranism = 50 compare = greater_than_or_equals }
+	}
+}
+
+VNA_unit_not_greater_than_limit = {
+	custom_trigger_tooltip = {
+		tooltip = VNA_unit_not_greater_than_limit_tooltip
+		check_variable = { num_divisions = VNA_max_division compare = less_than_or_equals }
+	}
+}

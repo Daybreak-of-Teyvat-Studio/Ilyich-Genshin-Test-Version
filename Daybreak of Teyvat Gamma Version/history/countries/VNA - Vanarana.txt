@@ -1,0 +1,159 @@
+capital = 613
+
+add_ideas = {
+	#民族精神
+	Daybreak_of_Teyvat
+	VNA_Mahavanaranapna
+	VNA_Bad_Politics
+	VNA_Dendro_Archon_Familiar
+	VNA_Idea_political_thoughts_akademiya_20
+	#国家复兴状态
+	DOT_Government_Industry1
+	DOT_Government_Agri3
+	DOT_Government_Army2
+	DOT_Government_research2
+	DOT_Government_Control4
+	DOT_SUMGovernment_Size2
+	#国家发展政策
+	Grass_and_Wisdom
+	#法案
+	VNA_Unique_Economy
+	limited_conscription
+	VNA_Unique_Trade
+}
+########################### 死域初始修正 ##########################
+
+add_dynamic_modifier = {
+	modifier = VNA_Marana_dynamic_modifier
+}
+# VNA_Marana_dynamic_modifier初始修正值
+
+set_variable = { VNA_Marana_dynamic_modifier_stability_weekly = -0.005 }
+set_variable = { VNA_Marana_dynamic_modifier_conscription = -0.005 }
+set_variable = { VNA_Marana_dynamic_modifier_industrial_capacity_factory = -0.2 }
+set_variable = { VNA_Marana_dynamic_modifier_production_factory_efficiency_gain_factor = -0.2 }
+set_variable = { VNA_Marana_dynamic_modifier_production_factory_max_efficiency_factor = -0.3 }
+# 政治思潮
+set_variable = { VNA_political_thoughts_akademiya = 30 }
+set_variable = { VNA_political_thoughts_aranism = -30 }
+set_variable = { VNA_political_thoughts_nahida = -10 }
+set_variable = { VNA_political_thoughts_dream = 10 }
+set_variable = { VNA_political_thoughts_unit = 1.3 } # 政治思潮变化时，指针的移动像素数
+set_variable = { VNA_political_thoughts_needle_x_origin = 230 }
+set_variable = { VNA_political_thoughts_needle_y_origin = 208 }
+set_variable = { VNA_political_thoughts_needle_x = 194 } # 230 - 1.2 * 30
+set_variable = { VNA_political_thoughts_needle_y = 220 } # 208 + 1.2 * 10
+set_variable = { VNA_default_unit_limit = 30 }
+set_variable = { VNA_sell_weapon_num = 500 }
+set_variable = { VNA_sell_weapon_gain_mora = 10 }
+set_variable = { VNA_sell_weapon_punish_mora = 50 }
+
+every_owned_state = {
+	limit = {
+		state = 660
+	}
+	add_dynamic_modifier = {
+		modifier = VNA_Marana_state_dynamic_modifier
+	}
+	set_state_flag = VNA_state_once_has_marana
+}
+
+set_country_flag = VNA_enable_marana_worsen
+
+country_event = {
+	id = VNA.1
+	days = 20
+	random_days = 3
+}
+
+set_variable = { VNA_solve_marana_cost = 100 } # 消除一个省份无留陀的花费
+set_variable = { VNA_days_remove_solve_marana = 80 } # 消除一个省份无留陀的天数
+########################### 意识形态 ##############################
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	neutrality = 65
+	communism = 0
+	democratic = 0
+	fascism = 5
+	genshin = 30
+}
+########################### 领导人 ##############################
+# 中立温和主义
+
+recruit_character = VNA_Araja
+recruit_character = VNA_Aranara_Communism
+recruit_character = VNA_Aranara_Aramuhukunda
+recruit_character = VNA_Aramuhukunda
+recruit_character = VNA_Arakunti
+recruit_character = VNA_Arana
+recruit_character = VNA_Arana_plus
+recruit_character = VNA_Arama
+recruit_character = VNA_Council
+recruit_character = VNA_Aranakin
+recruit_character = VNA_Aranakula
+recruit_character = VNA_Arapandu
+recruit_character = VNA_Aramani
+recruit_character = VNA_Arapacati
+recruit_character = VNA_Narana
+recruit_character = VNA_Arabalika
+recruit_character = VNA_Aragaru
+recruit_character = VNA_Aranaga
+recruit_character = VNA_Ararycan
+recruit_character = VNA_Nahida
+recruit_character = VNA_Alhatham
+recruit_character = VNA_Cyno
+recruit_character = VNA_Faruzan
+recruit_character = VNA_Layla
+recruit_character = VNA_Dehya
+recruit_character = VNA_Tighnari
+recruit_character = VNA_Collei
+recruit_character = VNA_Dori
+recruit_character = VNA_Candace
+recruit_character = VNA_Nilou
+recruit_character = VNA_Wanderer
+recruit_character = VNA_Cavy
+recruit_character = VNA_Nefer
+recruit_character = VNA_Sethos
+
+set_country_flag = VNA_Arana_available #  开局启用兰拉娜
+
+
+#####通用#######
+
+set_research_slots = 3
+set_war_support = 0.5
+set_convoys = 0
+set_stability = 0.5
+add_command_power = 20
+starting_train_buffer = 5
+oob = "VNA_1936"
+set_naval_oob = "VNA_1936_naval"
+set_air_oob = "VNA_1936_air"
+
+set_technology = {
+	#一般科技
+	infantry_weapons = 1  motorised_infantry = 1  basic_train = 1
+	tech_support = 1  tech_engineers = 1  tech_recon = 1
+	gw_artillery = 1  interwar_antiair = 1  interwar_antitank = 1
+	electronic_mechanical_engineering = 1  fuel_silos = 1
+	#简化科技
+	early_submarine = 1  early_destroyer = 1  early_light_cruiser = 1
+	early_heavy_cruiser = 1  early_battleship = 1  early_battlecruiser = 1   early_carrier = 1
+	transport = 1  gwtank = 1  basic_light_tank = 1  basic_heavy_tank = 1
+	#改装科技
+	early_ship_hull_light = 1  early_ship_hull_submarine = 1  early_ship_hull_cruiser = 1
+	basic_battery = 1  basic_light_battery = 1 basic_heavy_battery = 1 basic_torpedo = 1
+	gwtank_chassis = 1
+	iw_small_airframe = 1 aa_lmg = 1 engines_1 = 1
+	#特殊科技
+	Ilyich_Ruin_tech = 1
+	SUM_tech = 1
+}
+
