@@ -7,3 +7,4 @@
 - [改地块归属须先获批](gamma-map-change-approval.md) — 目标必须用户点名，"地理更合理"不可自行推断
 - [回复简洁不追问](user-reply-concise.md) — 回复简洁、命令无歧义；不反复追问状态（有问题用户会主动说）；skill 同
 - [改 mod 必须双副本同改](mod-dual-copy-rule.md) — 仓库+本地部署（Documents\...\mod\Daybreak of Teyvat Gamma Version）两个路径同时写，改完核对一致
+- [兰那罗人称一律它/it](aranara-pronoun.md) — 兰那罗非人类用「它/it」，那菈才用他/她；适用一切本地化文案（用户钦定）
