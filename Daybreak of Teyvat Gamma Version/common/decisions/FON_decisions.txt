@@ -200,6 +200,312 @@ FON_debug_decision_categories = {
 
 #内战后恢复决议
 FON_after_civil_war_recovery_decision_categories = {
+	#恢复地方行政：政治点换民用工厂
+	FON_cw_recovery_local_admin = {
+		icon = GFX_DOT_Decision_Icon_01
+		allowed = {
+			always = yes
+		}
+		visible = {
+			has_country_flag = FON_after_civil_war_recovery_begins_flag
+		}
+		available = {
+			any_owned_state = {
+				NOT = { is_core_of = ROOT }
+				free_building_slots = {
+					building = industrial_complex
+					size > 2
+				}
+			}
+		}
+		fire_only_once = no
+		cost = 40
+		days_remove = 30
+		days_re_enable = 20
+		complete_effect = {
+		}
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+					free_building_slots = {
+						building = industrial_complex
+						size > 2
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+					free_building_slots = {
+						building = industrial_complex
+						size > 2
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_manpower = 2000
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	#以工代赈：消费品系数换基础设施与人力
+	FON_cw_recovery_public_works = {
+		icon = GFX_DOT_Decision_Icon_02
+		allowed = {
+			always = yes
+		}
+		visible = {
+			has_country_flag = FON_after_civil_war_recovery_begins_flag
+		}
+		available = {
+			any_owned_state = {
+				NOT = { is_core_of = ROOT }
+				infrastructure < 5
+			}
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 30
+		days_re_enable = 15
+		modifier = {
+			consumer_goods_factor = 0.05
+		}
+		complete_effect = {
+		}
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+					infrastructure < 5
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+					infrastructure < 5
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+					infrastructure < 5
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_manpower = 3000
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	#秩序重建：消费品系数换稳定、战支、政治点与人力
+	FON_cw_recovery_order = {
+		icon = GFX_DOT_Decision_Icon_03
+		allowed = {
+			always = yes
+		}
+		visible = {
+			has_country_flag = FON_after_civil_war_recovery_begins_flag
+		}
+		available = {
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 25
+		days_re_enable = 25
+		modifier = {
+			consumer_goods_factor = 0.04
+		}
+		complete_effect = {
+		}
+		remove_effect = {
+			add_stability = 0.1
+			add_war_support = 0.12
+			add_political_power = 100
+			add_manpower = 30000
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	#退伍安置：政治点换人力与军用工厂
+	FON_cw_recovery_veterans = {
+		icon = GFX_DOT_Decision_Icon_01
+		allowed = {
+			always = yes
+		}
+		visible = {
+			has_country_flag = FON_after_civil_war_recovery_begins_flag
+		}
+		available = {
+			any_owned_state = {
+				NOT = { is_core_of = ROOT }
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+				}
+			}
+		}
+		fire_only_once = no
+		cost = 25
+		days_remove = 15
+		days_re_enable = 10
+		complete_effect = {
+		}
+		remove_effect = {
+			add_manpower = 8000
+			random_owned_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+					}
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	#清剿抵抗组织：政治点换抵抗度下降
+	FON_cw_recovery_suppress = {
+		icon = GFX_DOT_Decision_Icon_02
+		allowed = {
+			always = yes
+		}
+		visible = {
+			has_country_flag = FON_after_civil_war_recovery_begins_flag
+		}
+		available = {
+			any_controlled_state = {
+				NOT = { is_core_of = ROOT }
+				has_resistance = yes
+			}
+		}
+		fire_only_once = no
+		cost = 30
+		days_remove = 25
+		days_re_enable = 15
+		complete_effect = {
+		}
+		remove_effect = {
+			random_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+					has_resistance = yes
+				}
+				add_resistance = -20
+			}
+			random_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+					has_resistance = yes
+				}
+				add_resistance = -20
+			}
+			random_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+					has_resistance = yes
+				}
+				add_resistance = -20
+			}
+			random_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+					has_resistance = yes
+				}
+				add_resistance = -20
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	#战后安抚：消费品系数换顺从度上升
+	FON_cw_recovery_appease = {
+		icon = GFX_DOT_Decision_Icon_03
+		allowed = {
+			always = yes
+		}
+		visible = {
+			has_country_flag = FON_after_civil_war_recovery_begins_flag
+		}
+		available = {
+			any_controlled_state = {
+				NOT = { is_core_of = ROOT }
+			}
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 30
+		days_re_enable = 20
+		modifier = {
+			consumer_goods_factor = 0.05
+		}
+		complete_effect = {
+		}
+		remove_effect = {
+			random_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+				}
+				add_compliance = 10
+			}
+			random_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+				}
+				add_compliance = 10
+			}
+			random_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+				}
+				add_compliance = 10
+			}
+			random_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+				}
+				add_compliance = 10
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
 }
 
 
