@@ -61,8 +61,10 @@ country_event = {
 	option = {
 		name = VNA.2.1
 		custom_effect_tooltip = available_political_advisor
-        show_ideas_tooltip = VNA_Aramuhukunda
-		set_country_flag = VNA_Aramuhukunda_available
+		show_ideas_tooltip = VNA_Aramuhukunda
+		hidden_effect = {
+			set_country_flag = VNA_Aramuhukunda_available
+		}
 	}
 }
 
@@ -82,34 +84,15 @@ country_event = {
 	option = {
 		name = VNA.3.1
 		custom_effect_tooltip = remove_political_advisor
-        show_ideas_tooltip = VNA_Arana
-		clr_country_flag = VNA_Arana_available
+		show_ideas_tooltip = VNA_Arana
 		hidden_effect = {
-			retire_ideology_leader = genshin
-			if = {
-				limit = {
-					NOT = { has_country_flag = VNA_unlock_Arama }
-				}
-				add_country_leader_role = {
-					character = VNA_Council
-					promote_leader = yes
-					country_leader = {
-						desc = "VNA_Council_desc"
-						expire = "1999.1.1"
-						ideology = wisdom
-						traits = {
-						}
-					}
-				}
-			}
+			clr_country_flag = VNA_Arana_available
+			deactivate_advisor = VNA_Arana
 			country_event = {
 				id = VNA.4
-				days = 360
+				days = 3 # TODO
 			}
 		}
-	}
-	option = {
-		name = VNA.3.2
 	}
 }
 
@@ -130,9 +113,13 @@ country_event = {
 		name = VNA.4.1
 		custom_effect_tooltip = available_political_advisor
 		show_ideas_tooltip = VNA_Arana
-		set_country_flag = VNA_Arana_available
-		
-		recruit_character = VNA_Narana
+		custom_effect_tooltip = generic_skip_one_line_tt
+		show_unit_leaders_tooltip = VNA_Arana
+		show_unit_leaders_tooltip = VNA_Narana
+		hidden_effect = {
+			set_country_flag = VNA_Arana_available
+			set_country_flag = VNA_Narana_available
+		}
 	}
 }
 
