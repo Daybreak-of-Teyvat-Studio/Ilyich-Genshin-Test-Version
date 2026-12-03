@@ -2,12 +2,6 @@ VNA_political_thoughts_decision_categories = {
 	# TODO: 改为事件选择
 	VNA_political_thoughts_decision_akademiya_10 = {
 		icon = infiltrate_state
-		visible = {
-			NOT = {
-				has_completed_focus = VNA_Focus_Akademiya
-				has_completed_focus = VNA_Focus_Aranism
-			}
-		}
 		cost = 40
 		days_remove = 50
 		remove_effect = {
@@ -20,12 +14,6 @@ VNA_political_thoughts_decision_categories = {
 
 	VNA_political_thoughts_decision_aranism_10 = {
 		icon = infiltrate_state
-		visible = {
-			NOT = {
-				has_completed_focus = VNA_Focus_Akademiya
-				has_completed_focus = VNA_Focus_Aranism
-			}
-		}
 		cost = 40
 		days_remove = 50
 		remove_effect = {
@@ -33,66 +21,6 @@ VNA_political_thoughts_decision_categories = {
 				VNA_political_thoughts_akademiya_effect_n10 = yes
 			}
 			custom_effect_tooltip = VNA_political_thoughts_akademiya_effect_n10_tt
-		}
-	}
-
-	# VNA_political_thoughts_decision_nahida_10 = {
-	# 	icon = infiltrate_state
-	# 	visible = {
-	# 		NOT = {
-	# 			has_completed_focus = VNA_Focus_Aranism
-	# 		}
-	# 	}
-	# 	cost = 40
-	# 	days_remove = 50
-	# 	remove_effect = {
-	# 		VNA_political_thoughts_nahida_effect_10 = yes
-	# 		custom_effect_tooltip = VNA_political_thoughts_nahida_effect_10_tt
-	# 	}
-	# }
-
-	# VNA_political_thoughts_decision_dream_10 = {
-	# 	icon = infiltrate_state
-	# 	visible = {
-	# 		NOT = {
-	# 			has_completed_focus = VNA_Focus_Aranism
-	# 		}
-	# 	}
-	# 	cost = 40
-	# 	days_remove = 50
-	# 	remove_effect = {
-	# 		VNA_political_thoughts_nahida_effect_n10 = yes
-	# 		custom_effect_tooltip = VNA_political_thoughts_nahida_effect_n10_tt
-	# 	}
-	# }
-
-	VNA_political_thoughts_decision_task_unit_limit = {
-		icon = infiltrate_state
-		activation = {
-			has_country_flag = VNA_flag_running_task_unit_limit
-		}
-		available = {
-			VNA_unit_not_greater_than_limit = yes
-		}
-		is_good = no
-		selectable_mission = no
-		days_mission_timeout = 30
-		timeout_effect = {
-			SUM = {
-				create_wargoal = {
-					type = annex_everything
-					target = VNA
-				}
-			}
-			hidden_effect = {
-				clr_country_flag = VNA_flag_running_task_unit_limit
-				set_country_flag = VNA_flag_fail_task_unit_limit
-			}
-		}
-		complete_effect = {
-			hidden_effect = {
-				clr_country_flag = VNA_flag_running_task_unit_limit
-			}
 		}
 	}
 }
@@ -309,60 +237,6 @@ VNA_solve_marana_decision_categories = {
 			660 = { remove_dynamic_modifier = { modifier = VNA_Marana_state_dynamic_modifier } }
 			VNA_Marana_ease = yes
 			custom_effect_tooltip = VNA_Marana_ease_tooltip
-		}
-	}
-}
-
-VNA_akademiya_support_decision_categories = {
-	VNA_akademiya_support_return_cic = {
-		visible = {
-			has_autonomy_state = auto_SUM_forecast_state
-		}
-		available = {
-			compare_autonomy_state < auto_SUM_New_Sumeru
-		}
-		cost = 60
-		days_remove = 50
-		days_re_enable = 80
-		modifier = {
-			cic_to_overlord_factor = -0.5
-		}
-		# 用于刷新工厂数，让cic_to_overlord_factor及时生效
-		complete_effect = {
-			add_offsite_building = { type = industrial_complex level = 1 }
-		}
-		remove_effect = {
-			add_offsite_building = { type = industrial_complex level = -1 }
-		}
-	}
-
-	VNA_akademiya_support_return_cic2 = {
-		visible = {
-			has_autonomy_state = auto_SUM_forecast_worker_state
-		}
-		available = {
-			compare_autonomy_state < auto_SUM_New_Sumeru
-		}
-		cost = 60
-		days_remove = 50
-		days_re_enable = 80
-		modifier = {
-			cic_to_overlord_factor = -0.2
-		}
-		# 用于刷新工厂数，让cic_to_overlord_factor及时生效
-		complete_effect = {
-			add_offsite_building = { type = industrial_complex level = 1 }
-		}
-		remove_effect = {
-			add_offsite_building = { type = industrial_complex level = -1 }
-		}
-	}
-
-	VNA_akademiya_support_of_kshahrewar = {
-		cost = 50
-		days_remove = 30
-		modifier = {
-			production_speed_buildings_factor = 0.2
 		}
 	}
 }
