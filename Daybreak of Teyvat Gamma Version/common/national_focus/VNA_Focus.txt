@@ -323,4 +323,158 @@ focus_tree = {
             }
         }
     }
+
+    # ==========================================================================
+    # 政治路线统一入口（独立树，前置：森林会记住一切）
+    # ==========================================================================
+
+    # 山雨欲来
+    focus = {
+        id = VNA_Focus_Before_The_Rain
+        icon = GFX_focus_VNA_Focus_Before_The_Rain
+        allow_branch = {
+            is_debug = yes
+        }
+        available = {
+            OR = {
+                has_completed_focus = VNA_The_Forest_Will_Remember
+                is_debug = yes
+            }
+        }
+        cost = 5
+        x = 28
+        y = 0
+        completion_reward = {
+            add_political_power = 60
+            unlock_decision_category_tooltip = VNA_political_thoughts_decision_categories
+            hidden_effect = {
+                set_country_flag = VNA_political_thoughts_unlocked
+                VNA_political_thoughts_refresh_ideas = yes
+                country_event = {
+                    id = VNA.5
+                    days = 3
+                }
+            }
+        }
+    }
+
+    # 路线一：服从教令院
+    focus = {
+        id = VNA_Focus_Obey_Akademiya
+        icon = GFX_focus_VNA_Focus_Obey_Akademiya
+        prerequisite = { focus = VNA_Focus_Before_The_Rain }
+        mutually_exclusive = {
+            focus = VNA_Focus_Support_Lord_of_Verdure
+            focus = VNA_Focus_Dream_of_Vasara_Tree
+            focus = VNA_Focus_Awakening_Great_Dream
+        }
+        available = {
+            VNA_political_thoughts_akademiya_enough = yes
+        }
+        cost = 5
+        relative_position_id = VNA_Focus_Before_The_Rain
+        x = -12
+        y = 1
+        completion_reward = {
+            add_political_power = 50
+            set_politics = {
+                ruling_party = democratic
+                elections_allowed = no
+            }
+            add_popularity = {
+                ideology = democratic
+                popularity = 0.15
+            }
+        }
+    }
+
+    # 路线二：拥护草之王
+    focus = {
+        id = VNA_Focus_Support_Lord_of_Verdure
+        icon = GFX_focus_VNA_Focus_Support_Lord_of_Verdure
+        prerequisite = { focus = VNA_Focus_Before_The_Rain }
+        mutually_exclusive = {
+            focus = VNA_Focus_Obey_Akademiya
+            focus = VNA_Focus_Dream_of_Vasara_Tree
+            focus = VNA_Focus_Awakening_Great_Dream
+        }
+        available = {
+            VNA_political_thoughts_nahida_enough = yes
+        }
+        cost = 5
+        relative_position_id = VNA_Focus_Before_The_Rain
+        x = -4
+        y = 1
+        completion_reward = {
+            add_political_power = 50
+            set_politics = {
+                ruling_party = genshin
+                elections_allowed = no
+            }
+            add_popularity = {
+                ideology = genshin
+                popularity = 0.15
+            }
+        }
+    }
+
+    # 路线三：莎兰树之梦
+    focus = {
+        id = VNA_Focus_Dream_of_Vasara_Tree
+        icon = GFX_focus_VNA_Focus_Dream_of_Vasara_Tree
+        prerequisite = { focus = VNA_Focus_Before_The_Rain }
+        mutually_exclusive = {
+            focus = VNA_Focus_Obey_Akademiya
+            focus = VNA_Focus_Support_Lord_of_Verdure
+            focus = VNA_Focus_Awakening_Great_Dream
+        }
+        available = {
+            VNA_political_thoughts_dream_enough = yes
+        }
+        cost = 5
+        relative_position_id = VNA_Focus_Before_The_Rain
+        x = 4
+        y = 1
+        completion_reward = {
+            add_political_power = 50
+            set_politics = {
+                ruling_party = neutrality
+                elections_allowed = no
+            }
+            add_popularity = {
+                ideology = neutrality
+                popularity = 0.10
+            }
+        }
+    }
+
+    # 路线四：大梦谁先觉
+    focus = {
+        id = VNA_Focus_Awakening_Great_Dream
+        icon = GFX_focus_VNA_Focus_Awakening_Great_Dream
+        prerequisite = { focus = VNA_Focus_Before_The_Rain }
+        mutually_exclusive = {
+            focus = VNA_Focus_Obey_Akademiya
+            focus = VNA_Focus_Support_Lord_of_Verdure
+            focus = VNA_Focus_Dream_of_Vasara_Tree
+        }
+        available = {
+            VNA_political_thoughts_awakening_enough = yes
+        }
+        cost = 5
+        relative_position_id = VNA_Focus_Before_The_Rain
+        x = 12
+        y = 1
+        completion_reward = {
+            add_political_power = 50
+            set_politics = {
+                ruling_party = fascism
+                elections_allowed = no
+            }
+            add_popularity = {
+                ideology = fascism
+                popularity = 0.15
+            }
+        }
+    }
 }
