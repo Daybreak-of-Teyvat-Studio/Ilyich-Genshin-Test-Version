@@ -342,7 +342,7 @@ focus_tree = {
             }
         }
         cost = 5
-        x = 28
+        x = 34
         y = 0
         completion_reward = {
             add_political_power = 60
@@ -373,7 +373,7 @@ focus_tree = {
         }
         cost = 5
         relative_position_id = VNA_Focus_Before_The_Rain
-        x = -12
+        x = -18
         y = 1
         completion_reward = {
             add_political_power = 50
@@ -403,7 +403,7 @@ focus_tree = {
         }
         cost = 5
         relative_position_id = VNA_Focus_Before_The_Rain
-        x = -4
+        x = -6
         y = 1
         completion_reward = {
             add_political_power = 50
@@ -433,9 +433,19 @@ focus_tree = {
         }
         cost = 5
         relative_position_id = VNA_Focus_Before_The_Rain
-        x = 4
+        x = 6
         y = 1
         completion_reward = {
+            if = {
+                limit = { is_subject = yes }
+                overlord = {
+                    end_puppet = ROOT
+                }
+            }
+            if = {
+                limit = { is_in_faction = yes }
+                leave_faction = yes
+            }
             add_political_power = 50
             set_politics = {
                 ruling_party = neutrality
@@ -468,7 +478,7 @@ focus_tree = {
         }
         cost = 5
         relative_position_id = VNA_Focus_Before_The_Rain
-        x = 12
+        x = 18
         y = 1
         completion_reward = {
             add_political_power = 50
@@ -479,6 +489,472 @@ focus_tree = {
             add_popularity = {
                 ideology = fascism
                 popularity = 0.15
+            }
+        }
+    }
+
+    # ==========================================================================
+    # 路线三：莎兰树之梦（守梦大秘境线）
+    # ==========================================================================
+
+    # [1] 觉树之堂的记忆
+    focus = {
+        id = VNA_Focus_Concourses_Memory
+        icon = GFX_focus_VNA_Focus_Concourses_Memory
+        prerequisite = { focus = VNA_Focus_Dream_of_Vasara_Tree }
+        cost = 5
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = -2
+        y = 1
+        completion_reward = {
+            add_political_power = 30
+            custom_effect_tooltip = VNA_Focus_Concourses_Memory_tt
+            hidden_effect = {
+                set_variable = { VNA_dream_resonance_delta = 15 }
+                VNA_silapna_add_resonance = yes
+            }
+            if = {
+                limit = { has_completed_focus = VNA_Not_One_Less }
+                add_stability = 0.05
+                custom_effect_tooltip = VNA_Focus_Concourses_Memory_bonus_tt
+                hidden_effect = {
+                    set_variable = { VNA_dream_resonance_delta = 10 }
+                    VNA_silapna_add_resonance = yes
+                }
+            }
+        }
+    }
+
+    # [2] 古树长老议会
+    focus = {
+        id = VNA_Focus_Council_of_Ancient_Trees
+        icon = GFX_focus_VNA_Focus_Council_of_Ancient_Trees
+        prerequisite = { focus = VNA_Focus_Dream_of_Vasara_Tree }
+        cost = 5
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = 0
+        y = 1
+        completion_reward = {
+            if = {
+                limit = { has_idea = VNA_Bad_Politics }
+                swap_ideas = {
+                    remove_idea = VNA_Bad_Politics
+                    add_idea = VNA_Council_of_Ancient_Trees
+                }
+            }
+            else = {
+                add_ideas = VNA_Council_of_Ancient_Trees
+            }
+            add_popularity = {
+                ideology = neutrality
+                popularity = 0.08
+            }
+        }
+    }
+
+    # [3] 兰迦拉梨特遣队
+    focus = {
+        id = VNA_Focus_Arakalari_Task_Force
+        icon = GFX_focus_VNA_Focus_Arakalari_Task_Force
+        prerequisite = { focus = VNA_Focus_Dream_of_Vasara_Tree }
+        cost = 5
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = 2
+        y = 1
+        completion_reward = {
+            add_ideas = VNA_Arakalari_Task_Force
+            army_experience = 35
+            add_command_power = 25
+        }
+    }
+
+    # [4] 恒素果内循环
+    focus = {
+        id = VNA_Focus_Vasoma_Self_Cycle
+        icon = GFX_focus_VNA_Focus_Vasoma_Self_Cycle
+        prerequisite = { focus = VNA_Focus_Concourses_Memory }
+        cost = 10
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = -2
+        y = 2
+        completion_reward = {
+            if = {
+                limit = { has_idea = VNA_Unique_Economy }
+                swap_ideas = {
+                    remove_idea = VNA_Unique_Economy
+                    add_idea = VNA_Vasara_Dream_Economy
+                }
+            }
+            else = {
+                add_ideas = VNA_Vasara_Dream_Economy
+            }
+            if = {
+                limit = { has_idea = VNA_Unique_Trade }
+                swap_ideas = {
+                    remove_idea = VNA_Unique_Trade
+                    add_idea = VNA_Vasara_Dream_Trade
+                }
+            }
+            else = {
+                add_ideas = VNA_Vasara_Dream_Trade
+            }
+            random_owned_controlled_state = {
+                limit = { is_core_of = VNA }
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 2
+                    instant_build = yes
+                }
+            }
+            Agri_Up = yes
+        }
+    }
+
+    # [5] 沙恒共鸣
+    focus = {
+        id = VNA_Focus_Sarva_Resonance
+        icon = GFX_focus_VNA_Focus_Sarva_Resonance
+        prerequisite = { focus = VNA_Focus_Council_of_Ancient_Trees }
+        cost = 5
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = 0
+        y = 2
+        completion_reward = {
+            custom_effect_tooltip = VNA_Focus_Sarva_Resonance_tt
+            hidden_effect = {
+                add_to_variable = { VNA_dream_resonance_monthly_gain = 3 }
+                set_variable = { VNA_dream_resonance_delta = 15 }
+                VNA_silapna_add_resonance = yes
+            }
+            add_stability = 0.05
+        }
+    }
+
+    # [6] 源之歌的回响
+    focus = {
+        id = VNA_Focus_Echo_of_Sourcesong
+        icon = GFX_focus_VNA_Focus_Echo_of_Sourcesong
+        prerequisite = { focus = VNA_Focus_Arakalari_Task_Force }
+        cost = 10
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = 2
+        y = 2
+        completion_reward = {
+            add_ideas = VNA_Echo_of_Sourcesong
+            add_research_slot = 1
+            Research_Up = yes
+        }
+    }
+
+    # [7] 梦中苗圃繁育
+    focus = {
+        id = VNA_Focus_Dream_Nursery_Bloom
+        icon = GFX_focus_VNA_Focus_Dream_Nursery_Bloom
+        prerequisite = { focus = VNA_Focus_Vasoma_Self_Cycle }
+        cost = 5
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = -2
+        y = 3
+        completion_reward = {
+            613 = {
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            635 = {
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            630 = {
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+        }
+    }
+
+    # [8] 梦境深蕴
+    focus = {
+        id = VNA_Focus_Deepened_Dream
+        icon = GFX_focus_VNA_Focus_Deepened_Dream
+        prerequisite = { focus = VNA_Focus_Sarva_Resonance }
+        cost = 5
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = 0
+        y = 3
+        completion_reward = {
+            custom_effect_tooltip = VNA_Focus_Deepened_Dream_tt
+            hidden_effect = {
+                add_to_variable = { VNA_daylight_resonance_monthly_cost = -2 }
+                clamp_variable = { var = VNA_daylight_resonance_monthly_cost min = 4 }
+                add_to_variable = { VNA_dream_resonance_max = 20 }
+            }
+            random_owned_controlled_state = {
+                limit = { is_core_of = VNA }
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = {
+                    type = arms_factory
+                    level = 2
+                    instant_build = yes
+                }
+            }
+        }
+    }
+
+    # [9] 逆向遗迹武装
+    focus = {
+        id = VNA_Focus_Reverse_Ruin_Armaments
+        icon = GFX_focus_VNA_Focus_Reverse_Ruin_Armaments
+        prerequisite = { focus = VNA_Focus_Echo_of_Sourcesong }
+        cost = 10
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = 2
+        y = 3
+        completion_reward = {
+            add_ideas = VNA_Reverse_Ruin_Armaments
+            random_owned_controlled_state = {
+                limit = { is_core_of = VNA }
+                add_extra_state_shared_building_slots = 3
+                add_building_construction = {
+                    type = arms_factory
+                    level = 3
+                    instant_build = yes
+                }
+            }
+            add_tech_bonus = {
+                name = VNA_Focus_Reverse_Ruin_Armaments
+                bonus = 1.0
+                uses = 2
+                category = infantry_weapons
+                category = artillery
+                category = armor
+            }
+            Army_Up = yes
+        }
+    }
+
+    # [10] 白昼护林号角
+    focus = {
+        id = VNA_Focus_Daylight_Horn_of_Forest
+        icon = GFX_focus_VNA_Focus_Daylight_Horn_of_Forest
+        prerequisite = { focus = VNA_Focus_Dream_Nursery_Bloom }
+        prerequisite = { focus = VNA_Focus_Deepened_Dream }
+        cost = 5
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = -1
+        y = 4
+        completion_reward = {
+            custom_effect_tooltip = VNA_Focus_Daylight_Horn_of_Forest_tt
+            hidden_effect = {
+                every_state = {
+                    limit = {
+                        VNA_is_sumeru_rainforest_state = yes
+                        NOT = { is_core_of = VNA }
+                    }
+                    add_claim_by = VNA
+                }
+                every_other_country = {
+                    limit = {
+                        NOT = { is_in_faction_with = VNA }
+                        NOT = { is_subject_of = VNA }
+                        any_controlled_state = {
+                            VNA_is_sumeru_rainforest_state = yes
+                        }
+                    }
+                    VNA = {
+                        create_wargoal = {
+                            type = annex_everything
+                            target = PREV
+                        }
+                    }
+                }
+                set_variable = { VNA_dream_resonance_delta = 20 }
+                VNA_silapna_add_resonance = yes
+            }
+            army_experience = 25
+            air_experience = 25
+        }
+    }
+
+    # [11] 梦境结界 · 林疆固守
+    focus = {
+        id = VNA_Focus_Dream_Ward_Bastion
+        icon = GFX_focus_VNA_Focus_Dream_Ward_Bastion
+        prerequisite = { focus = VNA_Focus_Deepened_Dream }
+        prerequisite = { focus = VNA_Focus_Reverse_Ruin_Armaments }
+        cost = 5
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = 1
+        y = 4
+        completion_reward = {
+            add_ideas = VNA_Dream_Ward_Bastion
+            604 = {
+                if = {
+                    limit = { is_controlled_by = VNA }
+                    add_building_construction = {
+                        type = bunker
+                        level = 2
+                        instant_build = yes
+                        province = {
+                            all_provinces = yes
+                            limit_to_border = yes
+                        }
+                    }
+                }
+            }
+            660 = {
+                if = {
+                    limit = { is_controlled_by = VNA }
+                    add_building_construction = {
+                        type = bunker
+                        level = 2
+                        instant_build = yes
+                        province = {
+                            all_provinces = yes
+                            limit_to_border = yes
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    # [12] 永恒梦境大秘境
+    focus = {
+        id = VNA_Focus_Eternal_Dream_Sanctuary
+        icon = GFX_focus_VNA_Focus_Eternal_Dream_Sanctuary
+        prerequisite = { focus = VNA_Focus_Daylight_Horn_of_Forest }
+        prerequisite = { focus = VNA_Focus_Dream_Ward_Bastion }
+        available = {
+            OR = {
+                VNA_controls_sumeru_rainforest_hubs = yes
+                is_debug = yes
+            }
+        }
+        cost = 10
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = 0
+        y = 5
+        completion_reward = {
+            custom_effect_tooltip = VNA_Focus_Eternal_Dream_Sanctuary_tt
+            hidden_effect = {
+                every_state = {
+                    limit = {
+                        VNA_is_sumeru_rainforest_state = yes
+                        NOT = { is_core_of = VNA }
+                    }
+                    add_core_of = VNA
+                }
+                every_controlled_state = {
+                    limit = {
+                        VNA_is_sumeru_rainforest_state = yes
+                        any_neighbor_state = {
+                            NOT = { VNA_is_sumeru_rainforest_state = yes }
+                            NOT = { is_core_of = VNA }
+                        }
+                    }
+                    add_building_construction = {
+                        type = bunker
+                        level = 2
+                        instant_build = yes
+                        province = {
+                            all_provinces = yes
+                            limit_to_border = yes
+                        }
+                    }
+                }
+            }
+            if = {
+                limit = { has_idea = VNA_Dream_Ward_Bastion }
+                swap_ideas = {
+                    remove_idea = VNA_Dream_Ward_Bastion
+                    add_idea = VNA_Eternal_Sanctuary_of_Dreams
+                }
+            }
+            else = {
+                add_ideas = VNA_Eternal_Sanctuary_of_Dreams
+            }
+        }
+    }
+
+    # [13] 石锁机关秘话（唤醒兰帝裟）
+    focus = {
+        id = VNA_Focus_Stone_Lock_Secret
+        icon = GFX_focus_VNA_Focus_Stone_Lock_Secret
+        prerequisite = { focus = VNA_Focus_Eternal_Dream_Sanctuary }
+        cost = 10
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = -1
+        y = 6
+        completion_reward = {
+            custom_effect_tooltip = VNA_Focus_Stone_Lock_Secret_tt
+            show_unit_leaders_tooltip = VNA_Aradasha
+            hidden_effect = {
+                country_event = {
+                    id = VNA.11
+                    days = 5
+                }
+            }
+        }
+    }
+
+    # [14] 沙恒长明
+    focus = {
+        id = VNA_Focus_Everlasting_Sarva
+        icon = GFX_focus_VNA_Focus_Everlasting_Sarva
+        prerequisite = { focus = VNA_Focus_Eternal_Dream_Sanctuary }
+        cost = 5
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = 1
+        y = 6
+        completion_reward = {
+            custom_effect_tooltip = VNA_Focus_Everlasting_Sarva_tt
+            hidden_effect = {
+                add_to_variable = { VNA_dream_resonance_monthly_gain = 2 }
+                add_to_variable = { VNA_dream_resonance_max = 30 }
+                set_variable = { VNA_dream_resonance_delta = 30 }
+                VNA_silapna_add_resonance = yes
+            }
+            army_experience = 40
+            air_experience = 40
+        }
+    }
+
+    # [15] 梦归沙恒，森林永存
+    focus = {
+        id = VNA_Focus_Return_to_Sarva_Forever
+        icon = GFX_focus_VNA_Focus_Return_to_Sarva_Forever
+        prerequisite = { focus = VNA_Focus_Stone_Lock_Secret }
+        prerequisite = { focus = VNA_Focus_Everlasting_Sarva }
+        cost = 10
+        relative_position_id = VNA_Focus_Dream_of_Vasara_Tree
+        x = 0
+        y = 7
+        completion_reward = {
+            add_political_power = 150
+            add_war_support = 0.10
+            add_command_power = 50
+            if = {
+                limit = { has_country_leader_with_trait = Keeper_of_the_Rainforest }
+                remove_country_leader_trait = Keeper_of_the_Rainforest
+            }
+            add_country_leader_trait = VNA_Keeper_of_Eternal_Dream
+            hidden_effect = {
+                country_event = {
+                    id = VNA.14
+                    days = 3
+                }
             }
         }
     }

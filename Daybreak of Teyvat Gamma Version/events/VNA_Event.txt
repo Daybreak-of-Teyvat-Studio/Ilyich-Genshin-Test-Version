@@ -249,3 +249,127 @@ country_event = {
 		name = VNA.10.a
 	}
 }
+
+# ==============================================================================
+# 莎兰树之梦 · 终局事件链：「石锁机关秘话」（唤醒兰帝裟）与结局
+# ==============================================================================
+
+# 石锁机关秘话 · 其一：林底的十六道石锁
+country_event = {
+	id = VNA.11
+	title = VNA.11.t
+	desc = VNA.11.d
+	picture = GFX_event_VNA11
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = VNA
+	}
+
+	option = {
+		name = VNA.11.a
+		add_political_power = 25
+		hidden_effect = {
+			country_event = {
+				id = VNA.12
+				days = 10
+			}
+		}
+	}
+}
+
+# 石锁机关秘话 · 其二：破印与古铁余烬
+country_event = {
+	id = VNA.12
+	title = VNA.12.t
+	desc = VNA.12.d
+	picture = GFX_event_VNA12
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = VNA
+	}
+
+	# 方案 A：兰百梨迦率精锐强攻清剿遗迹群怪
+	option = {
+		name = VNA.12.a
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = -500
+		}
+		army_experience = 30
+		hidden_effect = {
+			country_event = {
+				id = VNA.13
+				days = 12
+			}
+		}
+	}
+
+	# 方案 B：以梦境余韵编织法阵消磨封印古铁
+	option = {
+		name = VNA.12.b
+		custom_effect_tooltip = VNA.12.b_tt
+		add_command_power = 20
+		hidden_effect = {
+			set_variable = { VNA_dream_resonance_delta = -15 }
+			VNA_silapna_add_resonance = yes
+			country_event = {
+				id = VNA.13
+				days = 12
+			}
+		}
+	}
+}
+
+# 石锁机关秘话 · 其三：沙恒归来的兰帝裟
+country_event = {
+	id = VNA.13
+	title = VNA.13.t
+	desc = VNA.13.d
+	picture = GFX_event_VNA13
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = VNA
+	}
+
+	option = {
+		name = VNA.13.a
+		show_unit_leaders_tooltip = VNA_Aradasha
+		army_experience = 35
+		hidden_effect = {
+			set_country_flag = VNA_unlock_Aradasha
+		}
+		if = {
+			limit = { has_completed_focus = VNA_Not_One_Less }
+			add_stability = 0.05
+			add_war_support = 0.05
+			custom_effect_tooltip = VNA.13.reunion_tt
+		}
+	}
+}
+
+# 莎兰树之梦结局：梦归沙恒，森林永存
+country_event = {
+	id = VNA.14
+	title = VNA.14.t
+	desc = VNA.14.d
+	picture = GFX_event_VNA14
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = VNA
+	}
+
+	option = {
+		name = VNA.14.a
+		add_political_power = 50
+		army_experience = 25
+		air_experience = 25
+	}
+}
