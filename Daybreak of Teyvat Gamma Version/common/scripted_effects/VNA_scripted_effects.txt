@@ -299,3 +299,132 @@ VNA_political_thoughts_vertical_check_sum = {
 		}
 	}
 }
+
+# ==============================================================================
+# 修梨薜那双形态切换系统（莎兰树之梦路线）
+# 资源变量：VNA_dream_resonance（梦境余韵，0 ~ VNA_dream_resonance_max）
+# 形态：梦境形态（VNA_Silapna_Dream_Form）↔ 白昼形态（VNA_Silapna_Daylight_Form）
+# ==============================================================================
+
+# 解锁并初始化修梨薜那双形态系统（切入梦境形态，初始梦境余韵 40）
+VNA_silapna_unlock_system = {
+	if = {
+		limit = { NOT = { has_country_flag = VNA_silapna_unlocked } }
+		set_country_flag = VNA_silapna_unlocked
+		set_variable = { VNA_dream_resonance = 40 }
+		set_variable = { VNA_dream_resonance_max = 100 }
+		set_variable = { VNA_dream_resonance_monthly_gain = 5 }
+		set_variable = { VNA_daylight_resonance_monthly_cost = 10 }
+		set_variable = { VNA_silapna_cooldown_days = 0 }
+		VNA_silapna_enter_dream_form = yes
+	}
+}
+
+# 启动归梦后的 30 天温养冷却（由 VNA_silapna_cooldown_days 每日递减驱动）
+VNA_silapna_start_cooldown = {
+	set_variable = { VNA_silapna_cooldown_days = 30 }
+}
+
+# 每日递减冷却剩余天数（挂载于 on_daily_VNA）
+VNA_silapna_daily_tick = {
+	if = {
+		limit = {
+			check_variable = {
+				var = VNA_silapna_cooldown_days
+				value = 0
+				compare = greater_than
+			}
+		}
+		add_to_variable = { VNA_silapna_cooldown_days = -1 }
+		clamp_variable = {
+			var = VNA_silapna_cooldown_days
+			min = 0
+		}
+	}
+}
+
+# 增减梦境余韵通用接口（调用前设置 VNA_dream_resonance_delta）
+VNA_silapna_add_resonance = {
+	add_to_variable = { VNA_dream_resonance = VNA_dream_resonance_delta }
+	clamp_variable = {
+		var = VNA_dream_resonance
+		min = 0
+		max = VNA_dream_resonance_max
+	}
+}
+
+# 切换至梦境形态（替换玛哈桓那兰那薜那或白昼形态）
+VNA_silapna_enter_dream_form = {
+	if = {
+		limit = { has_idea = VNA_Silapna_Daylight_Form }
+		swap_ideas = {
+			remove_idea = VNA_Silapna_Daylight_Form
+			add_idea = VNA_Silapna_Dream_Form
+		}
+	}
+	else_if = {
+		limit = { has_idea = VNA_Mahavanaranapna }
+		swap_ideas = {
+			remove_idea = VNA_Mahavanaranapna
+			add_idea = VNA_Silapna_Dream_Form
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_idea = VNA_Silapna_Dream_Form } }
+		add_ideas = VNA_Silapna_Dream_Form
+	}
+}
+
+# 切换至白昼形态（替换梦境形态或玛哈桓那兰那薜那）
+VNA_silapna_enter_daylight_form = {
+	if = {
+		limit = { has_idea = VNA_Silapna_Dream_Form }
+		swap_ideas = {
+			remove_idea = VNA_Silapna_Dream_Form
+			add_idea = VNA_Silapna_Daylight_Form
+		}
+	}
+	else_if = {
+		limit = { has_idea = VNA_Mahavanaranapna }
+		swap_ideas = {
+			remove_idea = VNA_Mahavanaranapna
+			add_idea = VNA_Silapna_Daylight_Form
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_idea = VNA_Silapna_Daylight_Form } }
+		add_ideas = VNA_Silapna_Daylight_Form
+	}
+}
+
+# 每月自动结算梦境余韵（挂载于 on_monthly_VNA）
+VNA_silapna_monthly_tick = {
+	if = {
+		limit = { has_country_flag = VNA_silapna_unlocked }
+		if = {
+			limit = { has_idea = VNA_Silapna_Dream_Form }
+			set_variable = { VNA_dream_resonance_delta = VNA_dream_resonance_monthly_gain }
+			VNA_silapna_add_resonance = yes
+		}
+		else_if = {
+			limit = { has_idea = VNA_Silapna_Daylight_Form }
+			set_variable = { VNA_dream_resonance_delta = VNA_daylight_resonance_monthly_cost }
+			multiply_variable = { VNA_dream_resonance_delta = -1 }
+			VNA_silapna_add_resonance = yes
+			if = {
+				limit = {
+					check_variable = {
+						var = VNA_dream_resonance
+						value = 0
+						compare = less_than_or_equals
+					}
+				}
+				VNA_silapna_enter_dream_form = yes
+				VNA_silapna_start_cooldown = yes
+				country_event = {
+					id = VNA.10
+				}
+			}
+		}
+	}
+}

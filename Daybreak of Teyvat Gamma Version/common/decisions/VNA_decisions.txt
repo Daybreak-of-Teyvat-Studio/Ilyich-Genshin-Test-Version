@@ -488,3 +488,96 @@ VNA_rebuild_homeland_decision_categories = {
         }
 	}
 }
+
+# ==============================================================================
+# 修梨薜那双形态切换（梦境形态 ↔ 白昼形态）
+# ==============================================================================
+VNA_silapna_decision_categories = {
+	# 梦境形态 → 白昼形态（需 30 梦境余韵，立即消耗 15，此后每月消耗 10）
+	VNA_silapna_switch_to_daylight = {
+		icon = generic_decision
+		visible = {
+			has_country_flag = VNA_silapna_unlocked
+			has_idea = VNA_Silapna_Dream_Form
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = VNA_silapna_resonance_enough_tt
+				check_variable = {
+					var = VNA_dream_resonance
+					value = 30
+					compare = greater_than_or_equals
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = VNA_silapna_not_in_cooldown_tt
+				check_variable = {
+					var = VNA_silapna_cooldown_days
+					value = 0
+					compare = less_than_or_equals
+				}
+			}
+		}
+		cost = 0
+		complete_effect = {
+			custom_effect_tooltip = VNA_silapna_switch_to_daylight_tt
+			hidden_effect = {
+				set_variable = { VNA_dream_resonance_delta = -15 }
+				VNA_silapna_add_resonance = yes
+			}
+			VNA_silapna_enter_daylight_form = yes
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# 白昼形态 → 梦境形态（随时可自行切回，无门槛无消耗，保留剩余梦境余韵）
+	VNA_silapna_switch_to_dream = {
+		icon = generic_decision
+		visible = {
+			has_country_flag = VNA_silapna_unlocked
+			has_idea = VNA_Silapna_Daylight_Form
+		}
+		available = {
+			always = yes
+		}
+		cost = 0
+		complete_effect = {
+			custom_effect_tooltip = VNA_silapna_switch_to_dream_tt
+			VNA_silapna_enter_dream_form = yes
+			hidden_effect = {
+				VNA_silapna_start_cooldown = yes
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# Debug 快捷测试决议（仅 -debug 模式可见）
+	VNA_silapna_debug_boost = {
+		icon = generic_decision
+		visible = {
+			is_debug = yes
+		}
+		available = {
+			always = yes
+		}
+		cost = 0
+		complete_effect = {
+			custom_effect_tooltip = VNA_silapna_debug_boost_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VNA_silapna_unlocked } }
+					VNA_silapna_unlock_system = yes
+				}
+				set_variable = { VNA_dream_resonance = VNA_dream_resonance_max }
+				set_variable = { VNA_silapna_cooldown_days = 0 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}
