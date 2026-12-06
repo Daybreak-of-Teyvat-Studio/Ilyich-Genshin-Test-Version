@@ -225,53 +225,57 @@ FON_after_civil_war_recovery_decision_categories = {
 			}
 		}
 		remove_effect = {
-			if = {
-				limit = {
-					NOT = {
-						any_of_scopes = {
-							array = FON_cw_recovery_admin_states
-							always = yes
-						}
-					}
-				}
-				FON_cw_recovery_select_admin_targets_effect = yes
-			}
-			for_each_scope_loop = {
-				array = FON_cw_recovery_admin_states
+			#地区结算单独写提示，避免数组内的条件只显示州名
+			custom_override_tooltip = {
+				tooltip = FON_cw_recovery_admin_reward_tt
 				if = {
 					limit = {
-						is_owned_by = ROOT
-						is_controlled_by = ROOT
+						NOT = {
+							any_of_scopes = {
+								array = FON_cw_recovery_admin_states
+								always = yes
+							}
+						}
 					}
+					FON_cw_recovery_select_admin_targets_effect = yes
+				}
+				for_each_scope_loop = {
+					array = FON_cw_recovery_admin_states
 					if = {
 						limit = {
-							free_building_slots = {
-								building = industrial_complex
-								size > 1
+							is_owned_by = ROOT
+							is_controlled_by = ROOT
+						}
+						if = {
+							limit = {
+								free_building_slots = {
+									building = industrial_complex
+									size > 1
+								}
+							}
+							add_building_construction = {
+								type = industrial_complex
+								level = 2
+								instant_build = yes
 							}
 						}
-						add_building_construction = {
-							type = industrial_complex
-							level = 2
-							instant_build = yes
-						}
-					}
-					else_if = {
-						limit = {
-							free_building_slots = {
-								building = industrial_complex
-								size > 0
+						else_if = {
+							limit = {
+								free_building_slots = {
+									building = industrial_complex
+									size > 0
+								}
 							}
-						}
-						add_building_construction = {
-							type = industrial_complex
-							level = 1
-							instant_build = yes
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
 						}
 					}
 				}
+				clear_array = FON_cw_recovery_admin_states
 			}
-			clear_array = FON_cw_recovery_admin_states
 			add_manpower = 2000
 		}
 		ai_will_do = {
@@ -306,33 +310,36 @@ FON_after_civil_war_recovery_decision_categories = {
 			}
 		}
 		remove_effect = {
-			if = {
-				limit = {
-					NOT = {
-						any_of_scopes = {
-							array = FON_cw_recovery_works_states
-							always = yes
+			custom_override_tooltip = {
+				tooltip = FON_cw_recovery_works_reward_tt
+				if = {
+					limit = {
+						NOT = {
+							any_of_scopes = {
+								array = FON_cw_recovery_works_states
+								always = yes
+							}
+						}
+					}
+					FON_cw_recovery_select_works_targets_effect = yes
+				}
+				for_each_scope_loop = {
+					array = FON_cw_recovery_works_states
+					if = {
+						limit = {
+							is_owned_by = ROOT
+							is_controlled_by = ROOT
+							infrastructure < 5
+						}
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
 						}
 					}
 				}
-				FON_cw_recovery_select_works_targets_effect = yes
+				clear_array = FON_cw_recovery_works_states
 			}
-			for_each_scope_loop = {
-				array = FON_cw_recovery_works_states
-				if = {
-					limit = {
-						is_owned_by = ROOT
-						is_controlled_by = ROOT
-						infrastructure < 5
-					}
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
-			clear_array = FON_cw_recovery_works_states
 			add_manpower = 3000
 		}
 		ai_will_do = {
@@ -394,36 +401,39 @@ FON_after_civil_war_recovery_decision_categories = {
 			}
 		}
 		remove_effect = {
-			if = {
-				limit = {
-					NOT = {
-						any_of_scopes = {
-							array = FON_cw_recovery_veterans_states
-							always = yes
-						}
-					}
-				}
-				FON_cw_recovery_select_veterans_targets_effect = yes
-			}
-			for_each_scope_loop = {
-				array = FON_cw_recovery_veterans_states
+			custom_override_tooltip = {
+				tooltip = FON_cw_recovery_veterans_reward_tt
 				if = {
 					limit = {
-						is_owned_by = ROOT
-						is_controlled_by = ROOT
-						free_building_slots = {
-							building = arms_factory
-							size > 0
+						NOT = {
+							any_of_scopes = {
+								array = FON_cw_recovery_veterans_states
+								always = yes
+							}
 						}
 					}
-					add_building_construction = {
-						type = arms_factory
-						level = 1
-						instant_build = yes
+					FON_cw_recovery_select_veterans_targets_effect = yes
+				}
+				for_each_scope_loop = {
+					array = FON_cw_recovery_veterans_states
+					if = {
+						limit = {
+							is_owned_by = ROOT
+							is_controlled_by = ROOT
+							free_building_slots = {
+								building = arms_factory
+								size > 0
+							}
+						}
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
 					}
 				}
+				clear_array = FON_cw_recovery_veterans_states
 			}
-			clear_array = FON_cw_recovery_veterans_states
 			add_manpower = 8000
 		}
 		ai_will_do = {
@@ -455,28 +465,31 @@ FON_after_civil_war_recovery_decision_categories = {
 			}
 		}
 		remove_effect = {
-			if = {
-				limit = {
-					NOT = {
-						any_of_scopes = {
-							array = FON_cw_recovery_suppress_states
-							always = yes
-						}
-					}
-				}
-				FON_cw_recovery_select_suppress_targets_effect = yes
-			}
-			for_each_scope_loop = {
-				array = FON_cw_recovery_suppress_states
+			custom_override_tooltip = {
+				tooltip = FON_cw_recovery_suppress_reward_tt
 				if = {
 					limit = {
-						is_controlled_by = ROOT
-						has_resistance = yes
+						NOT = {
+							any_of_scopes = {
+								array = FON_cw_recovery_suppress_states
+								always = yes
+							}
+						}
 					}
-					add_resistance = -20
+					FON_cw_recovery_select_suppress_targets_effect = yes
 				}
+				for_each_scope_loop = {
+					array = FON_cw_recovery_suppress_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resistance = yes
+						}
+						add_resistance = -20
+					}
+				}
+				clear_array = FON_cw_recovery_suppress_states
 			}
-			clear_array = FON_cw_recovery_suppress_states
 		}
 		ai_will_do = {
 			factor = 0
@@ -510,27 +523,30 @@ FON_after_civil_war_recovery_decision_categories = {
 			}
 		}
 		remove_effect = {
-			if = {
-				limit = {
-					NOT = {
-						any_of_scopes = {
-							array = FON_cw_recovery_appease_states
-							always = yes
-						}
-					}
-				}
-				FON_cw_recovery_select_appease_targets_effect = yes
-			}
-			for_each_scope_loop = {
-				array = FON_cw_recovery_appease_states
+			custom_override_tooltip = {
+				tooltip = FON_cw_recovery_appease_reward_tt
 				if = {
 					limit = {
-						is_controlled_by = ROOT
+						NOT = {
+							any_of_scopes = {
+								array = FON_cw_recovery_appease_states
+								always = yes
+							}
+						}
 					}
-					add_compliance = 10
+					FON_cw_recovery_select_appease_targets_effect = yes
 				}
+				for_each_scope_loop = {
+					array = FON_cw_recovery_appease_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+						}
+						add_compliance = 10
+					}
+				}
+				clear_array = FON_cw_recovery_appease_states
 			}
-			clear_array = FON_cw_recovery_appease_states
 		}
 		ai_will_do = {
 			factor = 0
