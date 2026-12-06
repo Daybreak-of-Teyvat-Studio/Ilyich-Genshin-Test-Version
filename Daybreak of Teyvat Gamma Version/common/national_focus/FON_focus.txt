@@ -912,7 +912,13 @@ focus =  {
     available_if_capitulated = no
     allow_branch = {has_country_flag = FON_civil_war_flag }
     select_effect = {
-        country_event = { days = 5 id = FON_civil_war.2  }
+        if = {
+			limit = { NOT = { has_country_flag = FON_cw_split_scheduled } }
+			set_country_flag = FON_cw_split_scheduled
+			clr_global_flag = FON_final_war_started
+			clr_global_flag = FON_cw_military_resolved
+			country_event = { days = 5 id = FON_civil_war.2 }
+		}
     }
     completion_reward = {
         

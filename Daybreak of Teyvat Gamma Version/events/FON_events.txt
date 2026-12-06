@@ -423,20 +423,24 @@ country_event = {
 
 			}
 		}
-		hidden_effect = {
-		FON_civil_war = yes
-		FOD_civil_war = yes
-		FOD = {
-			promote_character = FOD_Furina1
-			set_party_name = {
-				ideology = neutrality
-				long_name =  FOD_neutrality_name_1
-				name =  FOD_neutrality_name_1
+
+			hidden_effect = {
+				FON_civil_war = yes
+				FOD_civil_war = yes
+				FOD = {
+					promote_character = FOD_Furina1
+					set_party_name = {
+						ideology = neutrality
+						long_name = FOD_neutrality_name_1
+						name = FOD_neutrality_name_1
+					}
+				}
+				country_event = {
+					days = 5
+					id = FON_civil_war.3
+				}
 			}
-		}
 		
-		country_event = { days = 5 id = FON_civil_war.3 }
-		}
 	}
 }
 
@@ -520,50 +524,57 @@ country_event = {
 
 			}
 		}
-		hidden_effect = {
-			PBF_civil_war = yes
-			PBF = {
-				promote_character = PBF_Navia1
-				set_party_name = {
-					ideology = democratic
-					long_name =  PBF_democratic_name_1
-					name =  PBF_democratic_name_1
-				}
-				set_party_name = {
-					ideology = fascism
-					long_name =  PBF_fascism_name_1
-					name =  PBF_fascism_name_1
-				}
-			}	
-			if = {
-				limit = {
-					has_country_flag = FON_people_left_flag
-				}
-				FOD = {
-					add_ideas = FOD_civil_war_buff_idea
-				}
+			hidden_effect = {
+				PBF_civil_war = yes
 				PBF = {
-					add_ideas = PBF_civil_war_buff_idea
+					promote_character = PBF_Navia1
+					set_party_name = {
+						ideology = democratic
+						long_name = PBF_democratic_name_1
+						name = PBF_democratic_name_1
+					}
+					set_party_name = {
+						ideology = fascism
+						long_name = PBF_fascism_name_1
+						name = PBF_fascism_name_1
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = FON_people_left_flag
+					}
+					FOD = {
+						add_ideas = FOD_civil_war_buff_idea
+					}
+					PBF = {
+						add_ideas = PBF_civil_war_buff_idea
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = FON_people_right_flag
+					}
+					FOM = {
+						add_ideas = FOM_civil_war_buff_idea
+					}
+					HZH = {
+						add_ideas = HZH_civil_war_buff_idea
+					}
+				}
+				FON_pre_civil_war_add_army_1 = yes
+				country_event = {
+					days = 1
+					id = FON_civil_war.9
+				}
+				country_event = {
+					days = 5
+					id = FON_civil_war.6
+				}
+				news_event = {
+					days = 5
+					id = FON_civil_war_news.1
 				}
 			}
-			if = {
-				limit = {
-					has_country_flag = FON_people_right_flag
-				}
-				FOM = {
-					add_ideas = FOM_civil_war_buff_idea	
-				}
-				HZH = {
-					add_ideas = HZH_civil_war_buff_idea
-				}
-			}
-			FON_pre_civil_war_add_army_1 = yes
-			
-			country_event = { days = 1 id = FON_civil_war.9 }
-			country_event = { days = 5 id = FON_civil_war.6 }
-			news_event = { days = 5 id = FON_civil_war_news.1}
-		}
-		
 		
 	}
 }
@@ -581,126 +592,159 @@ country_event = {
 
 	option = {
 		name = FON_civil_war.9.a
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_FOD = 1}
-			}
-			FOD_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_FOD = 2}
-			}
-			FOD_pre_civil_war_add_army_2 = yes
-			FOD_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_FOD = 3}
-			}
-			FOD_pre_civil_war_add_army_2 = yes
-			FOD_pre_civil_war_add_army_2 = yes
-			FOD_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_FOD > 3}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_FOD = 1
+					}
 				}
-			FOD_pre_civil_war_add_army_2 = yes
-			FOD_pre_civil_war_add_army_2 = yes
-			FOD_pre_civil_war_add_army_2 = yes
-			FOD_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_FOM = 1}
+				FOD_pre_civil_war_add_army_2 = yes
 			}
-			FOM_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_FOM = 2}
-			}
-			FOM_pre_civil_war_add_army_2 = yes
-			FOM_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_FOM = 3}
-			}
-			FOM_pre_civil_war_add_army_2 = yes
-			FOM_pre_civil_war_add_army_2 = yes
-			FOM_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_FOM > 3}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_FOD = 2
+					}
 				}
-			FOM_pre_civil_war_add_army_2 = yes
-			FOM_pre_civil_war_add_army_2 = yes
-			FOM_pre_civil_war_add_army_2 = yes
-			FOM_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_PBF = 1}
+				FOD_pre_civil_war_add_army_2 = yes
+				FOD_pre_civil_war_add_army_2 = yes
 			}
-			PBF_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_PBF = 2}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_FOD = 3
+					}
+				}
+				FOD_pre_civil_war_add_army_2 = yes
+				FOD_pre_civil_war_add_army_2 = yes
+				FOD_pre_civil_war_add_army_2 = yes
 			}
-			PBF_pre_civil_war_add_army_2 = yes
-			PBF_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_PBF = 3}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_FOD > 3
+					}
+				}
+				FOD_pre_civil_war_add_army_2 = yes
+				FOD_pre_civil_war_add_army_2 = yes
+				FOD_pre_civil_war_add_army_2 = yes
+				FOD_pre_civil_war_add_army_2 = yes
 			}
-			PBF_pre_civil_war_add_army_2 = yes
-			PBF_pre_civil_war_add_army_2 = yes
-			PBF_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_PBF > 3}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_FOM = 1
+					}
+				}
+				FOM_pre_civil_war_add_army_2 = yes
 			}
-			PBF_pre_civil_war_add_army_2 = yes
-			PBF_pre_civil_war_add_army_2 = yes
-			PBF_pre_civil_war_add_army_2 = yes
-			PBF_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_HZH = 1}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_FOM = 2
+					}
+				}
+				FOM_pre_civil_war_add_army_2 = yes
+				FOM_pre_civil_war_add_army_2 = yes
 			}
-			HZH_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_HZH = 2}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_FOM = 3
+					}
+				}
+				FOM_pre_civil_war_add_army_2 = yes
+				FOM_pre_civil_war_add_army_2 = yes
+				FOM_pre_civil_war_add_army_2 = yes
 			}
-			HZH_pre_civil_war_add_army_2 = yes
-			HZH_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_HZH = 3}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_FOM > 3
+					}
+				}
+				FOM_pre_civil_war_add_army_2 = yes
+				FOM_pre_civil_war_add_army_2 = yes
+				FOM_pre_civil_war_add_army_2 = yes
+				FOM_pre_civil_war_add_army_2 = yes
 			}
-			HZH_pre_civil_war_add_army_2 = yes
-			HZH_pre_civil_war_add_army_2 = yes
-			HZH_pre_civil_war_add_army_2 = yes
-		}
-		if = {
-			limit = {
-				check_variable = { FON_crisis_army_of_HZH > 3}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_PBF = 1
+					}
+				}
+				PBF_pre_civil_war_add_army_2 = yes
 			}
-			HZH_pre_civil_war_add_army_2 = yes
-			HZH_pre_civil_war_add_army_2 = yes
-			HZH_pre_civil_war_add_army_2 = yes
-			HZH_pre_civil_war_add_army_2 = yes
-		}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_PBF = 2
+					}
+				}
+				PBF_pre_civil_war_add_army_2 = yes
+				PBF_pre_civil_war_add_army_2 = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_PBF = 3
+					}
+				}
+				PBF_pre_civil_war_add_army_2 = yes
+				PBF_pre_civil_war_add_army_2 = yes
+				PBF_pre_civil_war_add_army_2 = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_PBF > 3
+					}
+				}
+				PBF_pre_civil_war_add_army_2 = yes
+				PBF_pre_civil_war_add_army_2 = yes
+				PBF_pre_civil_war_add_army_2 = yes
+				PBF_pre_civil_war_add_army_2 = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_HZH = 1
+					}
+				}
+				HZH_pre_civil_war_add_army_2 = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_HZH = 2
+					}
+				}
+				HZH_pre_civil_war_add_army_2 = yes
+				HZH_pre_civil_war_add_army_2 = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_HZH = 3
+					}
+				}
+				HZH_pre_civil_war_add_army_2 = yes
+				HZH_pre_civil_war_add_army_2 = yes
+				HZH_pre_civil_war_add_army_2 = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						FON_crisis_army_of_HZH > 3
+					}
+				}
+				HZH_pre_civil_war_add_army_2 = yes
+				HZH_pre_civil_war_add_army_2 = yes
+				HZH_pre_civil_war_add_army_2 = yes
+				HZH_pre_civil_war_add_army_2 = yes
+			}
+		
 	}
 }
 
@@ -719,9 +763,22 @@ country_event = {
 
 			}
 		}
-		custom_effect_tooltip = FON_civil_war.6.tip
-	    FOD = { change_tag_from = ROOT }
-		country_event = { days = 5 id = FON_civil_war.8 }
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = FON_cw_side_selected
+				}
+			}
+			set_country_flag = FON_cw_side_selected
+			custom_effect_tooltip = FON_civil_war.6.tip
+			FOD = {
+				change_tag_from = ROOT
+			}
+			country_event = {
+				days = 5
+				id = FON_civil_war.8
+			}
+		}
 	}
 
 	option = {
@@ -732,9 +789,22 @@ country_event = {
 
 			}
 		}
-		custom_effect_tooltip = FON_civil_war.6.tip
-	    FOM = { change_tag_from = ROOT }
-		country_event = { days = 5 id = FON_civil_war.8 }
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = FON_cw_side_selected
+				}
+			}
+			set_country_flag = FON_cw_side_selected
+			custom_effect_tooltip = FON_civil_war.6.tip
+			FOM = {
+				change_tag_from = ROOT
+			}
+			country_event = {
+				days = 5
+				id = FON_civil_war.8
+			}
+		}
 	}
 
 	option = {
@@ -745,9 +815,22 @@ country_event = {
 
 			}
 		}
-		custom_effect_tooltip = FON_civil_war.6.tip
-		PBF = { change_tag_from = ROOT }
-		country_event = { days = 5 id = FON_civil_war.8 }
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = FON_cw_side_selected
+				}
+			}
+			set_country_flag = FON_cw_side_selected
+			custom_effect_tooltip = FON_civil_war.6.tip
+			PBF = {
+				change_tag_from = ROOT
+			}
+			country_event = {
+				days = 5
+				id = FON_civil_war.8
+			}
+		}
 	}
 
 	option = {
@@ -758,7 +841,16 @@ country_event = {
 
 			}
 		}
-		country_event = { id = FON_civil_war.7 }
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = FON_cw_side_selected
+				}
+			}
+			country_event = {
+				id = FON_civil_war.7
+			}
+		}
 	}
 }
 
@@ -777,9 +869,22 @@ country_event = {
 
 			}
 		}
-		custom_effect_tooltip = FON_civil_war.6.tip
-		HZH = { change_tag_from = ROOT }
-		country_event = { days = 5 id = FON_civil_war.8 }
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = FON_cw_side_selected
+				}
+			}
+			set_country_flag = FON_cw_side_selected
+			custom_effect_tooltip = FON_civil_war.6.tip
+			HZH = {
+				change_tag_from = ROOT
+			}
+			country_event = {
+				days = 5
+				id = FON_civil_war.8
+			}
+		}
 	}
 
 	option = {
@@ -790,8 +895,19 @@ country_event = {
 
 			}
 		}
-		custom_effect_tooltip = FON_civil_war.7.tip
-		country_event = { days = 5 id = FON_civil_war.8 }
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = FON_cw_side_selected
+				}
+			}
+			set_country_flag = FON_cw_side_selected
+			custom_effect_tooltip = FON_civil_war.7.tip
+			country_event = {
+				days = 5
+				id = FON_civil_war.8
+			}
+		}
 	}
 
 	option = {
@@ -802,7 +918,16 @@ country_event = {
 
 			}
 		}
-		country_event = { id = FON_civil_war.6 }
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = FON_cw_side_selected
+				}
+			}
+			country_event = {
+				id = FON_civil_war.6
+			}
+		}
 	}
 }
 
@@ -820,8 +945,20 @@ country_event = {
 
 	option = {
 		name = FON_civil_war.8.a
-		HZH = { declare_war_on = { target = FOM type = annex_everything } }
-		PBF = { declare_war_on = { target = FOD type = annex_everything } }
+
+			HZH = {
+				declare_war_on = {
+					target = FOM
+					type = annex_everything
+				}
+			}
+			PBF = {
+				declare_war_on = {
+					target = FOD
+					type = annex_everything
+				}
+			}
+		
 	}
 }
 
@@ -835,7 +972,14 @@ country_event = {
 		if = {
 			limit = {
 				is_ai = yes
+				FON_is_civil_war_participant_trigger = yes
+				NOT = { has_global_flag = FON_cw_military_resolved }
+				OR = {
+					NOT = { has_country_flag = FON_cw_round_started }
+					has_country_flag = { flag = FON_cw_round_started days > 119 }
+				}
 				has_war = yes
+				NOT = { has_idea = FON_AI_war_fatigue_2 }
 				any_enemy_country = {
 					OR = {
 						tag = FOD
@@ -858,6 +1002,12 @@ country_event = {
 		if = {
 			limit = {
 				is_ai = yes
+				FON_is_civil_war_participant_trigger = yes
+				NOT = { has_global_flag = FON_cw_military_resolved }
+				OR = {
+					NOT = { has_country_flag = FON_cw_round_started }
+					has_country_flag = { flag = FON_cw_round_started days > 299 }
+				}
 				has_war = yes
 				any_enemy_country = {
 					OR = {
@@ -868,6 +1018,7 @@ country_event = {
 					}
 				}
 			}
+			remove_ideas = FON_AI_war_fatigue_1
 			add_ideas = FON_AI_war_fatigue_2
 		}
 	}

@@ -209,3 +209,164 @@ FON_back_to_stability_trigger = { #枫丹重获稳定
 		has_country_flag = FON_back_to_stability_flag
 	}
 }
+FON_is_civil_war_participant_trigger = {
+	OR = {
+		tag = FOD
+		tag = FOM
+		tag = HZH
+		tag = PBF
+	}
+}
+
+FON_cw_recovery_admin_state_trigger = {
+	NOT = {
+		is_core_of = ROOT
+	}
+	is_controlled_by = ROOT
+	free_building_slots = {
+		building = industrial_complex
+		size > 1
+	}
+}
+
+FON_cw_recovery_admin_targets_trigger = {
+	set_temp_variable = {
+		FON_cw_eligible_states = 0
+	}
+	all_of_scopes = {
+		array = owned_states
+		if = {
+			limit = {
+				FON_cw_recovery_admin_state_trigger = yes
+			}
+			ROOT = {
+				add_to_temp_variable = {
+					FON_cw_eligible_states = 1
+				}
+			}
+		}
+	}
+	check_variable = {
+		FON_cw_eligible_states > 1
+	}
+}
+
+FON_cw_recovery_works_state_trigger = {
+	NOT = {
+		is_core_of = ROOT
+	}
+	is_controlled_by = ROOT
+	infrastructure < 5
+}
+
+FON_cw_recovery_works_targets_trigger = {
+	set_temp_variable = {
+		FON_cw_eligible_states = 0
+	}
+	all_of_scopes = {
+		array = owned_states
+		if = {
+			limit = {
+				FON_cw_recovery_works_state_trigger = yes
+			}
+			ROOT = {
+				add_to_temp_variable = {
+					FON_cw_eligible_states = 1
+				}
+			}
+		}
+	}
+	check_variable = {
+		FON_cw_eligible_states > 2
+	}
+}
+
+FON_cw_recovery_veterans_state_trigger = {
+	NOT = {
+		is_core_of = ROOT
+	}
+	is_controlled_by = ROOT
+	free_building_slots = {
+		building = arms_factory
+		size > 0
+	}
+}
+
+FON_cw_recovery_veterans_targets_trigger = {
+	set_temp_variable = {
+		FON_cw_eligible_states = 0
+	}
+	all_of_scopes = {
+		array = owned_states
+		if = {
+			limit = {
+				FON_cw_recovery_veterans_state_trigger = yes
+			}
+			ROOT = {
+				add_to_temp_variable = {
+					FON_cw_eligible_states = 1
+				}
+			}
+		}
+	}
+	check_variable = {
+		FON_cw_eligible_states > 0
+	}
+}
+
+FON_cw_recovery_suppress_state_trigger = {
+	NOT = {
+		is_core_of = ROOT
+	}
+	has_resistance = yes
+}
+
+FON_cw_recovery_suppress_targets_trigger = {
+	set_temp_variable = {
+		FON_cw_eligible_states = 0
+	}
+	all_of_scopes = {
+		array = controlled_states
+		if = {
+			limit = {
+				FON_cw_recovery_suppress_state_trigger = yes
+			}
+			ROOT = {
+				add_to_temp_variable = {
+					FON_cw_eligible_states = 1
+				}
+			}
+		}
+	}
+	check_variable = {
+		FON_cw_eligible_states > 3
+	}
+}
+
+FON_cw_recovery_appease_state_trigger = {
+	NOT = {
+		is_core_of = ROOT
+	}
+}
+
+FON_cw_recovery_appease_targets_trigger = {
+	set_temp_variable = {
+		FON_cw_eligible_states = 0
+	}
+	all_of_scopes = {
+		array = controlled_states
+		if = {
+			limit = {
+				FON_cw_recovery_appease_state_trigger = yes
+			}
+			ROOT = {
+				add_to_temp_variable = {
+					FON_cw_eligible_states = 1
+				}
+			}
+		}
+	}
+	check_variable = {
+		FON_cw_eligible_states > 3
+	}
+}
