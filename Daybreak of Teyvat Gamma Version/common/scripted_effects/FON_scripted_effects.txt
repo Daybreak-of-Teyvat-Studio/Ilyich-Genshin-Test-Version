@@ -287,6 +287,7 @@ FOD_pre_civil_war_add_army_2 = {
 		}
 	}
 }
+
 FOM_pre_civil_war_add_army_2 = {
 	FOM = {
 		capital_scope = {
@@ -913,5 +914,32 @@ FON_cw_recovery_select_appease_targets_effect = {
 			array = ROOT.FON_cw_recovery_appease_states
 			value = THIS
 		}
+	}
+}
+
+# FON 下属试点：数值变化后，按现有六项门槛重查等级。
+FON_revival_recheck = {
+	if = {
+		limit = { OR = { tag = FOD tag = FOM tag = HZH tag = PBF } }
+		Industry_improve = yes
+		agricultural_improve = yes
+		Army_improve = yes
+		Research_improve = yes
+		Government_Control_improve = yes
+		Country_Scale_improve = yes
+	}
+}
+
+# 仅供调试事件测试：六项发展值各加 100，然后立即重查等级。
+FON_revival_debug_add_100 = {
+	if = {
+		limit = { OR = { tag = FOD tag = FOM tag = HZH tag = PBF } }
+		add_to_variable = { Industry_development_var = 100 }
+		add_to_variable = { agricultural_development_var = 100 }
+		add_to_variable = { Army_development_var = 100 }
+		add_to_variable = { Research_development_var = 100 }
+		add_to_variable = { Government_Control_development_var = 100 }
+		add_to_variable = { Country_Scale_development_var = 100 }
+		FON_revival_recheck = yes
 	}
 }
