@@ -344,15 +344,31 @@ focus_tree = {
         cost = 5
         x = 34
         y = 0
+        select_effect = {
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VNA_before_rain_events_queued } }
+                    set_country_flag = VNA_before_rain_events_queued
+                    country_event = {
+                        id = VNA.5
+                        days = 5
+                    }
+                }
+            }
+        }
         completion_reward = {
             add_political_power = 60
             unlock_decision_category_tooltip = VNA_political_thoughts_decision_categories
             hidden_effect = {
                 set_country_flag = VNA_political_thoughts_unlocked
                 VNA_political_thoughts_refresh_ideas = yes
-                country_event = {
-                    id = VNA.5
-                    days = 3
+                if = {
+                    limit = { NOT = { has_country_flag = VNA_before_rain_events_queued } }
+                    set_country_flag = VNA_before_rain_events_queued
+                    country_event = {
+                        id = VNA.5
+                        days = 1
+                    }
                 }
             }
         }
