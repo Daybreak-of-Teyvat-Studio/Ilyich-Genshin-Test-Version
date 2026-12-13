@@ -245,58 +245,69 @@ FON_after_civil_war_recovery_decision_categories = {
 			}
 		}
 		remove_effect = {
-			#地区结算单独写提示，避免数组内的条件只显示州名
-			custom_override_tooltip = {
-				tooltip = FON_cw_recovery_admin_reward_tt
-				if = {
-					limit = {
-						NOT = {
-							any_of_scopes = {
-								array = FON_cw_recovery_admin_states
-								always = yes
-							}
-						}
-					}
-					FON_cw_recovery_select_admin_targets_effect = yes
-				}
-				for_each_scope_loop = {
-					array = FON_cw_recovery_admin_states
+			custom_effect_tooltip = FON_cw_recovery_local_admin_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_admin_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_recovery_local_admin_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_admin_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_recovery_local_admin_state_1_tt
+			}
+			hidden_effect = {
+				#地区结算单独写提示，避免数组内的条件只显示州名
+				custom_override_tooltip = {
+					tooltip = FON_cw_recovery_admin_reward_tt
 					if = {
 						limit = {
-							is_owned_by = ROOT
-							is_controlled_by = ROOT
+							NOT = {
+								any_of_scopes = {
+									array = FON_cw_recovery_admin_states
+									always = yes
+								}
+							}
 						}
+						FON_cw_recovery_select_admin_targets_effect = yes
+					}
+					for_each_scope_loop = {
+						array = FON_cw_recovery_admin_states
 						if = {
 							limit = {
-								free_building_slots = {
-									building = industrial_complex
-									size > 1
+								is_owned_by = ROOT
+								is_controlled_by = ROOT
+							}
+							if = {
+								limit = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 1
+									}
+								}
+								add_building_construction = {
+									type = industrial_complex
+									level = 2
+									instant_build = yes
 								}
 							}
-							add_building_construction = {
-								type = industrial_complex
-								level = 2
-								instant_build = yes
-							}
-						}
-						else_if = {
-							limit = {
-								free_building_slots = {
-									building = industrial_complex
-									size > 0
+							else_if = {
+								limit = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 0
+									}
 								}
-							}
-							add_building_construction = {
-								type = industrial_complex
-								level = 1
-								instant_build = yes
+								add_building_construction = {
+									type = industrial_complex
+									level = 1
+									instant_build = yes
+								}
 							}
 						}
 					}
+					clear_array = FON_cw_recovery_admin_states
 				}
-				clear_array = FON_cw_recovery_admin_states
+				add_manpower = 2000
 			}
-			add_manpower = 2000
 		}
 		ai_will_do = {
 			factor = 0
@@ -330,37 +341,52 @@ FON_after_civil_war_recovery_decision_categories = {
 			}
 		}
 		remove_effect = {
-			custom_override_tooltip = {
-				tooltip = FON_cw_recovery_works_reward_tt
-				if = {
-					limit = {
-						NOT = {
-							any_of_scopes = {
-								array = FON_cw_recovery_works_states
-								always = yes
+			custom_effect_tooltip = FON_cw_recovery_public_works_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_works_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_recovery_public_works_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_works_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_recovery_public_works_state_1_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_works_states^num > 2 } } }
+				custom_effect_tooltip = FON_cw_recovery_public_works_state_2_tt
+			}
+			hidden_effect = {
+				custom_override_tooltip = {
+					tooltip = FON_cw_recovery_works_reward_tt
+					if = {
+						limit = {
+							NOT = {
+								any_of_scopes = {
+									array = FON_cw_recovery_works_states
+									always = yes
+								}
+							}
+						}
+						FON_cw_recovery_select_works_targets_effect = yes
+					}
+					for_each_scope_loop = {
+						array = FON_cw_recovery_works_states
+						if = {
+							limit = {
+								is_owned_by = ROOT
+								is_controlled_by = ROOT
+								infrastructure < 5
+							}
+							add_building_construction = {
+								type = infrastructure
+								level = 1
+								instant_build = yes
 							}
 						}
 					}
-					FON_cw_recovery_select_works_targets_effect = yes
+					clear_array = FON_cw_recovery_works_states
 				}
-				for_each_scope_loop = {
-					array = FON_cw_recovery_works_states
-					if = {
-						limit = {
-							is_owned_by = ROOT
-							is_controlled_by = ROOT
-							infrastructure < 5
-						}
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}
-				clear_array = FON_cw_recovery_works_states
+				add_manpower = 3000
 			}
-			add_manpower = 3000
 		}
 		ai_will_do = {
 			factor = 0
@@ -387,10 +413,13 @@ FON_after_civil_war_recovery_decision_categories = {
 		complete_effect = {
 		}
 		remove_effect = {
-			add_stability = 0.1
-			add_war_support = 0.12
-			add_political_power = 100
-			add_manpower = 30000
+			custom_effect_tooltip = FON_cw_recovery_order_reward_tt
+			hidden_effect = {
+				add_stability = 0.1
+				add_war_support = 0.12
+				add_political_power = 100
+				add_manpower = 30000
+			}
 		}
 		ai_will_do = {
 			factor = 0
@@ -421,40 +450,47 @@ FON_after_civil_war_recovery_decision_categories = {
 			}
 		}
 		remove_effect = {
-			custom_override_tooltip = {
-				tooltip = FON_cw_recovery_veterans_reward_tt
-				if = {
-					limit = {
-						NOT = {
-							any_of_scopes = {
-								array = FON_cw_recovery_veterans_states
-								always = yes
-							}
-						}
-					}
-					FON_cw_recovery_select_veterans_targets_effect = yes
-				}
-				for_each_scope_loop = {
-					array = FON_cw_recovery_veterans_states
+			custom_effect_tooltip = FON_cw_recovery_veterans_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_veterans_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_recovery_veterans_state_0_tt
+			}
+			hidden_effect = {
+				custom_override_tooltip = {
+					tooltip = FON_cw_recovery_veterans_reward_tt
 					if = {
 						limit = {
-							is_owned_by = ROOT
-							is_controlled_by = ROOT
-							free_building_slots = {
-								building = arms_factory
-								size > 0
+							NOT = {
+								any_of_scopes = {
+									array = FON_cw_recovery_veterans_states
+									always = yes
+								}
 							}
 						}
-						add_building_construction = {
-							type = arms_factory
-							level = 1
-							instant_build = yes
+						FON_cw_recovery_select_veterans_targets_effect = yes
+					}
+					for_each_scope_loop = {
+						array = FON_cw_recovery_veterans_states
+						if = {
+							limit = {
+								is_owned_by = ROOT
+								is_controlled_by = ROOT
+								free_building_slots = {
+									building = arms_factory
+									size > 0
+								}
+							}
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
 						}
 					}
+					clear_array = FON_cw_recovery_veterans_states
 				}
-				clear_array = FON_cw_recovery_veterans_states
+				add_manpower = 8000
 			}
-			add_manpower = 8000
 		}
 		ai_will_do = {
 			factor = 0
@@ -485,30 +521,49 @@ FON_after_civil_war_recovery_decision_categories = {
 			}
 		}
 		remove_effect = {
-			custom_override_tooltip = {
-				tooltip = FON_cw_recovery_suppress_reward_tt
-				if = {
-					limit = {
-						NOT = {
-							any_of_scopes = {
-								array = FON_cw_recovery_suppress_states
-								always = yes
-							}
-						}
-					}
-					FON_cw_recovery_select_suppress_targets_effect = yes
-				}
-				for_each_scope_loop = {
-					array = FON_cw_recovery_suppress_states
+			custom_effect_tooltip = FON_cw_recovery_suppress_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_suppress_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_recovery_suppress_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_suppress_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_recovery_suppress_state_1_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_suppress_states^num > 2 } } }
+				custom_effect_tooltip = FON_cw_recovery_suppress_state_2_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_suppress_states^num > 3 } } }
+				custom_effect_tooltip = FON_cw_recovery_suppress_state_3_tt
+			}
+			hidden_effect = {
+				custom_override_tooltip = {
+					tooltip = FON_cw_recovery_suppress_reward_tt
 					if = {
 						limit = {
-							is_controlled_by = ROOT
-							has_resistance = yes
+							NOT = {
+								any_of_scopes = {
+									array = FON_cw_recovery_suppress_states
+									always = yes
+								}
+							}
 						}
-						add_resistance = -20
+						FON_cw_recovery_select_suppress_targets_effect = yes
 					}
+					for_each_scope_loop = {
+						array = FON_cw_recovery_suppress_states
+						if = {
+							limit = {
+								is_controlled_by = ROOT
+								has_resistance = yes
+							}
+							add_resistance = -20
+						}
+					}
+					clear_array = FON_cw_recovery_suppress_states
 				}
-				clear_array = FON_cw_recovery_suppress_states
 			}
 		}
 		ai_will_do = {
@@ -543,35 +598,1224 @@ FON_after_civil_war_recovery_decision_categories = {
 			}
 		}
 		remove_effect = {
-			custom_override_tooltip = {
-				tooltip = FON_cw_recovery_appease_reward_tt
-				if = {
-					limit = {
-						NOT = {
-							any_of_scopes = {
-								array = FON_cw_recovery_appease_states
-								always = yes
-							}
-						}
-					}
-					FON_cw_recovery_select_appease_targets_effect = yes
-				}
-				for_each_scope_loop = {
-					array = FON_cw_recovery_appease_states
+			custom_effect_tooltip = FON_cw_recovery_appease_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_appease_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_recovery_appease_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_appease_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_recovery_appease_state_1_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_appease_states^num > 2 } } }
+				custom_effect_tooltip = FON_cw_recovery_appease_state_2_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_appease_states^num > 3 } } }
+				custom_effect_tooltip = FON_cw_recovery_appease_state_3_tt
+			}
+			hidden_effect = {
+				custom_override_tooltip = {
+					tooltip = FON_cw_recovery_appease_reward_tt
 					if = {
 						limit = {
-							is_controlled_by = ROOT
+							NOT = {
+								any_of_scopes = {
+									array = FON_cw_recovery_appease_states
+									always = yes
+								}
+							}
 						}
-						add_compliance = 10
+						FON_cw_recovery_select_appease_targets_effect = yes
 					}
+					for_each_scope_loop = {
+						array = FON_cw_recovery_appease_states
+						if = {
+							limit = {
+								is_controlled_by = ROOT
+							}
+							add_compliance = 10
+						}
+					}
+					clear_array = FON_cw_recovery_appease_states
 				}
-				clear_array = FON_cw_recovery_appease_states
 			}
 		}
 		ai_will_do = {
 			factor = 0
 		}
 	}
+	#重建公共剧院：文化活动帮助民众从内战中恢复。
+	FON_cw_recovery_fod_theatre = {
+		icon = GFX_DOT_Decision_Icon_03
+		allowed = { tag = FOD }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_civic_free_tt
+				FON_cw_extra_civic_free_trigger = yes
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 35
+		modifier = { consumer_goods_factor = 0.06 }
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_recovery_fod_theatre_reward_tt
+			hidden_effect = {
+				add_stability = 0.1
+				add_political_power = 60
+				add_timed_idea = { idea = FON_cw_fod_theatre_recovery days = 90 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	#工人合作社先选定可建造的州，完工时再检查控制权和槽位。
+	FON_cw_recovery_fom_cooperative = {
+		icon = GFX_DOT_Decision_Icon_01
+		allowed = { tag = FOM }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_economy_free_tt
+				FON_cw_extra_economy_free_trigger = yes
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				free_building_slots = { building = industrial_complex size > 2 }
+			}
+		}
+		fire_only_once = yes
+		cost = 35
+		days_remove = 30
+		modifier = { consumer_goods_factor = 0.04 }
+		complete_effect = {
+			hidden_effect = {
+				clear_array = FON_cw_cooperative_states
+				random_owned_controlled_state = {
+					limit = {
+						is_controlled_by = ROOT
+						free_building_slots = { building = industrial_complex size > 2 }
+					}
+					add_to_array = {
+						array = ROOT.FON_cw_cooperative_states
+						value = THIS
+					}
+				}
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_recovery_fom_cooperative_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_cooperative_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_recovery_fom_cooperative_state_0_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_cooperative_states
+					if = {
+						limit = {
+							is_owned_by = ROOT
+							is_controlled_by = ROOT
+							free_building_slots = { building = industrial_complex size > 2 }
+						}
+						add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+					}
+					else = { ROOT = { add_political_power = 35 } }
+				}
+				clear_array = FON_cw_cooperative_states
+				add_stability = 0.05
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	#听证在开工时锁定四州，结算时只处理仍由本国控制的目标。
+	FON_cw_recovery_fod_hearing = {
+		icon = GFX_DOT_Decision_Icon_02
+		allowed = { tag = FOD }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_civic_free_tt
+				FON_cw_extra_civic_free_trigger = yes
+			}
+			has_war_support > 0.049
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_recovery_appease_targets_tt
+				FON_cw_recovery_appease_targets_trigger = yes
+			}
+		}
+		fire_only_once = no
+		cost = 50
+		days_remove = 30
+		days_re_enable = 60
+		complete_effect = {
+			add_war_support = -0.05
+			hidden_effect = { FON_cw_recovery_select_hearing_targets_effect = yes }
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_recovery_fod_hearing_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_hearing_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_recovery_fod_hearing_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_hearing_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_recovery_fod_hearing_state_1_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_hearing_states^num > 2 } } }
+				custom_effect_tooltip = FON_cw_recovery_fod_hearing_state_2_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_hearing_states^num > 3 } } }
+				custom_effect_tooltip = FON_cw_recovery_fod_hearing_state_3_tt
+			}
+			hidden_effect = {
+				custom_override_tooltip = { tooltip = FON_cw_recovery_hearing_reward_tt }
+				for_each_scope_loop = {
+					array = FON_cw_recovery_hearing_states
+					if = {
+						limit = { is_controlled_by = ROOT }
+						add_resistance = -20
+						add_compliance = 15
+					}
+				}
+				clear_array = FON_cw_recovery_hearing_states
+				add_stability = 0.1
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	#归乡人口先登记，地方顺从只在目标州仍受控制时增加。
+	FON_cw_recovery_return_registry = {
+		icon = GFX_DOT_Decision_Icon_03
+		allowed = { always = yes }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_civic_free_tt
+				FON_cw_extra_civic_free_trigger = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_recovery_return_targets_tt
+				FON_cw_recovery_return_targets_trigger = yes
+			}
+		}
+		fire_only_once = no
+		cost = 35
+		days_remove = 25
+		days_re_enable = 45
+		modifier = { consumer_goods_factor = 0.05 }
+		complete_effect = {
+			hidden_effect = { FON_cw_recovery_select_return_targets_effect = yes }
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_recovery_return_registry_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_return_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_recovery_return_registry_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_recovery_return_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_recovery_return_registry_state_1_tt
+			}
+			hidden_effect = {
+				custom_override_tooltip = { tooltip = FON_cw_recovery_return_reward_tt }
+				for_each_scope_loop = {
+					array = FON_cw_recovery_return_states
+					if = {
+						limit = { is_controlled_by = ROOT }
+						add_compliance = 10
+					}
+				}
+				clear_array = FON_cw_recovery_return_states
+				add_manpower = 20000
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	# 疏通港区航道
+	FON_cw_extra_harbor = {
+		icon = GFX_DOT_Decision_Icon_01
+		allowed = { always = yes }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_economy_free_tt
+				FON_cw_extra_economy_free_trigger = yes
+			}
+			has_equipment = { convoy > 19 }
+			FON_cw_extra_harbor_targets_trigger = yes
+		}
+		fire_only_once = yes
+		cost = 30
+		days_remove = 30
+		complete_effect = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = -20 }
+			hidden_effect = {
+				FON_cw_extra_harbor_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_harbor_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_harbor_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_harbor_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_harbor_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_harbor_state_1_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_extra_harbor_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							is_owned_by = ROOT
+							is_coastal = yes
+							naval_base > 0
+							naval_base < 10
+						}
+						add_building_construction = { type = naval_base level = 1 instant_build = yes province = { all_provinces = yes limit_to_naval_base = yes } }
+					}
+				}
+				clear_array = FON_cw_extra_harbor_states
+				navy_experience = 10
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 重开沿岸船坞
+	FON_cw_extra_dockyards = {
+		icon = GFX_DOT_Decision_Icon_02
+		allowed = { always = yes }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_economy_free_tt
+				FON_cw_extra_economy_free_trigger = yes
+			}
+			has_equipment = { convoy > 49 }
+			FON_cw_extra_dockyards_targets_trigger = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 40
+		modifier = {
+			industrial_capacity_factory = -0.05
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = -50 }
+			hidden_effect = {
+				FON_cw_extra_dockyards_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_dockyards_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_dockyards_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_dockyards_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_dockyards_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_dockyards_state_1_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_extra_dockyards_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							is_owned_by = ROOT
+							is_coastal = yes
+							free_building_slots = { building = dockyard size > 0 }
+						}
+						add_building_construction = { type = dockyard level = 1 instant_build = yes }
+					}
+				}
+				clear_array = FON_cw_extra_dockyards_states
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 战地工坊转民用
+	FON_cw_extra_conversion = {
+		icon = GFX_DOT_Decision_Icon_03
+		allowed = { always = yes }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_economy_free_tt
+				FON_cw_extra_economy_free_trigger = yes
+			}
+			FON_cw_extra_conversion_targets_trigger = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 35
+		modifier = {
+			industrial_capacity_factory = -0.10
+		}
+		complete_effect = {
+			hidden_effect = {
+				FON_cw_extra_conversion_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_conversion_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_conversion_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_conversion_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_conversion_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_conversion_state_1_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_conversion_states^num > 2 } } }
+				custom_effect_tooltip = FON_cw_extra_conversion_state_2_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_extra_conversion_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							is_owned_by = ROOT
+							free_building_slots = { building = industrial_complex size > 0 }
+						}
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+				}
+				clear_array = FON_cw_extra_conversion_states
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 清理荒废农田
+	FON_cw_extra_farmland = {
+		icon = GFX_DOT_Decision_Icon_01
+		allowed = { always = yes }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_economy_free_tt
+				FON_cw_extra_economy_free_trigger = yes
+			}
+			FON_cw_extra_farmland_targets_trigger = yes
+		}
+		fire_only_once = yes
+		cost = 40
+		days_remove = 30
+		modifier = {
+			consumer_goods_factor = 0.03
+		}
+		complete_effect = {
+			hidden_effect = {
+				FON_cw_extra_farmland_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_farmland_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_farmland_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_farmland_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_farmland_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_farmland_state_1_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_extra_farmland_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							is_owned_by = ROOT
+							infrastructure < 5
+						}
+						add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					}
+				}
+				clear_array = FON_cw_extra_farmland_states
+				add_stability = 0.05
+				add_timed_idea = { idea = FON_cw_farm_relief days = 90 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 恢复地方商路
+	FON_cw_extra_trade = {
+		icon = GFX_DOT_Decision_Icon_02
+		allowed = { always = yes }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_economy_free_tt
+				FON_cw_extra_economy_free_trigger = yes
+			}
+			has_equipment = { motorized_equipment > 149 }
+			FON_cw_extra_trade_targets_trigger = yes
+		}
+		fire_only_once = yes
+		cost = 25
+		days_remove = 25
+		complete_effect = {
+			add_equipment_to_stockpile = { type = motorized_equipment amount = -150 }
+			hidden_effect = {
+				FON_cw_extra_trade_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_trade_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_trade_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_trade_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_trade_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_trade_state_1_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_extra_trade_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							is_owned_by = ROOT
+							infrastructure < 5
+						}
+						add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					}
+				}
+				clear_array = FON_cw_extra_trade_states
+				add_political_power = 60
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 召回流散技术人员
+	FON_cw_extra_technicians = {
+		icon = GFX_DOT_Decision_Icon_03
+		allowed = { always = yes }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_economy_free_tt
+				FON_cw_extra_economy_free_trigger = yes
+			}
+			NOT = { has_tech_bonus = { category = industry } }
+		}
+		fire_only_once = no
+		cost = 60
+		days_remove = 35
+		days_re_enable = 90
+		modifier = {
+			industrial_capacity_factory = -0.05
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_technicians_reward_tt
+			hidden_effect = {
+				add_tech_bonus = { name = FON_cw_technicians_bonus bonus = 0.5 uses = 1 category = industry }
+				add_timed_idea = { idea = FON_cw_technicians_output days = 60 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 重开学校与技工夜校
+	FON_cw_extra_school = {
+		icon = GFX_DOT_Decision_Icon_01
+		allowed = { always = yes }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_civic_free_tt
+				FON_cw_extra_civic_free_trigger = yes
+			}
+			NOT = { has_tech_bonus = { category = electronics } }
+		}
+		fire_only_once = no
+		cost = 40
+		days_remove = 40
+		days_re_enable = 90
+		modifier = {
+			consumer_goods_factor = 0.04
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_school_reward_tt
+			hidden_effect = {
+				add_tech_bonus = { name = FON_cw_school_bonus bonus = 0.5 uses = 1 category = electronics }
+				add_stability = 0.05
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 扩充巡回诊所
+	FON_cw_extra_clinic = {
+		icon = GFX_DOT_Decision_Icon_02
+		allowed = { always = yes }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_civic_free_tt
+				FON_cw_extra_civic_free_trigger = yes
+			}
+			has_equipment = { support_equipment > 99 }
+		}
+		fire_only_once = no
+		cost = 30
+		days_remove = 30
+		days_re_enable = 60
+		complete_effect = {
+			add_equipment_to_stockpile = { type = support_equipment amount = -100 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_clinic_reward_tt
+			hidden_effect = {
+				add_manpower = 12000
+				add_stability = 0.06
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 地方档案重建
+	FON_cw_extra_archives = {
+		icon = GFX_DOT_Decision_Icon_03
+		allowed = { always = yes }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_civic_free_tt
+				FON_cw_extra_civic_free_trigger = yes
+			}
+			has_equipment = { infantry_equipment > 499 }
+			FON_cw_extra_archives_targets_trigger = yes
+		}
+		fire_only_once = no
+		cost = 40
+		days_remove = 25
+		days_re_enable = 45
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -500 }
+			hidden_effect = {
+				FON_cw_extra_archives_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_archives_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_archives_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_archives_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_archives_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_archives_state_1_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_archives_states^num > 2 } } }
+				custom_effect_tooltip = FON_cw_extra_archives_state_2_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_extra_archives_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							NOT = { is_core_of = ROOT }
+						}
+						add_compliance = 10
+						add_resistance = -10
+					}
+				}
+				clear_array = FON_cw_extra_archives_states
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 旧军械集中整修
+	FON_cw_extra_arms = {
+		icon = GFX_DOT_Decision_Icon_01
+		allowed = { always = yes }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_military_free_tt
+				FON_cw_extra_military_free_trigger = yes
+			}
+			has_equipment = { infantry_equipment > 999 }
+			has_equipment = { support_equipment > 99 }
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 20
+		days_re_enable = 45
+		modifier = {
+			industrial_capacity_factory = -0.05
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -1000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = -100 }
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_arms_reward_tt
+			hidden_effect = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = ROOT }
+				army_experience = 10
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 复员军官训练地方预备队
+	FON_cw_extra_reserve = {
+		icon = GFX_DOT_Decision_Icon_02
+		allowed = { always = yes }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_military_free_tt
+				FON_cw_extra_military_free_trigger = yes
+			}
+			command_power > 24.9
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 25
+		days_re_enable = 60
+		modifier = {
+			training_time_army_factor = 0.10
+		}
+		complete_effect = {
+			add_command_power = -25
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_reserve_reward_tt
+			hidden_effect = {
+				army_experience = 25
+				add_manpower = 10000
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 地方名流认捐
+	FON_cw_extra_fod_patron = {
+		icon = GFX_DOT_Decision_Icon_03
+		allowed = { tag = FOD }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_economy_free_tt
+				FON_cw_extra_economy_free_trigger = yes
+			}
+			has_stability > 0.049
+			FON_cw_extra_fod_patron_targets_trigger = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 30
+		modifier = {
+			political_power_gain = -0.4
+		}
+		complete_effect = {
+			add_stability = -0.05
+			hidden_effect = {
+				FON_cw_extra_fod_patron_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_fod_patron_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_fod_patron_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_fod_patron_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_fod_patron_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_fod_patron_state_1_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_fod_patron_states^num > 2 } } }
+				custom_effect_tooltip = FON_cw_extra_fod_patron_state_2_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_extra_fod_patron_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							is_owned_by = ROOT
+							free_building_slots = { building = industrial_complex size > 0 }
+						}
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+				}
+				clear_array = FON_cw_extra_fod_patron_states
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 梅堡机床支援队
+	FON_cw_extra_fom_machines = {
+		icon = GFX_DOT_Decision_Icon_01
+		allowed = { tag = FOM }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_economy_free_tt
+				FON_cw_extra_economy_free_trigger = yes
+			}
+			has_equipment = { support_equipment > 149 }
+			FON_cw_extra_fom_machines_targets_trigger = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 30
+		modifier = {
+			industrial_capacity_factory = -0.10
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = support_equipment amount = -150 }
+			hidden_effect = {
+				FON_cw_extra_fom_machines_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_fom_machines_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_fom_machines_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_fom_machines_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_fom_machines_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_fom_machines_state_1_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_extra_fom_machines_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							is_owned_by = ROOT
+							free_building_slots = { building = arms_factory size > 0 }
+						}
+						add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					}
+				}
+				clear_array = FON_cw_extra_fom_machines_states
+				army_experience = 15
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 解除紧急配给
+	FON_cw_extra_fom_ration = {
+		icon = GFX_DOT_Decision_Icon_02
+		allowed = { tag = FOM }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_civic_free_tt
+				FON_cw_extra_civic_free_trigger = yes
+			}
+			has_war_support > 0.049
+			FON_cw_extra_fom_ration_targets_trigger = yes
+		}
+		fire_only_once = yes
+		cost = 20
+		days_remove = 25
+		complete_effect = {
+			add_war_support = -0.05
+			hidden_effect = {
+				FON_cw_extra_fom_ration_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_fom_ration_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_fom_ration_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_fom_ration_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_fom_ration_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_fom_ration_state_1_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_fom_ration_states^num > 2 } } }
+				custom_effect_tooltip = FON_cw_extra_fom_ration_state_2_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_extra_fom_ration_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							NOT = { is_core_of = ROOT }
+						}
+						add_compliance = 8
+					}
+				}
+				clear_array = FON_cw_extra_fom_ration_states
+				add_stability = 0.12
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 壁炉之家安置网络
+	FON_cw_extra_hzh_shelter = {
+		icon = GFX_DOT_Decision_Icon_03
+		allowed = { tag = HZH }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_civic_free_tt
+				FON_cw_extra_civic_free_trigger = yes
+			}
+			has_equipment = { support_equipment > 99 }
+			FON_cw_extra_hzh_shelter_targets_trigger = yes
+		}
+		fire_only_once = no
+		cost = 30
+		days_remove = 25
+		days_re_enable = 60
+		complete_effect = {
+			add_equipment_to_stockpile = { type = support_equipment amount = -100 }
+			hidden_effect = {
+				FON_cw_extra_hzh_shelter_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_hzh_shelter_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_hzh_shelter_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_hzh_shelter_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_hzh_shelter_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_hzh_shelter_state_1_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_extra_hzh_shelter_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							NOT = { is_core_of = ROOT }
+						}
+						add_compliance = 8
+					}
+				}
+				clear_array = FON_cw_extra_hzh_shelter_states
+				add_manpower = 18000
+				add_stability = 0.06
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 北国工程承包团
+	FON_cw_extra_hzh_contract = {
+		icon = GFX_DOT_Decision_Icon_01
+		allowed = { tag = HZH }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_economy_free_tt
+				FON_cw_extra_economy_free_trigger = yes
+			}
+			country_exists = SNE
+			NOT = { has_war_with = SNE }
+			FON_cw_extra_hzh_contract_targets_trigger = yes
+		}
+		fire_only_once = yes
+		cost = 20
+		days_remove = 40
+		modifier = {
+			consumer_goods_factor = 0.08
+		}
+		complete_effect = {
+			hidden_effect = {
+				FON_cw_extra_hzh_contract_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_hzh_contract_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_hzh_contract_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_hzh_contract_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_hzh_contract_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_hzh_contract_state_1_tt
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						country_exists = SNE
+						NOT = { has_war_with = SNE }
+					}
+					for_each_scope_loop = {
+						array = FON_cw_extra_hzh_contract_states
+						if = {
+							limit = {
+								is_controlled_by = ROOT
+								is_owned_by = ROOT
+								free_building_slots = { building = industrial_complex size > 1 }
+							}
+							add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+						}
+						else = { ROOT = { add_political_power = 10 } }
+					}
+					add_timed_idea = { idea = FON_cw_hzh_debt days = 90 }
+				}
+				else = { add_political_power = 20 }
+				clear_array = FON_cw_extra_hzh_contract_states
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 接管遗留仓储
+	FON_cw_extra_hzh_depot = {
+		icon = GFX_DOT_Decision_Icon_02
+		allowed = { tag = HZH }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_military_free_tt
+				FON_cw_extra_military_free_trigger = yes
+			}
+			command_power > 19.9
+			has_stability > 0.039
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 20
+		complete_effect = {
+			add_command_power = -20
+			add_stability = -0.04
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_hzh_depot_reward_tt
+			hidden_effect = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = ROOT }
+				add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = ROOT }
+				add_equipment_to_stockpile = { type = motorized_equipment amount = 80 producer = ROOT }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 灰河互助工棚
+	FON_cw_extra_pbf_shed = {
+		icon = GFX_DOT_Decision_Icon_03
+		allowed = { tag = PBF }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_economy_free_tt
+				FON_cw_extra_economy_free_trigger = yes
+			}
+			has_equipment = { infantry_equipment > 799 }
+			FON_cw_extra_pbf_shed_targets_trigger = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 25
+		modifier = {
+			consumer_goods_factor = 0.04
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -800 }
+			hidden_effect = {
+				FON_cw_extra_pbf_shed_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_pbf_shed_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_pbf_shed_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_pbf_shed_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_pbf_shed_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_pbf_shed_state_1_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_extra_pbf_shed_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							is_owned_by = ROOT
+							free_building_slots = { building = industrial_complex size > 0 }
+						}
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+				}
+				clear_array = FON_cw_extra_pbf_shed_states
+				add_manpower = 10000
+				add_stability = 0.05
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 街区自治调解会
+	FON_cw_extra_pbf_council = {
+		icon = GFX_DOT_Decision_Icon_01
+		allowed = { tag = PBF }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_civic_free_tt
+				FON_cw_extra_civic_free_trigger = yes
+			}
+			FON_cw_extra_pbf_council_targets_trigger = yes
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 30
+		days_re_enable = 60
+		modifier = {
+			political_power_gain = -0.5
+		}
+		complete_effect = {
+			hidden_effect = {
+				FON_cw_extra_pbf_council_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_pbf_council_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_pbf_council_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_pbf_council_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_pbf_council_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_pbf_council_state_1_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_pbf_council_states^num > 2 } } }
+				custom_effect_tooltip = FON_cw_extra_pbf_council_state_2_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_pbf_council_states^num > 3 } } }
+				custom_effect_tooltip = FON_cw_extra_pbf_council_state_3_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_extra_pbf_council_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							NOT = { is_core_of = ROOT }
+						}
+						add_compliance = 12
+					}
+				}
+				clear_array = FON_cw_extra_pbf_council_states
+				add_stability = 0.06
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 刺玫会运输互助
+	FON_cw_extra_pbf_transport = {
+		icon = GFX_DOT_Decision_Icon_02
+		allowed = { tag = PBF }
+		visible = { has_country_flag = FON_after_civil_war_recovery_begins_flag }
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = FON_cw_extra_economy_free_tt
+				FON_cw_extra_economy_free_trigger = yes
+			}
+			has_equipment = { motorized_equipment > 99 }
+			has_equipment = { convoy > 19 }
+			FON_cw_extra_pbf_transport_targets_trigger = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 30
+		complete_effect = {
+			add_equipment_to_stockpile = { type = motorized_equipment amount = -100 }
+			add_equipment_to_stockpile = { type = convoy_1 amount = -20 }
+			hidden_effect = {
+				FON_cw_extra_pbf_transport_select_effect = yes
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_cw_extra_pbf_transport_reward_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_pbf_transport_states^num > 0 } } }
+				custom_effect_tooltip = FON_cw_extra_pbf_transport_state_0_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_pbf_transport_states^num > 1 } } }
+				custom_effect_tooltip = FON_cw_extra_pbf_transport_state_1_tt
+			}
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_cw_extra_pbf_transport_states^num > 2 } } }
+				custom_effect_tooltip = FON_cw_extra_pbf_transport_state_2_tt
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = FON_cw_extra_pbf_transport_states
+					if = {
+						limit = {
+							is_controlled_by = ROOT
+							is_owned_by = ROOT
+							infrastructure < 5
+						}
+						add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					}
+				}
+				clear_array = FON_cw_extra_pbf_transport_states
+				add_timed_idea = { idea = FON_cw_pbf_transport days = 90 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 }
 
 
