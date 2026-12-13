@@ -195,7 +195,7 @@ FON_debug_decision_categories = {
 		}
 		priority = 88
 	}
-	#查看当前下属国家的复兴状态，不修改发展值。
+	#打开或收起复兴状态分类，不修改发展值。
 	FON_debug_revival_status = {
 		allowed = {
 			OR = {
@@ -211,11 +211,66 @@ FON_debug_decision_categories = {
 		cost = 0
 		fire_only_once = no
 		complete_effect = {
-			country_event = { id = FON_revival_debug.1 }
+			if = {
+				limit = { has_country_flag = FON_revival_debug_panel_open }
+				clr_country_flag = FON_revival_debug_panel_open
+			}
+			else = { set_country_flag = FON_revival_debug_panel_open }
 		}
 		priority = 87
 	}
 
+}
+
+# 调试操作集中在读数分类，三组分别测试发展值与等级升级。
+FON_revival_debug_decision_categories = {
+	FON_revival_debug_economy_100 = {
+		icon = generic_economy
+		visible = { is_debug = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { Industry_development_var = 100 }
+			add_to_variable = { agricultural_development_var = 100 }
+			FON_revival_recheck = yes
+		}
+	}
+	FON_revival_debug_knowledge_100 = {
+		icon = generic_research
+		visible = { is_debug = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { Army_development_var = 100 }
+			add_to_variable = { Research_development_var = 100 }
+			FON_revival_recheck = yes
+		}
+	}
+	FON_revival_debug_governance_100 = {
+		icon = generic_propaganda
+		visible = { is_debug = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { Government_Control_development_var = 100 }
+			add_to_variable = { Country_Scale_development_var = 100 }
+			FON_revival_recheck = yes
+		}
+	}
+	FON_revival_debug_all_100 = {
+		icon = generic_propaganda
+		visible = { is_debug = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = { FON_revival_debug_add_100 = yes }
+	}
+	FON_revival_debug_all_1500 = {
+		icon = generic_propaganda
+		visible = { is_debug = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = { FON_revival_debug_add_1500 = yes }
+	}
 }
 
 #内战后恢复决议
