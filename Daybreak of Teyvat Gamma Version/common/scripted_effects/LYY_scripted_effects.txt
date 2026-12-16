@@ -88,6 +88,7 @@ LYY_setup_civil_war = {
 		# every_owned_state = { add_claim_by = LYY }
 		load_focus_tree = LYY_Neo_Focus		# load_focus_tree = LYY_focus	
 		inherit_technology = LYY
+		LYY_Copy_Doctrines = yes
 		# inherit_national_focus = LYY		
 		add_equipment_to_stockpile = {
 			type = infantry_equipment
@@ -182,6 +183,7 @@ LYY_setup_civil_war = {
 		# every_owned_state = { add_claim_by = LYY }
 		load_focus_tree = LYY_Neo_Focus		# load_focus_tree = LYY_focus
 		inherit_technology = LYY
+		LYY_Copy_Doctrines = yes
 		# inherit_national_focus = LYY
 		# [注销] unlock_national_focus = Send_Rock_Emperor_to_the_Guillotine  # 该焦点在全部 MOD 与原版中均未定义
 		# [注销] unlock_national_focus = War_and_Peace  # 该焦点在全部 MOD 与原版中均未定义
@@ -284,6 +286,7 @@ LYY_SHP_civil_war = {
 		# every_owned_state = { add_claim_by = LYY }
 		load_focus_tree = LYY_Neo_Focus		# load_focus_tree = LYY_focus
 		inherit_technology = LYY
+		LYY_Copy_Doctrines = yes
 		# inherit_national_focus = LYY	
 		add_equipment_to_stockpile = {
 			type = infantry_equipment
@@ -360,10 +363,15 @@ LYY_SHP_civil_war = {
 
 LYY_Army_civil_war = {
 	LYY = {
+		# 2026-12-17：显式写出 stockpile_ratio / army_ratio / navy_ratio / air_ratio，
+		# 确保内战各方按比例分得原有装备库存与部队（此前未写明 stockpile_ratio，装备未随部队一同切分）。
 		transfer_units_fraction = {
 			target = KQP
 			size = 0.3
+			stockpile_ratio = 0.3
+			army_ratio = 0.3
 			navy_ratio = 0.3
+			air_ratio = 0.3
 			keep_unit_leaders_trigger = {
 				always = yes
 			}
@@ -371,7 +379,43 @@ LYY_Army_civil_war = {
 		transfer_units_fraction = {
 			target = GYP
 			size = 0.3
+			stockpile_ratio = 0.3
+			army_ratio = 0.3
 			navy_ratio = 0.3
+			air_ratio = 0.3
+			keep_unit_leaders_trigger = {
+				always = yes
+			}
+		}
+		transfer_units_fraction = {
+			target = SHP
+			size = 0.1
+			stockpile_ratio = 0.1
+			army_ratio = 0.1
+			navy_ratio = 0.1
+			air_ratio = 0.1
+			keep_unit_leaders_trigger = {
+				always = yes
+			}
+		}
+		transfer_units_fraction = {
+			target = CYG
+			size = 0.1
+			stockpile_ratio = 0.1
+			army_ratio = 0.1
+			navy_ratio = 0.1
+			air_ratio = 0.1
+			keep_unit_leaders_trigger = {
+				always = yes
+			}
+		}
+		transfer_units_fraction = {
+			target = YLH
+			size = 0.1
+			stockpile_ratio = 0.1
+			army_ratio = 0.1
+			navy_ratio = 0.1
+			air_ratio = 0.1
 			keep_unit_leaders_trigger = {
 				always = yes
 			}
@@ -519,6 +563,7 @@ LYY_YLH_civil_war = {
 		# every_owned_state = { add_claim_by = LYY }
 		load_focus_tree = LYY_Neo_Focus
 		inherit_technology = LYY
+		LYY_Copy_Doctrines = yes
 		# [注销] unlock_national_focus = Send_Rock_Emperor_to_the_Guillotine  # 该焦点在全部 MOD 与原版中均未定义
 		# [注销] unlock_national_focus = War_and_Peace  # 该焦点在全部 MOD 与原版中均未定义
 		# [注销] unlock_national_focus = Immortal_Heavenly_Palace  # 该焦点在全部 MOD 与原版中均未定义
@@ -603,6 +648,7 @@ LYY_CYG_civil_war = {
 		# every_owned_state = { add_claim_by = LYY }
 		load_focus_tree = LYY_Neo_Focus		# load_focus_tree = LYY_focus
 		inherit_technology = LYY
+		LYY_Copy_Doctrines = yes
 		# inherit_national_focus = LYY	
 		add_equipment_to_stockpile = {
 			type = infantry_equipment
@@ -628,3 +674,120 @@ LYY_CYG_civil_war = {
 	#	keep_unit_leaders_trigger = { always = yes }
 	# }
 }
+
+#############
+# 学说复制（2026-12-17）：在当前国家作用域内，把 LYY 的国策学说（大战术+子学说）配置逐项抄入。
+# 注意：inherit_technology 只复制科技树，不复制 common/doctrines 下的学说配置。
+#############
+LYY_Copy_Doctrines = {
+	hidden_effect = {
+		if = { limit = { LYY = { has_doctrine = new_strategic_destruction } } set_grand_doctrine = new_strategic_destruction }
+		if = { limit = { LYY = { has_doctrine = new_battlefield_support } } set_grand_doctrine = new_battlefield_support }
+		if = { limit = { LYY = { has_doctrine = new_operational_integrity } } set_grand_doctrine = new_operational_integrity }
+		if = { limit = { LYY = { has_doctrine = new_mobile_warfare } } set_grand_doctrine = new_mobile_warfare }
+		if = { limit = { LYY = { has_doctrine = superior_firepower } } set_grand_doctrine = superior_firepower }
+		if = { limit = { LYY = { has_doctrine = grand_battleplan } } set_grand_doctrine = grand_battleplan }
+		if = { limit = { LYY = { has_doctrine = mass_assault } } set_grand_doctrine = mass_assault }
+		if = { limit = { LYY = { has_doctrine = new_fleet_in_being } } set_grand_doctrine = new_fleet_in_being }
+		if = { limit = { LYY = { has_doctrine = new_convoy_raiding } } set_grand_doctrine = new_convoy_raiding }
+		if = { limit = { LYY = { has_doctrine = new_base_strike } } set_grand_doctrine = new_base_strike }
+		if = { limit = { LYY = { has_doctrine = special_forces_quantity } } set_grand_doctrine = special_forces_quantity }
+		if = { limit = { LYY = { has_doctrine = special_forces_quality } } set_grand_doctrine = special_forces_quality }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_fighter_homeland_defense } } set_sub_doctrine = air_subdoctrine_fighter_homeland_defense }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_escort_fighter } } set_sub_doctrine = air_subdoctrine_escort_fighter }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_fighter_bombers } } set_sub_doctrine = air_subdoctrine_fighter_bombers }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_tactical_flexibility } } set_sub_doctrine = air_subdoctrine_tactical_flexibility }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_dogfighting_mastery } } set_sub_doctrine = air_subdoctrine_dogfighting_mastery }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_fighter_central_field } } set_sub_doctrine = air_subdoctrine_fighter_central_field }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_night_bombing } } set_sub_doctrine = air_subdoctrine_night_bombing }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_carpet_bombing } } set_sub_doctrine = air_subdoctrine_carpet_bombing }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_deep_air_raids } } set_sub_doctrine = air_subdoctrine_deep_air_raids }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_flying_fortresses } } set_sub_doctrine = air_subdoctrine_flying_fortresses }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_coastal_air_patrol } } set_sub_doctrine = air_subdoctrine_coastal_air_patrol }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_open_ocean_air_patrol } } set_sub_doctrine = air_subdoctrine_open_ocean_air_patrol }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_heavy_aircraft_focus } } set_sub_doctrine = air_subdoctrine_heavy_aircraft_focus }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_bomber_interception } } set_sub_doctrine = air_subdoctrine_bomber_interception }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_long_range_escort } } set_sub_doctrine = air_subdoctrine_long_range_escort }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_operational_air_support } } set_sub_doctrine = air_subdoctrine_operational_air_support }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_tactical_battlefield_support } } set_sub_doctrine = air_subdoctrine_tactical_battlefield_support }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_theater_interdiction } } set_sub_doctrine = air_subdoctrine_theater_interdiction }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_aerial_reconnaissance } } set_sub_doctrine = air_subdoctrine_aerial_reconnaissance }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_flying_artillery } } set_sub_doctrine = air_subdoctrine_flying_artillery }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_dive_bombers } } set_sub_doctrine = air_subdoctrine_dive_bombers }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_flexible_fire_support } } set_sub_doctrine = air_subdoctrine_flexible_fire_support }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_carrier_strikes } } set_sub_doctrine = air_subdoctrine_carrier_strikes }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_naval_strike_tactics } } set_sub_doctrine = air_subdoctrine_naval_strike_tactics }
+		if = { limit = { LYY = { has_doctrine = air_subdoctrine_naval_torpedo_tactics } } set_sub_doctrine = air_subdoctrine_naval_torpedo_tactics }
+		if = { limit = { LYY = { has_doctrine = armored_spearhead } } set_sub_doctrine = armored_spearhead }
+		if = { limit = { LYY = { has_doctrine = armored_spearhead_no_lar } } set_sub_doctrine = armored_spearhead_no_lar }
+		if = { limit = { LYY = { has_doctrine = armored_infantry_support } } set_sub_doctrine = armored_infantry_support }
+		if = { limit = { LYY = { has_doctrine = streamlined_deployment } } set_sub_doctrine = streamlined_deployment }
+		if = { limit = { LYY = { has_doctrine = mobile_defense } } set_sub_doctrine = mobile_defense }
+		if = { limit = { LYY = { has_doctrine = armored_cavalry } } set_sub_doctrine = armored_cavalry }
+		if = { limit = { LYY = { has_doctrine = armored_cavalry_no_lar } } set_sub_doctrine = armored_cavalry_no_lar }
+		if = { limit = { LYY = { has_doctrine = tank_destroyer_force } } set_sub_doctrine = tank_destroyer_force }
+		if = { limit = { LYY = { has_doctrine = fire_concentration } } set_sub_doctrine = fire_concentration }
+		if = { limit = { LYY = { has_doctrine = anti_tank_frontline } } set_sub_doctrine = anti_tank_frontline }
+		if = { limit = { LYY = { has_doctrine = flying_batteries } } set_sub_doctrine = flying_batteries }
+		if = { limit = { LYY = { has_doctrine = air_cavalry } } set_sub_doctrine = air_cavalry }
+		if = { limit = { LYY = { has_doctrine = mobile_recon_and_assault } } set_sub_doctrine = mobile_recon_and_assault }
+		if = { limit = { LYY = { has_doctrine = mobile_recon_and_assault_no_lar } } set_sub_doctrine = mobile_recon_and_assault_no_lar }
+		if = { limit = { LYY = { has_doctrine = self_propelled_support } } set_sub_doctrine = self_propelled_support }
+		if = { limit = { LYY = { has_doctrine = siege_artillery } } set_sub_doctrine = siege_artillery }
+		if = { limit = { LYY = { has_doctrine = field_engineering } } set_sub_doctrine = field_engineering }
+		if = { limit = { LYY = { has_doctrine = mobile_infantry } } set_sub_doctrine = mobile_infantry }
+		if = { limit = { LYY = { has_doctrine = defensive_postures } } set_sub_doctrine = defensive_postures }
+		if = { limit = { LYY = { has_doctrine = large_unit_tactics } } set_sub_doctrine = large_unit_tactics }
+		if = { limit = { LYY = { has_doctrine = assault_infantry } } set_sub_doctrine = assault_infantry }
+		if = { limit = { LYY = { has_doctrine = mounted_infantry } } set_sub_doctrine = mounted_infantry }
+		if = { limit = { LYY = { has_doctrine = commandos } } set_sub_doctrine = commandos }
+		if = { limit = { LYY = { has_doctrine = irregulars } } set_sub_doctrine = irregulars }
+		if = { limit = { LYY = { has_doctrine = peoples_war } } set_sub_doctrine = peoples_war }
+		if = { limit = { LYY = { has_doctrine = great_war_infantry } } set_sub_doctrine = great_war_infantry }
+		if = { limit = { LYY = { has_doctrine = mission_type_tactics } } set_sub_doctrine = mission_type_tactics }
+		if = { limit = { LYY = { has_doctrine = last_stand } } set_sub_doctrine = last_stand }
+		if = { limit = { LYY = { has_doctrine = infiltration_tactics } } set_sub_doctrine = infiltration_tactics }
+		if = { limit = { LYY = { has_doctrine = grand_assault } } set_sub_doctrine = grand_assault }
+		if = { limit = { LYY = { has_doctrine = deep_battle } } set_sub_doctrine = deep_battle }
+		if = { limit = { LYY = { has_doctrine = deep_battle_no_lar } } set_sub_doctrine = deep_battle_no_lar }
+		if = { limit = { LYY = { has_doctrine = guerilla_war } } set_sub_doctrine = guerilla_war }
+		if = { limit = { LYY = { has_doctrine = rapid_domination } } set_sub_doctrine = rapid_domination }
+		if = { limit = { LYY = { has_doctrine = expeditionary_warfare } } set_sub_doctrine = expeditionary_warfare }
+		if = { limit = { LYY = { has_doctrine = dispersed_operations } } set_sub_doctrine = dispersed_operations }
+		if = { limit = { LYY = { has_doctrine = line_of_battle } } set_sub_doctrine = line_of_battle }
+		if = { limit = { LYY = { has_doctrine = battlecruiser_supremacy } } set_sub_doctrine = battlecruiser_supremacy }
+		if = { limit = { LYY = { has_doctrine = armored_raiders } } set_sub_doctrine = armored_raiders }
+		if = { limit = { LYY = { has_doctrine = coastal_defence_fleet } } set_sub_doctrine = coastal_defence_fleet }
+		if = { limit = { LYY = { has_doctrine = naval_gunfire_support } } set_sub_doctrine = naval_gunfire_support }
+		if = { limit = { LYY = { has_doctrine = battleship_antiair_screen } } set_sub_doctrine = battleship_antiair_screen }
+		if = { limit = { LYY = { has_doctrine = carrier_battlegroups } } set_sub_doctrine = carrier_battlegroups }
+		if = { limit = { LYY = { has_doctrine = floating_airfields } } set_sub_doctrine = floating_airfields }
+		if = { limit = { LYY = { has_doctrine = escort_carrier_support } } set_sub_doctrine = escort_carrier_support }
+		if = { limit = { LYY = { has_doctrine = broad_naval_support } } set_sub_doctrine = broad_naval_support }
+		if = { limit = { LYY = { has_doctrine = massed_carrier_fleet } } set_sub_doctrine = massed_carrier_fleet }
+		if = { limit = { LYY = { has_doctrine = light_task_forces } } set_sub_doctrine = light_task_forces }
+		if = { limit = { LYY = { has_doctrine = convoy_escort } } set_sub_doctrine = convoy_escort }
+		if = { limit = { LYY = { has_doctrine = support_integrated_operations } } set_sub_doctrine = support_integrated_operations }
+		if = { limit = { LYY = { has_doctrine = hunter_killers } } set_sub_doctrine = hunter_killers }
+		if = { limit = { LYY = { has_doctrine = torpedo_primacy } } set_sub_doctrine = torpedo_primacy }
+		if = { limit = { LYY = { has_doctrine = anti_aircraft_cruisers } } set_sub_doctrine = anti_aircraft_cruisers }
+		if = { limit = { LYY = { has_doctrine = screen_support_focus } } set_sub_doctrine = screen_support_focus }
+		if = { limit = { LYY = { has_doctrine = jeune_ecole } } set_sub_doctrine = jeune_ecole }
+		if = { limit = { LYY = { has_doctrine = patrol_boats } } set_sub_doctrine = patrol_boats }
+		if = { limit = { LYY = { has_doctrine = wolfpacks } } set_sub_doctrine = wolfpacks }
+		if = { limit = { LYY = { has_doctrine = submarine_fleet_operations } } set_sub_doctrine = submarine_fleet_operations }
+		if = { limit = { LYY = { has_doctrine = capital_hunters } } set_sub_doctrine = capital_hunters }
+		if = { limit = { LYY = { has_doctrine = submarine_coastal_defense } } set_sub_doctrine = submarine_coastal_defense }
+		if = { limit = { LYY = { has_doctrine = coastal_minelaying } } set_sub_doctrine = coastal_minelaying }
+		if = { limit = { LYY = { has_doctrine = long_range_submarines } } set_sub_doctrine = long_range_submarines }
+		if = { limit = { LYY = { has_doctrine = mountaineers_1 } } set_sub_doctrine = mountaineers_1 }
+		if = { limit = { LYY = { has_doctrine = mountaineers_2 } } set_sub_doctrine = mountaineers_2 }
+		if = { limit = { LYY = { has_doctrine = marines_1 } } set_sub_doctrine = marines_1 }
+		if = { limit = { LYY = { has_doctrine = marines_2 } } set_sub_doctrine = marines_2 }
+		if = { limit = { LYY = { has_doctrine = paratroopers_1 } } set_sub_doctrine = paratroopers_1 }
+		if = { limit = { LYY = { has_doctrine = paratroopers_2 } } set_sub_doctrine = paratroopers_2 }
+		if = { limit = { LYY = { has_doctrine = rangers_1 } } set_sub_doctrine = rangers_1 }
+		if = { limit = { LYY = { has_doctrine = rangers_2 } } set_sub_doctrine = rangers_2 }
+	}
+}
+
