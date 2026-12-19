@@ -1,0 +1,228 @@
+DOT_debug_access = {
+	is_debug = yes
+	is_ai = no
+	has_variable = DOT_debug_page
+}
+
+# 与 FON_revival_recheck 的实际适用范围一致。
+DOT_debug_revival_country = {
+	OR = { tag = FOD tag = FOM tag = HZH tag = PBF }
+}
+
+DOT_debug_is_fon = {
+	tag = FON
+}
+
+DOT_debug_is_cw = {
+	DOT_debug_revival_country = yes
+	NOT = { OR = { tag = FON } }
+}
+
+DOT_debug_is_law = {
+	original_tag = LAW
+	NOT = { OR = { tag = FON DOT_debug_revival_country = yes } }
+}
+
+DOT_debug_is_dva = {
+	original_tag = DVA
+	NOT = { OR = { tag = FON DOT_debug_revival_country = yes original_tag = LAW } }
+}
+
+DOT_debug_is_vna = {
+	tag = VNA
+	NOT = { OR = { tag = FON DOT_debug_revival_country = yes original_tag = LAW original_tag = DVA } }
+}
+
+# 每次只显示一个完整窗口，未识别的旧页码回到本国页。
+
+DOT_debug_confirming = {
+	OR = {
+		check_variable = { var = DOT_debug_page value = 101 compare = equals }
+		check_variable = { var = DOT_debug_page value = 102 compare = equals }
+		check_variable = { var = DOT_debug_page value = 103 compare = equals }
+		check_variable = { var = DOT_debug_page value = 104 compare = equals }
+		check_variable = { var = DOT_debug_page value = 105 compare = equals }
+		check_variable = { var = DOT_debug_page value = 106 compare = equals }
+		check_variable = { var = DOT_debug_page value = 107 compare = equals }
+		check_variable = { var = DOT_debug_page value = 108 compare = equals }
+		check_variable = { var = DOT_debug_page value = 109 compare = equals }
+		check_variable = { var = DOT_debug_page value = 110 compare = equals }
+		check_variable = { var = DOT_debug_page value = 111 compare = equals }
+		check_variable = { var = DOT_debug_page value = 112 compare = equals }
+		check_variable = { var = DOT_debug_page value = 113 compare = equals }
+		check_variable = { var = DOT_debug_page value = 114 compare = equals }
+		check_variable = { var = DOT_debug_page value = 115 compare = equals }
+		check_variable = { var = DOT_debug_page value = 116 compare = equals }
+		check_variable = { var = DOT_debug_page value = 117 compare = equals }
+		check_variable = { var = DOT_debug_page value = 118 compare = equals }
+		check_variable = { var = DOT_debug_page value = 119 compare = equals }
+		check_variable = { var = DOT_debug_page value = 120 compare = equals }
+		check_variable = { var = DOT_debug_page value = 121 compare = equals }
+	}
+}
+
+DOT_debug_home = {
+	NOT = {
+		OR = {
+			check_variable = { var = DOT_debug_page value = 2 compare = equals }
+			check_variable = { var = DOT_debug_page value = 3 compare = equals }
+			check_variable = { var = DOT_debug_page value = 4 compare = equals }
+			DOT_debug_confirming = yes
+		}
+	}
+}
+
+DOT_debug_view_fon = {
+	DOT_debug_access = yes
+	DOT_debug_home = yes
+	DOT_debug_is_fon = yes
+}
+
+DOT_debug_view_cw = {
+	DOT_debug_access = yes
+	DOT_debug_home = yes
+	DOT_debug_is_cw = yes
+}
+
+DOT_debug_view_law = {
+	DOT_debug_access = yes
+	DOT_debug_home = yes
+	DOT_debug_is_law = yes
+}
+
+DOT_debug_view_dva = {
+	DOT_debug_access = yes
+	DOT_debug_home = yes
+	DOT_debug_is_dva = yes
+}
+
+DOT_debug_view_vna = {
+	DOT_debug_access = yes
+	DOT_debug_home = yes
+	DOT_debug_is_vna = yes
+}
+
+DOT_debug_view_index = {
+	DOT_debug_access = yes
+	OR = {
+		check_variable = { var = DOT_debug_page value = 3 compare = equals }
+		AND = {
+			DOT_debug_home = yes
+			DOT_debug_is_fon = no
+			DOT_debug_is_cw = no
+			DOT_debug_is_law = no
+			DOT_debug_is_dva = no
+			DOT_debug_is_vna = no
+		}
+	}
+}
+
+DOT_debug_view_rev = {
+	DOT_debug_access = yes
+	check_variable = { var = DOT_debug_page value = 2 compare = equals }
+}
+
+DOT_debug_view_confirm = {
+	DOT_debug_access = yes
+	DOT_debug_confirming = yes
+}
+
+DOT_debug_can_execute = {
+	DOT_debug_view_confirm = yes
+	OR = {
+		AND = {
+			check_variable = { var = DOT_debug_page value = 101 compare = equals }
+			DOT_debug_is_fon = yes
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 102 compare = equals }
+			DOT_debug_is_fon = yes
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 103 compare = equals }
+			DOT_debug_is_fon = yes
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 104 compare = equals }
+			DOT_debug_is_cw = yes
+			tag = FOD has_war_with = PBF NOT = { has_country_flag = FON_cw_rear_opened }
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 105 compare = equals }
+			DOT_debug_is_cw = yes
+			tag = PBF has_war_with = FOD NOT = { has_country_flag = PBF_cw_rear_opened }
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 106 compare = equals }
+			DOT_debug_is_vna = yes
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 107 compare = equals }
+			DOT_debug_is_dva = yes
+			MOT = { exists = yes NOT = { has_country_flag = MOT_aggressive } }
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 108 compare = equals }
+			DOT_debug_is_dva = yes
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 109 compare = equals }
+			DOT_debug_is_dva = yes
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 110 compare = equals }
+			DOT_debug_is_dva = yes
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 111 compare = equals }
+			DOT_debug_is_dva = yes
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 112 compare = equals }
+			DOT_debug_is_dva = yes
+			NOT = { has_completed_focus = DVA_break_with_the_past }
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 113 compare = equals }
+			DOT_debug_is_dva = yes
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 114 compare = equals }
+			DOT_debug_is_dva = yes
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 115 compare = equals }
+			DOT_debug_is_dva = yes
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 116 compare = equals }
+			DOT_debug_is_dva = yes
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 117 compare = equals }
+			DOT_debug_is_dva = yes
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 118 compare = equals }
+			DOT_debug_is_dva = yes
+			NOT = { has_global_flag = DOT_aircraft_fly }
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 119 compare = equals }
+			DOT_debug_is_dva = yes
+			SDS = { exists = yes } NOT = { has_war_with = SDS }
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 120 compare = equals }
+		}
+		AND = {
+			check_variable = { var = DOT_debug_page value = 121 compare = equals }
+		}
+	}
+}
+
+# 全局页只检查调试权限与页码，不依赖国家分类。
+DOT_debug_view_global = {
+	DOT_debug_access = yes
+	check_variable = { var = DOT_debug_page value = 4 compare = equals }
+}
