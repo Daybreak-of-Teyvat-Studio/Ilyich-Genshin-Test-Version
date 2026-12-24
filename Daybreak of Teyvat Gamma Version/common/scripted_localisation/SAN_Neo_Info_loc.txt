@@ -1,91 +1,121 @@
 ############################################################
-# SAN · 信息公示面板脚本本地化
-# 把各轴当前等级生效的国家修正显示在常驻信息公示决议组的描述里。
-# 触发条件直接读变量，与各档 dynamic_modifier 的 enable 判定一致。
+# Info Board 脚本本地化（由 build_mechanism_guides.py 生成）
+# 触发条件直接取自 dynamic_modifier 的 enable，保证显示与实际生效修正一致。
+# 手改会被生成器覆盖；改需求请改生成器后重跑。
 ############################################################
 
 defined_text = {
 	name = SAN_PW_Mandate_Tier_tier_mods
 	text = {
-		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 80 } }
-		localization_key = SAN_PW_Mandate_Tier_5_View_desc
-	}
-	text = {
-		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 60 } NOT = { check_variable = { SAN-Mandate-Index > 80 } } }
-		localization_key = SAN_PW_Mandate_Tier_4_View_desc
-	}
-	text = {
-		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 40 } NOT = { check_variable = { SAN-Mandate-Index > 60 } } }
-		localization_key = SAN_PW_Mandate_Tier_3_View_desc
-	}
-	text = {
-		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 20 } NOT = { check_variable = { SAN-Mandate-Index > 40 } } }
-		localization_key = SAN_PW_Mandate_Tier_2_View_desc
-	}
-	text = {
 		trigger = { has_variable = SAN-Mandate-Index  NOT = { check_variable = { SAN-Mandate-Index > 20 } } }
-		localization_key = SAN_PW_Mandate_Tier_1_View_desc
+		localization_key = SAN_PW_Mandate_Tier_1_Guide_Mods
+	}
+	text = {
+		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 20 }  NOT = { check_variable = { SAN-Mandate-Index > 40 } } }
+		localization_key = SAN_PW_Mandate_Tier_2_Guide_Mods
+	}
+	text = {
+		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 40 }  NOT = { check_variable = { SAN-Mandate-Index > 60 } } }
+		localization_key = SAN_PW_Mandate_Tier_3_Guide_Mods
+	}
+	text = {
+		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 60 }  NOT = { check_variable = { SAN-Mandate-Index > 80 } } }
+		localization_key = SAN_PW_Mandate_Tier_4_Guide_Mods
+	}
+	text = {
+		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 80 } }
+		localization_key = SAN_PW_Mandate_Tier_5_Guide_Mods
 	}
 	text = {
 		trigger = { NOT = { has_variable = SAN-Mandate-Index } }
 		localization_key = DOT_Info_Board_NotStarted
+	}
+}
+
+defined_text = {
+	name = SAN_PW_Mandate_Tier_tier_name
+	text = {
+		trigger = { has_variable = SAN-Mandate-Index  NOT = { check_variable = { SAN-Mandate-Index > 20 } } }
+		localization_key = SAN_PW_Mandate_Tier_1_Guide_Label
+	}
+	text = {
+		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 20 }  NOT = { check_variable = { SAN-Mandate-Index > 40 } } }
+		localization_key = SAN_PW_Mandate_Tier_2_Guide_Label
+	}
+	text = {
+		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 40 }  NOT = { check_variable = { SAN-Mandate-Index > 60 } } }
+		localization_key = SAN_PW_Mandate_Tier_3_Guide_Label
+	}
+	text = {
+		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 60 }  NOT = { check_variable = { SAN-Mandate-Index > 80 } } }
+		localization_key = SAN_PW_Mandate_Tier_4_Guide_Label
+	}
+	text = {
+		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 80 } }
+		localization_key = SAN_PW_Mandate_Tier_5_Guide_Label
+	}
+	text = {
+		trigger = { NOT = { has_variable = SAN-Mandate-Index } }
+		localization_key = DOT_Info_Board_NotStarted
+	}
+}
+
+defined_text = {
+	name = SAN_PW_Mandate_Tier_tier_name_stance
+	text = {
+		trigger = { check_variable = { SAN-Mandate-Index > 75 } }
+		localization_key = SAN_PW_Mandate_Surge_View
+	}
+	text = {
+		trigger = { check_variable = { SAN-Mandate-Index < 25 } }
+		localization_key = SAN_PW_Mandate_Slump_View
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = DOT_Info_Board_StanceNormal
+	}
+}
+
+defined_text = {
+	name = SAN_PW_Mandate_Tier_tier_name_stance_mods
+	text = {
+		trigger = { check_variable = { SAN-Mandate-Index > 75 } }
+		localization_key = SAN_PW_Mandate_Surge_View_desc
+	}
+	text = {
+		trigger = { check_variable = { SAN-Mandate-Index < 25 } }
+		localization_key = SAN_PW_Mandate_Slump_View_desc
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = DOT_Info_Board_NoExtraMods
 	}
 }
 
 defined_text = {
 	name = SAN_PW_Deep_Tier_tier_mods
 	text = {
-		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 80 } }
-		localization_key = SAN_PW_Deep_Tier_5_View_desc
-	}
-	text = {
-		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 60 } NOT = { check_variable = { SAN-Deep-Index > 80 } } }
-		localization_key = SAN_PW_Deep_Tier_4_View_desc
-	}
-	text = {
-		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 40 } NOT = { check_variable = { SAN-Deep-Index > 60 } } }
-		localization_key = SAN_PW_Deep_Tier_3_View_desc
-	}
-	text = {
-		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 20 } NOT = { check_variable = { SAN-Deep-Index > 40 } } }
-		localization_key = SAN_PW_Deep_Tier_2_View_desc
-	}
-	text = {
 		trigger = { has_variable = SAN-Deep-Index  NOT = { check_variable = { SAN-Deep-Index > 20 } } }
-		localization_key = SAN_PW_Deep_Tier_1_View_desc
+		localization_key = SAN_PW_Deep_Tier_1_Guide_Mods
+	}
+	text = {
+		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 20 }  NOT = { check_variable = { SAN-Deep-Index > 40 } } }
+		localization_key = SAN_PW_Deep_Tier_2_Guide_Mods
+	}
+	text = {
+		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 40 }  NOT = { check_variable = { SAN-Deep-Index > 60 } } }
+		localization_key = SAN_PW_Deep_Tier_3_Guide_Mods
+	}
+	text = {
+		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 60 }  NOT = { check_variable = { SAN-Deep-Index > 80 } } }
+		localization_key = SAN_PW_Deep_Tier_4_Guide_Mods
+	}
+	text = {
+		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 80 } }
+		localization_key = SAN_PW_Deep_Tier_5_Guide_Mods
 	}
 	text = {
 		trigger = { NOT = { has_variable = SAN-Deep-Index } }
-		localization_key = DOT_Info_Board_NotStarted
-	}
-}
-
-# === Info_Board 等级名/共振（build_info_boards.py 生成） ===
-
-defined_text = {
-	name = SAN_PW_Mandate_Tier_tier_name
-	text = {
-		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 80 } }
-		localization_key = SAN_PW_Mandate_Tier_5_Name
-	}
-	text = {
-		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 60 } NOT = { check_variable = { SAN-Mandate-Index > 80 } } }
-		localization_key = SAN_PW_Mandate_Tier_4_Name
-	}
-	text = {
-		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 40 } NOT = { check_variable = { SAN-Mandate-Index > 60 } } }
-		localization_key = SAN_PW_Mandate_Tier_3_Name
-	}
-	text = {
-		trigger = { has_variable = SAN-Mandate-Index  check_variable = { SAN-Mandate-Index > 20 } NOT = { check_variable = { SAN-Mandate-Index > 40 } } }
-		localization_key = SAN_PW_Mandate_Tier_2_Name
-	}
-	text = {
-		trigger = { has_variable = SAN-Mandate-Index  NOT = { check_variable = { SAN-Mandate-Index > 20 } } }
-		localization_key = SAN_PW_Mandate_Tier_1_Name
-	}
-	text = {
-		trigger = { NOT = { has_variable = SAN-Mandate-Index } }
 		localization_key = DOT_Info_Board_NotStarted
 	}
 }
@@ -93,24 +123,24 @@ defined_text = {
 defined_text = {
 	name = SAN_PW_Deep_Tier_tier_name
 	text = {
-		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 80 } }
-		localization_key = SAN_PW_Deep_Tier_5_Name
-	}
-	text = {
-		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 60 } NOT = { check_variable = { SAN-Deep-Index > 80 } } }
-		localization_key = SAN_PW_Deep_Tier_4_Name
-	}
-	text = {
-		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 40 } NOT = { check_variable = { SAN-Deep-Index > 60 } } }
-		localization_key = SAN_PW_Deep_Tier_3_Name
-	}
-	text = {
-		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 20 } NOT = { check_variable = { SAN-Deep-Index > 40 } } }
-		localization_key = SAN_PW_Deep_Tier_2_Name
-	}
-	text = {
 		trigger = { has_variable = SAN-Deep-Index  NOT = { check_variable = { SAN-Deep-Index > 20 } } }
-		localization_key = SAN_PW_Deep_Tier_1_Name
+		localization_key = SAN_PW_Deep_Tier_1_Guide_Label
+	}
+	text = {
+		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 20 }  NOT = { check_variable = { SAN-Deep-Index > 40 } } }
+		localization_key = SAN_PW_Deep_Tier_2_Guide_Label
+	}
+	text = {
+		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 40 }  NOT = { check_variable = { SAN-Deep-Index > 60 } } }
+		localization_key = SAN_PW_Deep_Tier_3_Guide_Label
+	}
+	text = {
+		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 60 }  NOT = { check_variable = { SAN-Deep-Index > 80 } } }
+		localization_key = SAN_PW_Deep_Tier_4_Guide_Label
+	}
+	text = {
+		trigger = { has_variable = SAN-Deep-Index  check_variable = { SAN-Deep-Index > 80 } }
+		localization_key = SAN_PW_Deep_Tier_5_Guide_Label
 	}
 	text = {
 		trigger = { NOT = { has_variable = SAN-Deep-Index } }
@@ -119,50 +149,33 @@ defined_text = {
 }
 
 defined_text = {
-	name = SAN_PW_Combo_combo_name
+	name = SAN_PW_Deep_Tier_tier_name_stance
 	text = {
-		trigger = { has_variable = SAN-Mandate-Index  has_variable = SAN-Deep-Index  NOT = { check_variable = { SAN-Deep-Index > 60 } }  check_variable = { SAN-Mandate-Index > 60 } }
-		localization_key = SAN_PW_Combo_A_High_Name
+		trigger = { check_variable = { SAN-Deep-Index > 75 } }
+		localization_key = SAN_PW_Deep_Surge_View
 	}
 	text = {
-		trigger = { has_variable = SAN-Mandate-Index  has_variable = SAN-Deep-Index  NOT = { check_variable = { SAN-Mandate-Index > 60 } }  check_variable = { SAN-Deep-Index > 60 } }
-		localization_key = SAN_PW_Combo_B_High_Name
-	}
-	text = {
-		trigger = { has_variable = SAN-Mandate-Index  has_variable = SAN-Deep-Index  check_variable = { SAN-Mandate-Index > 60 }  check_variable = { SAN-Deep-Index > 60 } }
-		localization_key = SAN_PW_Combo_Twin_High_Name
-	}
-	text = {
-		trigger = { has_variable = SAN-Mandate-Index  has_variable = SAN-Deep-Index  NOT = { check_variable = { SAN-Mandate-Index > 60 } }  NOT = { check_variable = { SAN-Deep-Index > 60 } } }
-		localization_key = SAN_PW_Combo_Twin_Low_Name
+		trigger = { check_variable = { SAN-Deep-Index < 25 } }
+		localization_key = SAN_PW_Deep_Slump_View
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = DOT_Info_Board_NoCombo
+		localization_key = DOT_Info_Board_StanceNormal
 	}
 }
 
 defined_text = {
-	name = SAN_PW_Combo_combo_mods
+	name = SAN_PW_Deep_Tier_tier_name_stance_mods
 	text = {
-		trigger = { has_variable = SAN-Mandate-Index  has_variable = SAN-Deep-Index  NOT = { check_variable = { SAN-Deep-Index > 60 } }  check_variable = { SAN-Mandate-Index > 60 } }
-		localization_key = SAN_PW_Combo_A_High_View_desc
+		trigger = { check_variable = { SAN-Deep-Index > 75 } }
+		localization_key = SAN_PW_Deep_Surge_View_desc
 	}
 	text = {
-		trigger = { has_variable = SAN-Mandate-Index  has_variable = SAN-Deep-Index  NOT = { check_variable = { SAN-Mandate-Index > 60 } }  check_variable = { SAN-Deep-Index > 60 } }
-		localization_key = SAN_PW_Combo_B_High_View_desc
-	}
-	text = {
-		trigger = { has_variable = SAN-Mandate-Index  has_variable = SAN-Deep-Index  check_variable = { SAN-Mandate-Index > 60 }  check_variable = { SAN-Deep-Index > 60 } }
-		localization_key = SAN_PW_Combo_Twin_High_View_desc
-	}
-	text = {
-		trigger = { has_variable = SAN-Mandate-Index  has_variable = SAN-Deep-Index  NOT = { check_variable = { SAN-Mandate-Index > 60 } }  NOT = { check_variable = { SAN-Deep-Index > 60 } } }
-		localization_key = SAN_PW_Combo_Twin_Low_View_desc
+		trigger = { check_variable = { SAN-Deep-Index < 25 } }
+		localization_key = SAN_PW_Deep_Slump_View_desc
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = DOT_Info_Board_NoCombo
+		localization_key = DOT_Info_Board_NoExtraMods
 	}
 }
-

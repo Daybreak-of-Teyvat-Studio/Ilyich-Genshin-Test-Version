@@ -481,50 +481,80 @@ SAN_PW_Deep_Tier_5_Set = {
 	set_country_flag = SAN_PW_Deep_Tier_5_At
 }
 SAN_PW_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	SAN_PW_None = yes
 	if = {
-		limit = {
-			has_variable = SAN-Deep-Index
-			has_variable = SAN-Mandate-Index
-		}
+		limit = { has_variable = SAN-Mandate-Index }
 		if = {
-			limit = { check_variable = { SAN-Mandate-Index > 60 } check_variable = { SAN-Deep-Index > 60 } }
+			limit = { check_variable = { SAN-Mandate-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = SAN_PW_Combo_Twin_High_At } }
-				SAN_PW_Combo_Twin_High_Set = yes
+				limit = { NOT = { has_country_flag = SAN_PW_Mandate_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SAN_PW_Mandate_Slump } } remove_dynamic_modifier = { modifier = SAN_PW_Mandate_Slump } }
+				add_dynamic_modifier = { modifier = SAN_PW_Mandate_Surge }
+				clr_country_flag = SAN_PW_Mandate_Slump_At
+				set_country_flag = SAN_PW_Mandate_Surge_At
 			}
 		}
 		else_if = {
-			limit = { NOT = { check_variable = { SAN-Mandate-Index > 60 } } NOT = { check_variable = { SAN-Deep-Index > 60 } } }
+			limit = { check_variable = { SAN-Mandate-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = SAN_PW_Combo_Twin_Low_At } }
-				SAN_PW_Combo_Twin_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { SAN-Mandate-Index > 60 } NOT = { check_variable = { SAN-Deep-Index > 60 } } }
-			if = {
-				limit = { NOT = { has_country_flag = SAN_PW_Combo_A_High_At } }
-				SAN_PW_Combo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { SAN-Mandate-Index > 60 } } check_variable = { SAN-Deep-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = SAN_PW_Combo_B_High_At } }
-				SAN_PW_Combo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = SAN_PW_Mandate_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SAN_PW_Mandate_Surge } } remove_dynamic_modifier = { modifier = SAN_PW_Mandate_Surge } }
+				add_dynamic_modifier = { modifier = SAN_PW_Mandate_Slump }
+				clr_country_flag = SAN_PW_Mandate_Surge_At
+				set_country_flag = SAN_PW_Mandate_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = SAN_PW_Combo_Twin_High_At
-						has_country_flag = SAN_PW_Combo_Twin_Low_At
-						has_country_flag = SAN_PW_Combo_A_High_At
-						has_country_flag = SAN_PW_Combo_B_High_At
+						has_country_flag = SAN_PW_Mandate_Surge_At
+						has_country_flag = SAN_PW_Mandate_Slump_At
 					}
 				}
-				SAN_PW_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = SAN_PW_Mandate_Surge } } remove_dynamic_modifier = { modifier = SAN_PW_Mandate_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SAN_PW_Mandate_Slump } } remove_dynamic_modifier = { modifier = SAN_PW_Mandate_Slump } }
+				clr_country_flag = SAN_PW_Mandate_Surge_At
+				clr_country_flag = SAN_PW_Mandate_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = SAN-Deep-Index }
+		if = {
+			limit = { check_variable = { SAN-Deep-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = SAN_PW_Deep_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SAN_PW_Deep_Slump } } remove_dynamic_modifier = { modifier = SAN_PW_Deep_Slump } }
+				add_dynamic_modifier = { modifier = SAN_PW_Deep_Surge }
+				clr_country_flag = SAN_PW_Deep_Slump_At
+				set_country_flag = SAN_PW_Deep_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SAN-Deep-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = SAN_PW_Deep_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SAN_PW_Deep_Surge } } remove_dynamic_modifier = { modifier = SAN_PW_Deep_Surge } }
+				add_dynamic_modifier = { modifier = SAN_PW_Deep_Slump }
+				clr_country_flag = SAN_PW_Deep_Surge_At
+				set_country_flag = SAN_PW_Deep_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = SAN_PW_Deep_Surge_At
+						has_country_flag = SAN_PW_Deep_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = SAN_PW_Deep_Surge } } remove_dynamic_modifier = { modifier = SAN_PW_Deep_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SAN_PW_Deep_Slump } } remove_dynamic_modifier = { modifier = SAN_PW_Deep_Slump } }
+				clr_country_flag = SAN_PW_Deep_Surge_At
+				clr_country_flag = SAN_PW_Deep_Slump_At
 			}
 		}
 	}

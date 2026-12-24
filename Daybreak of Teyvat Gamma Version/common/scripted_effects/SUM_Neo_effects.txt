@@ -981,50 +981,80 @@ SUM_Neo_SGS_U5_Set = {
 	set_country_flag = SUM_Neo_SGS_U5_At
 }
 SUM_Neo_SGS_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	SUM_Neo_SGS_None = yes
 	if = {
-		limit = {
-			has_variable = SUM-SGS-Pari-Index
-			has_variable = SUM-SGS-Relic-Index
-		}
+		limit = { has_variable = SUM-SGS-Pari-Index }
 		if = {
-			limit = { check_variable = { SUM-SGS-Pari-Index > 60 } check_variable = { SUM-SGS-Relic-Index > 60 } }
+			limit = { check_variable = { SUM-SGS-Pari-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_SGS_Combo_HH_At } }
-				SUM_Neo_SGS_Combo_HH_Set = yes
+				limit = { NOT = { has_country_flag = SUM_Neo_SGS_A_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGS_A_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_SGS_A_Slump } }
+				add_dynamic_modifier = { modifier = SUM_Neo_SGS_A_Surge }
+				clr_country_flag = SUM_Neo_SGS_A_Slump_At
+				set_country_flag = SUM_Neo_SGS_A_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { SUM-SGS-Pari-Index < 40 } check_variable = { SUM-SGS-Relic-Index < 40 } }
+			limit = { check_variable = { SUM-SGS-Pari-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_SGS_Combo_LL_At } }
-				SUM_Neo_SGS_Combo_LL_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { SUM-SGS-Pari-Index > 60 } check_variable = { SUM-SGS-Relic-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_SGS_Combo_AH_At } }
-				SUM_Neo_SGS_Combo_AH_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { SUM-SGS-Pari-Index < 40 } check_variable = { SUM-SGS-Relic-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_SGS_Combo_BH_At } }
-				SUM_Neo_SGS_Combo_BH_Set = yes
+				limit = { NOT = { has_country_flag = SUM_Neo_SGS_A_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGS_A_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_SGS_A_Surge } }
+				add_dynamic_modifier = { modifier = SUM_Neo_SGS_A_Slump }
+				clr_country_flag = SUM_Neo_SGS_A_Surge_At
+				set_country_flag = SUM_Neo_SGS_A_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = SUM_Neo_SGS_Combo_HH_At
-						has_country_flag = SUM_Neo_SGS_Combo_LL_At
-						has_country_flag = SUM_Neo_SGS_Combo_AH_At
-						has_country_flag = SUM_Neo_SGS_Combo_BH_At
+						has_country_flag = SUM_Neo_SGS_A_Surge_At
+						has_country_flag = SUM_Neo_SGS_A_Slump_At
 					}
 				}
-				SUM_Neo_SGS_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGS_A_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_SGS_A_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGS_A_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_SGS_A_Slump } }
+				clr_country_flag = SUM_Neo_SGS_A_Surge_At
+				clr_country_flag = SUM_Neo_SGS_A_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = SUM-SGS-Relic-Index }
+		if = {
+			limit = { check_variable = { SUM-SGS-Relic-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = SUM_Neo_SGS_B_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGS_B_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_SGS_B_Slump } }
+				add_dynamic_modifier = { modifier = SUM_Neo_SGS_B_Surge }
+				clr_country_flag = SUM_Neo_SGS_B_Slump_At
+				set_country_flag = SUM_Neo_SGS_B_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SUM-SGS-Relic-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = SUM_Neo_SGS_B_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGS_B_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_SGS_B_Surge } }
+				add_dynamic_modifier = { modifier = SUM_Neo_SGS_B_Slump }
+				clr_country_flag = SUM_Neo_SGS_B_Surge_At
+				set_country_flag = SUM_Neo_SGS_B_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = SUM_Neo_SGS_B_Surge_At
+						has_country_flag = SUM_Neo_SGS_B_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGS_B_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_SGS_B_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGS_B_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_SGS_B_Slump } }
+				clr_country_flag = SUM_Neo_SGS_B_Surge_At
+				clr_country_flag = SUM_Neo_SGS_B_Slump_At
 			}
 		}
 	}
@@ -1529,50 +1559,80 @@ SUM_Neo_SDH_U5_Set = {
 	set_country_flag = SUM_Neo_SDH_U5_At
 }
 SUM_Neo_SDH_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	SUM_Neo_SDH_None = yes
 	if = {
-		limit = {
-			has_variable = SUM-SDH-Floral-Index
-			has_variable = SUM-SDH-Storm-Index
-		}
+		limit = { has_variable = SUM-SDH-Floral-Index }
 		if = {
-			limit = { check_variable = { SUM-SDH-Floral-Index > 60 } check_variable = { SUM-SDH-Storm-Index > 60 } }
+			limit = { check_variable = { SUM-SDH-Floral-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_SDH_Combo_HH_At } }
-				SUM_Neo_SDH_Combo_HH_Set = yes
+				limit = { NOT = { has_country_flag = SUM_Neo_SDH_A_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SDH_A_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_SDH_A_Slump } }
+				add_dynamic_modifier = { modifier = SUM_Neo_SDH_A_Surge }
+				clr_country_flag = SUM_Neo_SDH_A_Slump_At
+				set_country_flag = SUM_Neo_SDH_A_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { SUM-SDH-Floral-Index < 40 } check_variable = { SUM-SDH-Storm-Index < 40 } }
+			limit = { check_variable = { SUM-SDH-Floral-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_SDH_Combo_LL_At } }
-				SUM_Neo_SDH_Combo_LL_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { SUM-SDH-Floral-Index > 60 } check_variable = { SUM-SDH-Storm-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_SDH_Combo_AH_At } }
-				SUM_Neo_SDH_Combo_AH_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { SUM-SDH-Floral-Index < 40 } check_variable = { SUM-SDH-Storm-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_SDH_Combo_BH_At } }
-				SUM_Neo_SDH_Combo_BH_Set = yes
+				limit = { NOT = { has_country_flag = SUM_Neo_SDH_A_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SDH_A_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_SDH_A_Surge } }
+				add_dynamic_modifier = { modifier = SUM_Neo_SDH_A_Slump }
+				clr_country_flag = SUM_Neo_SDH_A_Surge_At
+				set_country_flag = SUM_Neo_SDH_A_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = SUM_Neo_SDH_Combo_HH_At
-						has_country_flag = SUM_Neo_SDH_Combo_LL_At
-						has_country_flag = SUM_Neo_SDH_Combo_AH_At
-						has_country_flag = SUM_Neo_SDH_Combo_BH_At
+						has_country_flag = SUM_Neo_SDH_A_Surge_At
+						has_country_flag = SUM_Neo_SDH_A_Slump_At
 					}
 				}
-				SUM_Neo_SDH_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SDH_A_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_SDH_A_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SDH_A_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_SDH_A_Slump } }
+				clr_country_flag = SUM_Neo_SDH_A_Surge_At
+				clr_country_flag = SUM_Neo_SDH_A_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = SUM-SDH-Storm-Index }
+		if = {
+			limit = { check_variable = { SUM-SDH-Storm-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = SUM_Neo_SDH_B_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SDH_B_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_SDH_B_Slump } }
+				add_dynamic_modifier = { modifier = SUM_Neo_SDH_B_Surge }
+				clr_country_flag = SUM_Neo_SDH_B_Slump_At
+				set_country_flag = SUM_Neo_SDH_B_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SUM-SDH-Storm-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = SUM_Neo_SDH_B_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SDH_B_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_SDH_B_Surge } }
+				add_dynamic_modifier = { modifier = SUM_Neo_SDH_B_Slump }
+				clr_country_flag = SUM_Neo_SDH_B_Surge_At
+				set_country_flag = SUM_Neo_SDH_B_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = SUM_Neo_SDH_B_Surge_At
+						has_country_flag = SUM_Neo_SDH_B_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SDH_B_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_SDH_B_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SDH_B_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_SDH_B_Slump } }
+				clr_country_flag = SUM_Neo_SDH_B_Surge_At
+				clr_country_flag = SUM_Neo_SDH_B_Slump_At
 			}
 		}
 	}
@@ -2077,50 +2137,80 @@ SUM_Neo_SGD_U5_Set = {
 	set_country_flag = SUM_Neo_SGD_U5_At
 }
 SUM_Neo_SGD_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	SUM_Neo_SGD_None = yes
 	if = {
-		limit = {
-			has_variable = SUM-SGD-Deshret-Index
-			has_variable = SUM-SGD-Eremite-Index
-		}
+		limit = { has_variable = SUM-SGD-Deshret-Index }
 		if = {
-			limit = { check_variable = { SUM-SGD-Deshret-Index > 60 } check_variable = { SUM-SGD-Eremite-Index > 60 } }
+			limit = { check_variable = { SUM-SGD-Deshret-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_SGD_Combo_HH_At } }
-				SUM_Neo_SGD_Combo_HH_Set = yes
+				limit = { NOT = { has_country_flag = SUM_Neo_SGD_A_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGD_A_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_SGD_A_Slump } }
+				add_dynamic_modifier = { modifier = SUM_Neo_SGD_A_Surge }
+				clr_country_flag = SUM_Neo_SGD_A_Slump_At
+				set_country_flag = SUM_Neo_SGD_A_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { SUM-SGD-Deshret-Index < 40 } check_variable = { SUM-SGD-Eremite-Index < 40 } }
+			limit = { check_variable = { SUM-SGD-Deshret-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_SGD_Combo_LL_At } }
-				SUM_Neo_SGD_Combo_LL_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { SUM-SGD-Deshret-Index > 60 } check_variable = { SUM-SGD-Eremite-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_SGD_Combo_AH_At } }
-				SUM_Neo_SGD_Combo_AH_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { SUM-SGD-Deshret-Index < 40 } check_variable = { SUM-SGD-Eremite-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_SGD_Combo_BH_At } }
-				SUM_Neo_SGD_Combo_BH_Set = yes
+				limit = { NOT = { has_country_flag = SUM_Neo_SGD_A_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGD_A_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_SGD_A_Surge } }
+				add_dynamic_modifier = { modifier = SUM_Neo_SGD_A_Slump }
+				clr_country_flag = SUM_Neo_SGD_A_Surge_At
+				set_country_flag = SUM_Neo_SGD_A_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = SUM_Neo_SGD_Combo_HH_At
-						has_country_flag = SUM_Neo_SGD_Combo_LL_At
-						has_country_flag = SUM_Neo_SGD_Combo_AH_At
-						has_country_flag = SUM_Neo_SGD_Combo_BH_At
+						has_country_flag = SUM_Neo_SGD_A_Surge_At
+						has_country_flag = SUM_Neo_SGD_A_Slump_At
 					}
 				}
-				SUM_Neo_SGD_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGD_A_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_SGD_A_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGD_A_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_SGD_A_Slump } }
+				clr_country_flag = SUM_Neo_SGD_A_Surge_At
+				clr_country_flag = SUM_Neo_SGD_A_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = SUM-SGD-Eremite-Index }
+		if = {
+			limit = { check_variable = { SUM-SGD-Eremite-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = SUM_Neo_SGD_B_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGD_B_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_SGD_B_Slump } }
+				add_dynamic_modifier = { modifier = SUM_Neo_SGD_B_Surge }
+				clr_country_flag = SUM_Neo_SGD_B_Slump_At
+				set_country_flag = SUM_Neo_SGD_B_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SUM-SGD-Eremite-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = SUM_Neo_SGD_B_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGD_B_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_SGD_B_Surge } }
+				add_dynamic_modifier = { modifier = SUM_Neo_SGD_B_Slump }
+				clr_country_flag = SUM_Neo_SGD_B_Surge_At
+				set_country_flag = SUM_Neo_SGD_B_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = SUM_Neo_SGD_B_Surge_At
+						has_country_flag = SUM_Neo_SGD_B_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGD_B_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_SGD_B_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_SGD_B_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_SGD_B_Slump } }
+				clr_country_flag = SUM_Neo_SGD_B_Surge_At
+				clr_country_flag = SUM_Neo_SGD_B_Slump_At
 			}
 		}
 	}
@@ -2625,50 +2715,80 @@ SUM_Neo_Canon_T5_Set = {
 	set_country_flag = SUM_Neo_Canon_T5_At
 }
 SUM_Neo_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	SUM_Neo_None = yes
 	if = {
-		limit = {
-			has_variable = SUM-Canon-Index
-			has_variable = SUM-Oracle-Index
-		}
+		limit = { has_variable = SUM-Oracle-Index }
 		if = {
-			limit = { check_variable = { SUM-Oracle-Index > 60 } check_variable = { SUM-Canon-Index > 60 } }
+			limit = { check_variable = { SUM-Oracle-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_Combo_Twin_High_At } }
-				SUM_Neo_Combo_Twin_High_Set = yes
+				limit = { NOT = { has_country_flag = SUM_Neo_Oracle_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_Oracle_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_Oracle_Slump } }
+				add_dynamic_modifier = { modifier = SUM_Neo_Oracle_Surge }
+				clr_country_flag = SUM_Neo_Oracle_Slump_At
+				set_country_flag = SUM_Neo_Oracle_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { SUM-Oracle-Index < 40 } check_variable = { SUM-Canon-Index < 40 } }
+			limit = { check_variable = { SUM-Oracle-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_Combo_Twin_Low_At } }
-				SUM_Neo_Combo_Twin_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { SUM-Oracle-Index > 60 } check_variable = { SUM-Canon-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_Combo_A_High_At } }
-				SUM_Neo_Combo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { SUM-Oracle-Index < 40 } check_variable = { SUM-Canon-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = SUM_Neo_Combo_B_High_At } }
-				SUM_Neo_Combo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = SUM_Neo_Oracle_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_Oracle_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_Oracle_Surge } }
+				add_dynamic_modifier = { modifier = SUM_Neo_Oracle_Slump }
+				clr_country_flag = SUM_Neo_Oracle_Surge_At
+				set_country_flag = SUM_Neo_Oracle_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = SUM_Neo_Combo_Twin_High_At
-						has_country_flag = SUM_Neo_Combo_Twin_Low_At
-						has_country_flag = SUM_Neo_Combo_A_High_At
-						has_country_flag = SUM_Neo_Combo_B_High_At
+						has_country_flag = SUM_Neo_Oracle_Surge_At
+						has_country_flag = SUM_Neo_Oracle_Slump_At
 					}
 				}
-				SUM_Neo_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_Oracle_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_Oracle_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_Oracle_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_Oracle_Slump } }
+				clr_country_flag = SUM_Neo_Oracle_Surge_At
+				clr_country_flag = SUM_Neo_Oracle_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = SUM-Canon-Index }
+		if = {
+			limit = { check_variable = { SUM-Canon-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = SUM_Neo_Canon_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_Canon_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_Canon_Slump } }
+				add_dynamic_modifier = { modifier = SUM_Neo_Canon_Surge }
+				clr_country_flag = SUM_Neo_Canon_Slump_At
+				set_country_flag = SUM_Neo_Canon_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SUM-Canon-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = SUM_Neo_Canon_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_Canon_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_Canon_Surge } }
+				add_dynamic_modifier = { modifier = SUM_Neo_Canon_Slump }
+				clr_country_flag = SUM_Neo_Canon_Surge_At
+				set_country_flag = SUM_Neo_Canon_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = SUM_Neo_Canon_Surge_At
+						has_country_flag = SUM_Neo_Canon_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_Canon_Surge } } remove_dynamic_modifier = { modifier = SUM_Neo_Canon_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SUM_Neo_Canon_Slump } } remove_dynamic_modifier = { modifier = SUM_Neo_Canon_Slump } }
+				clr_country_flag = SUM_Neo_Canon_Surge_At
+				clr_country_flag = SUM_Neo_Canon_Slump_At
 			}
 		}
 	}

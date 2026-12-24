@@ -2149,50 +2149,80 @@ CYG_PW_Spirit_Tier_5_Set = {
 	set_country_flag = CYG_PW_Spirit_Tier_5_At
 }
 CYGPW_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	CYGPW_None = yes
 	if = {
-		limit = {
-			has_variable = CYG-PWSoil-Index
-			has_variable = CYG-Spirit-Index
-		}
+		limit = { has_variable = CYG-PWSoil-Index }
 		if = {
-			limit = { check_variable = { CYG-PWSoil-Index > 60 } check_variable = { CYG-Spirit-Index > 60 } }
+			limit = { check_variable = { CYG-PWSoil-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = CYG_PWCombo_Both_High_At } }
-				CYG_PWCombo_Both_High_Set = yes
+				limit = { NOT = { has_country_flag = CYG_PW_Soil_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_PW_Soil_Slump } } remove_dynamic_modifier = { modifier = CYG_PW_Soil_Slump } }
+				add_dynamic_modifier = { modifier = CYG_PW_Soil_Surge }
+				clr_country_flag = CYG_PW_Soil_Slump_At
+				set_country_flag = CYG_PW_Soil_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { CYG-PWSoil-Index < 40 } check_variable = { CYG-Spirit-Index < 40 } }
+			limit = { check_variable = { CYG-PWSoil-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = CYG_PWCombo_Both_Low_At } }
-				CYG_PWCombo_Both_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { CYG-PWSoil-Index > 60 } check_variable = { CYG-Spirit-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = CYG_PWCombo_A_High_At } }
-				CYG_PWCombo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { CYG-PWSoil-Index < 40 } check_variable = { CYG-Spirit-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = CYG_PWCombo_B_High_At } }
-				CYG_PWCombo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = CYG_PW_Soil_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_PW_Soil_Surge } } remove_dynamic_modifier = { modifier = CYG_PW_Soil_Surge } }
+				add_dynamic_modifier = { modifier = CYG_PW_Soil_Slump }
+				clr_country_flag = CYG_PW_Soil_Surge_At
+				set_country_flag = CYG_PW_Soil_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = CYG_PWCombo_Both_High_At
-						has_country_flag = CYG_PWCombo_Both_Low_At
-						has_country_flag = CYG_PWCombo_A_High_At
-						has_country_flag = CYG_PWCombo_B_High_At
+						has_country_flag = CYG_PW_Soil_Surge_At
+						has_country_flag = CYG_PW_Soil_Slump_At
 					}
 				}
-				CYGPW_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_PW_Soil_Surge } } remove_dynamic_modifier = { modifier = CYG_PW_Soil_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_PW_Soil_Slump } } remove_dynamic_modifier = { modifier = CYG_PW_Soil_Slump } }
+				clr_country_flag = CYG_PW_Soil_Surge_At
+				clr_country_flag = CYG_PW_Soil_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = CYG-Spirit-Index }
+		if = {
+			limit = { check_variable = { CYG-Spirit-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = CYG_PW_Spirit_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_PW_Spirit_Slump } } remove_dynamic_modifier = { modifier = CYG_PW_Spirit_Slump } }
+				add_dynamic_modifier = { modifier = CYG_PW_Spirit_Surge }
+				clr_country_flag = CYG_PW_Spirit_Slump_At
+				set_country_flag = CYG_PW_Spirit_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { CYG-Spirit-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = CYG_PW_Spirit_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_PW_Spirit_Surge } } remove_dynamic_modifier = { modifier = CYG_PW_Spirit_Surge } }
+				add_dynamic_modifier = { modifier = CYG_PW_Spirit_Slump }
+				clr_country_flag = CYG_PW_Spirit_Surge_At
+				set_country_flag = CYG_PW_Spirit_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = CYG_PW_Spirit_Surge_At
+						has_country_flag = CYG_PW_Spirit_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_PW_Spirit_Surge } } remove_dynamic_modifier = { modifier = CYG_PW_Spirit_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_PW_Spirit_Slump } } remove_dynamic_modifier = { modifier = CYG_PW_Spirit_Slump } }
+				clr_country_flag = CYG_PW_Spirit_Surge_At
+				clr_country_flag = CYG_PW_Spirit_Slump_At
 			}
 		}
 	}
@@ -2697,50 +2727,80 @@ CYG_Will_Tier_5_Set = {
 	set_country_flag = CYG_Will_Tier_5_At
 }
 CYG_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	CYG_None = yes
 	if = {
-		limit = {
-			has_variable = CYG-Soil-Index
-			has_variable = CYG-Will-Index
-		}
+		limit = { has_variable = CYG-Soil-Index }
 		if = {
-			limit = { check_variable = { CYG-Soil-Index > 60 } check_variable = { CYG-Will-Index > 60 } }
+			limit = { check_variable = { CYG-Soil-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = CYG_Combo_Twin_High_At } }
-				CYG_Combo_Twin_High_Set = yes
+				limit = { NOT = { has_country_flag = CYG_Soil_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_Soil_Slump } } remove_dynamic_modifier = { modifier = CYG_Soil_Slump } }
+				add_dynamic_modifier = { modifier = CYG_Soil_Surge }
+				clr_country_flag = CYG_Soil_Slump_At
+				set_country_flag = CYG_Soil_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { CYG-Soil-Index < 40 } check_variable = { CYG-Will-Index < 40 } }
+			limit = { check_variable = { CYG-Soil-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = CYG_Combo_Twin_Low_At } }
-				CYG_Combo_Twin_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { CYG-Soil-Index > 60 } check_variable = { CYG-Will-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = CYG_Combo_A_High_At } }
-				CYG_Combo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { CYG-Soil-Index < 40 } check_variable = { CYG-Will-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = CYG_Combo_B_High_At } }
-				CYG_Combo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = CYG_Soil_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_Soil_Surge } } remove_dynamic_modifier = { modifier = CYG_Soil_Surge } }
+				add_dynamic_modifier = { modifier = CYG_Soil_Slump }
+				clr_country_flag = CYG_Soil_Surge_At
+				set_country_flag = CYG_Soil_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = CYG_Combo_Twin_High_At
-						has_country_flag = CYG_Combo_Twin_Low_At
-						has_country_flag = CYG_Combo_A_High_At
-						has_country_flag = CYG_Combo_B_High_At
+						has_country_flag = CYG_Soil_Surge_At
+						has_country_flag = CYG_Soil_Slump_At
 					}
 				}
-				CYG_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_Soil_Surge } } remove_dynamic_modifier = { modifier = CYG_Soil_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_Soil_Slump } } remove_dynamic_modifier = { modifier = CYG_Soil_Slump } }
+				clr_country_flag = CYG_Soil_Surge_At
+				clr_country_flag = CYG_Soil_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = CYG-Will-Index }
+		if = {
+			limit = { check_variable = { CYG-Will-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = CYG_Will_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_Will_Slump } } remove_dynamic_modifier = { modifier = CYG_Will_Slump } }
+				add_dynamic_modifier = { modifier = CYG_Will_Surge }
+				clr_country_flag = CYG_Will_Slump_At
+				set_country_flag = CYG_Will_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { CYG-Will-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = CYG_Will_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_Will_Surge } } remove_dynamic_modifier = { modifier = CYG_Will_Surge } }
+				add_dynamic_modifier = { modifier = CYG_Will_Slump }
+				clr_country_flag = CYG_Will_Surge_At
+				set_country_flag = CYG_Will_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = CYG_Will_Surge_At
+						has_country_flag = CYG_Will_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_Will_Surge } } remove_dynamic_modifier = { modifier = CYG_Will_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = CYG_Will_Slump } } remove_dynamic_modifier = { modifier = CYG_Will_Slump } }
+				clr_country_flag = CYG_Will_Surge_At
+				clr_country_flag = CYG_Will_Slump_At
 			}
 		}
 	}
@@ -3245,50 +3305,80 @@ YLH_Sea_Tier_5_Set = {
 	set_country_flag = YLH_Sea_Tier_5_At
 }
 YLHPW_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	YLHPW_None = yes
 	if = {
-		limit = {
-			has_variable = YLH-North-Index
-			has_variable = YLH-Sea-Index
-		}
+		limit = { has_variable = YLH-North-Index }
 		if = {
-			limit = { check_variable = { YLH-North-Index > 60 } check_variable = { YLH-Sea-Index > 60 } }
+			limit = { check_variable = { YLH-North-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = YLH_PWCombo_Both_High_At } }
-				YLH_PWCombo_Both_High_Set = yes
+				limit = { NOT = { has_country_flag = YLH_North_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_North_Slump } } remove_dynamic_modifier = { modifier = YLH_North_Slump } }
+				add_dynamic_modifier = { modifier = YLH_North_Surge }
+				clr_country_flag = YLH_North_Slump_At
+				set_country_flag = YLH_North_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { YLH-North-Index < 40 } check_variable = { YLH-Sea-Index < 40 } }
+			limit = { check_variable = { YLH-North-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = YLH_PWCombo_Both_Low_At } }
-				YLH_PWCombo_Both_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { YLH-North-Index > 60 } check_variable = { YLH-Sea-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = YLH_PWCombo_A_High_At } }
-				YLH_PWCombo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { YLH-North-Index < 40 } check_variable = { YLH-Sea-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = YLH_PWCombo_B_High_At } }
-				YLH_PWCombo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = YLH_North_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_North_Surge } } remove_dynamic_modifier = { modifier = YLH_North_Surge } }
+				add_dynamic_modifier = { modifier = YLH_North_Slump }
+				clr_country_flag = YLH_North_Surge_At
+				set_country_flag = YLH_North_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = YLH_PWCombo_Both_High_At
-						has_country_flag = YLH_PWCombo_Both_Low_At
-						has_country_flag = YLH_PWCombo_A_High_At
-						has_country_flag = YLH_PWCombo_B_High_At
+						has_country_flag = YLH_North_Surge_At
+						has_country_flag = YLH_North_Slump_At
 					}
 				}
-				YLHPW_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_North_Surge } } remove_dynamic_modifier = { modifier = YLH_North_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_North_Slump } } remove_dynamic_modifier = { modifier = YLH_North_Slump } }
+				clr_country_flag = YLH_North_Surge_At
+				clr_country_flag = YLH_North_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = YLH-Sea-Index }
+		if = {
+			limit = { check_variable = { YLH-Sea-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = YLH_Sea_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_Sea_Slump } } remove_dynamic_modifier = { modifier = YLH_Sea_Slump } }
+				add_dynamic_modifier = { modifier = YLH_Sea_Surge }
+				clr_country_flag = YLH_Sea_Slump_At
+				set_country_flag = YLH_Sea_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { YLH-Sea-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = YLH_Sea_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_Sea_Surge } } remove_dynamic_modifier = { modifier = YLH_Sea_Surge } }
+				add_dynamic_modifier = { modifier = YLH_Sea_Slump }
+				clr_country_flag = YLH_Sea_Surge_At
+				set_country_flag = YLH_Sea_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = YLH_Sea_Surge_At
+						has_country_flag = YLH_Sea_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_Sea_Surge } } remove_dynamic_modifier = { modifier = YLH_Sea_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_Sea_Slump } } remove_dynamic_modifier = { modifier = YLH_Sea_Slump } }
+				clr_country_flag = YLH_Sea_Surge_At
+				clr_country_flag = YLH_Sea_Slump_At
 			}
 		}
 	}
@@ -3793,50 +3883,80 @@ YLH_Blockade_Tier_5_Set = {
 	set_country_flag = YLH_Blockade_Tier_5_At
 }
 YLH_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	YLH_None = yes
 	if = {
-		limit = {
-			has_variable = YLH-Blockade-Index
-			has_variable = YLH-War-Index
-		}
+		limit = { has_variable = YLH-War-Index }
 		if = {
-			limit = { check_variable = { YLH-War-Index > 60 } check_variable = { YLH-Blockade-Index > 60 } }
+			limit = { check_variable = { YLH-War-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = YLH_Combo_Twin_High_At } }
-				YLH_Combo_Twin_High_Set = yes
+				limit = { NOT = { has_country_flag = YLH_War_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_War_Slump } } remove_dynamic_modifier = { modifier = YLH_War_Slump } }
+				add_dynamic_modifier = { modifier = YLH_War_Surge }
+				clr_country_flag = YLH_War_Slump_At
+				set_country_flag = YLH_War_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { YLH-War-Index < 40 } check_variable = { YLH-Blockade-Index < 40 } }
+			limit = { check_variable = { YLH-War-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = YLH_Combo_Twin_Low_At } }
-				YLH_Combo_Twin_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { YLH-War-Index > 60 } check_variable = { YLH-Blockade-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = YLH_Combo_A_High_At } }
-				YLH_Combo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { YLH-War-Index < 40 } check_variable = { YLH-Blockade-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = YLH_Combo_B_High_At } }
-				YLH_Combo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = YLH_War_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_War_Surge } } remove_dynamic_modifier = { modifier = YLH_War_Surge } }
+				add_dynamic_modifier = { modifier = YLH_War_Slump }
+				clr_country_flag = YLH_War_Surge_At
+				set_country_flag = YLH_War_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = YLH_Combo_Twin_High_At
-						has_country_flag = YLH_Combo_Twin_Low_At
-						has_country_flag = YLH_Combo_A_High_At
-						has_country_flag = YLH_Combo_B_High_At
+						has_country_flag = YLH_War_Surge_At
+						has_country_flag = YLH_War_Slump_At
 					}
 				}
-				YLH_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_War_Surge } } remove_dynamic_modifier = { modifier = YLH_War_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_War_Slump } } remove_dynamic_modifier = { modifier = YLH_War_Slump } }
+				clr_country_flag = YLH_War_Surge_At
+				clr_country_flag = YLH_War_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = YLH-Blockade-Index }
+		if = {
+			limit = { check_variable = { YLH-Blockade-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = YLH_Blockade_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_Blockade_Slump } } remove_dynamic_modifier = { modifier = YLH_Blockade_Slump } }
+				add_dynamic_modifier = { modifier = YLH_Blockade_Surge }
+				clr_country_flag = YLH_Blockade_Slump_At
+				set_country_flag = YLH_Blockade_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { YLH-Blockade-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = YLH_Blockade_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_Blockade_Surge } } remove_dynamic_modifier = { modifier = YLH_Blockade_Surge } }
+				add_dynamic_modifier = { modifier = YLH_Blockade_Slump }
+				clr_country_flag = YLH_Blockade_Surge_At
+				set_country_flag = YLH_Blockade_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = YLH_Blockade_Surge_At
+						has_country_flag = YLH_Blockade_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_Blockade_Surge } } remove_dynamic_modifier = { modifier = YLH_Blockade_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = YLH_Blockade_Slump } } remove_dynamic_modifier = { modifier = YLH_Blockade_Slump } }
+				clr_country_flag = YLH_Blockade_Surge_At
+				clr_country_flag = YLH_Blockade_Slump_At
 			}
 		}
 	}
@@ -4341,50 +4461,80 @@ SHP_Mortal_Tier_5_Set = {
 	set_country_flag = SHP_Mortal_Tier_5_At
 }
 SHPPW_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	SHPPW_None = yes
 	if = {
-		limit = {
-			has_variable = SHP-Cultivation-Index
-			has_variable = SHP-Mortal-Index
-		}
+		limit = { has_variable = SHP-Cultivation-Index }
 		if = {
-			limit = { check_variable = { SHP-Cultivation-Index > 60 } check_variable = { SHP-Mortal-Index > 60 } }
+			limit = { check_variable = { SHP-Cultivation-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = SHP_PWCombo_Both_High_At } }
-				SHP_PWCombo_Both_High_Set = yes
+				limit = { NOT = { has_country_flag = SHP_Cultivation_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Cultivation_Slump } } remove_dynamic_modifier = { modifier = SHP_Cultivation_Slump } }
+				add_dynamic_modifier = { modifier = SHP_Cultivation_Surge }
+				clr_country_flag = SHP_Cultivation_Slump_At
+				set_country_flag = SHP_Cultivation_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { SHP-Cultivation-Index < 40 } check_variable = { SHP-Mortal-Index < 40 } }
+			limit = { check_variable = { SHP-Cultivation-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = SHP_PWCombo_Both_Low_At } }
-				SHP_PWCombo_Both_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { SHP-Cultivation-Index > 60 } check_variable = { SHP-Mortal-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = SHP_PWCombo_A_High_At } }
-				SHP_PWCombo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { SHP-Cultivation-Index < 40 } check_variable = { SHP-Mortal-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = SHP_PWCombo_B_High_At } }
-				SHP_PWCombo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = SHP_Cultivation_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Cultivation_Surge } } remove_dynamic_modifier = { modifier = SHP_Cultivation_Surge } }
+				add_dynamic_modifier = { modifier = SHP_Cultivation_Slump }
+				clr_country_flag = SHP_Cultivation_Surge_At
+				set_country_flag = SHP_Cultivation_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = SHP_PWCombo_Both_High_At
-						has_country_flag = SHP_PWCombo_Both_Low_At
-						has_country_flag = SHP_PWCombo_A_High_At
-						has_country_flag = SHP_PWCombo_B_High_At
+						has_country_flag = SHP_Cultivation_Surge_At
+						has_country_flag = SHP_Cultivation_Slump_At
 					}
 				}
-				SHPPW_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Cultivation_Surge } } remove_dynamic_modifier = { modifier = SHP_Cultivation_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Cultivation_Slump } } remove_dynamic_modifier = { modifier = SHP_Cultivation_Slump } }
+				clr_country_flag = SHP_Cultivation_Surge_At
+				clr_country_flag = SHP_Cultivation_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = SHP-Mortal-Index }
+		if = {
+			limit = { check_variable = { SHP-Mortal-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = SHP_Mortal_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Mortal_Slump } } remove_dynamic_modifier = { modifier = SHP_Mortal_Slump } }
+				add_dynamic_modifier = { modifier = SHP_Mortal_Surge }
+				clr_country_flag = SHP_Mortal_Slump_At
+				set_country_flag = SHP_Mortal_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SHP-Mortal-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = SHP_Mortal_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Mortal_Surge } } remove_dynamic_modifier = { modifier = SHP_Mortal_Surge } }
+				add_dynamic_modifier = { modifier = SHP_Mortal_Slump }
+				clr_country_flag = SHP_Mortal_Surge_At
+				set_country_flag = SHP_Mortal_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = SHP_Mortal_Surge_At
+						has_country_flag = SHP_Mortal_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Mortal_Surge } } remove_dynamic_modifier = { modifier = SHP_Mortal_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Mortal_Slump } } remove_dynamic_modifier = { modifier = SHP_Mortal_Slump } }
+				clr_country_flag = SHP_Mortal_Surge_At
+				clr_country_flag = SHP_Mortal_Slump_At
 			}
 		}
 	}
@@ -4889,50 +5039,80 @@ SHP_Discipline_Tier_5_Set = {
 	set_country_flag = SHP_Discipline_Tier_5_At
 }
 SHP_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	SHP_None = yes
 	if = {
-		limit = {
-			has_variable = SHP-Discipline-Index
-			has_variable = SHP-Might-Index
-		}
+		limit = { has_variable = SHP-Might-Index }
 		if = {
-			limit = { check_variable = { SHP-Might-Index > 60 } check_variable = { SHP-Discipline-Index > 60 } }
+			limit = { check_variable = { SHP-Might-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = SHP_Combo_Twin_High_At } }
-				SHP_Combo_Twin_High_Set = yes
+				limit = { NOT = { has_country_flag = SHP_Might_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Might_Slump } } remove_dynamic_modifier = { modifier = SHP_Might_Slump } }
+				add_dynamic_modifier = { modifier = SHP_Might_Surge }
+				clr_country_flag = SHP_Might_Slump_At
+				set_country_flag = SHP_Might_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { SHP-Might-Index < 40 } check_variable = { SHP-Discipline-Index < 40 } }
+			limit = { check_variable = { SHP-Might-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = SHP_Combo_Twin_Low_At } }
-				SHP_Combo_Twin_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { SHP-Might-Index > 60 } check_variable = { SHP-Discipline-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = SHP_Combo_A_High_At } }
-				SHP_Combo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { SHP-Might-Index < 40 } check_variable = { SHP-Discipline-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = SHP_Combo_B_High_At } }
-				SHP_Combo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = SHP_Might_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Might_Surge } } remove_dynamic_modifier = { modifier = SHP_Might_Surge } }
+				add_dynamic_modifier = { modifier = SHP_Might_Slump }
+				clr_country_flag = SHP_Might_Surge_At
+				set_country_flag = SHP_Might_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = SHP_Combo_Twin_High_At
-						has_country_flag = SHP_Combo_Twin_Low_At
-						has_country_flag = SHP_Combo_A_High_At
-						has_country_flag = SHP_Combo_B_High_At
+						has_country_flag = SHP_Might_Surge_At
+						has_country_flag = SHP_Might_Slump_At
 					}
 				}
-				SHP_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Might_Surge } } remove_dynamic_modifier = { modifier = SHP_Might_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Might_Slump } } remove_dynamic_modifier = { modifier = SHP_Might_Slump } }
+				clr_country_flag = SHP_Might_Surge_At
+				clr_country_flag = SHP_Might_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = SHP-Discipline-Index }
+		if = {
+			limit = { check_variable = { SHP-Discipline-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = SHP_Discipline_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Discipline_Slump } } remove_dynamic_modifier = { modifier = SHP_Discipline_Slump } }
+				add_dynamic_modifier = { modifier = SHP_Discipline_Surge }
+				clr_country_flag = SHP_Discipline_Slump_At
+				set_country_flag = SHP_Discipline_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SHP-Discipline-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = SHP_Discipline_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Discipline_Surge } } remove_dynamic_modifier = { modifier = SHP_Discipline_Surge } }
+				add_dynamic_modifier = { modifier = SHP_Discipline_Slump }
+				clr_country_flag = SHP_Discipline_Surge_At
+				set_country_flag = SHP_Discipline_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = SHP_Discipline_Surge_At
+						has_country_flag = SHP_Discipline_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Discipline_Surge } } remove_dynamic_modifier = { modifier = SHP_Discipline_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = SHP_Discipline_Slump } } remove_dynamic_modifier = { modifier = SHP_Discipline_Slump } }
+				clr_country_flag = SHP_Discipline_Surge_At
+				clr_country_flag = SHP_Discipline_Slump_At
 			}
 		}
 	}
@@ -5437,50 +5617,80 @@ GYP_Bond_Tier_5_Set = {
 	set_country_flag = GYP_Bond_Tier_5_At
 }
 GYPPW_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	GYPPW_None = yes
 	if = {
-		limit = {
-			has_variable = GYP-Bond-Index
-			has_variable = GYP-PWRite-Index
-		}
+		limit = { has_variable = GYP-PWRite-Index }
 		if = {
-			limit = { check_variable = { GYP-PWRite-Index > 60 } check_variable = { GYP-Bond-Index > 60 } }
+			limit = { check_variable = { GYP-PWRite-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = GYP_PWCombo_Both_High_At } }
-				GYP_PWCombo_Both_High_Set = yes
+				limit = { NOT = { has_country_flag = GYP_PWRite_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_PWRite_Slump } } remove_dynamic_modifier = { modifier = GYP_PWRite_Slump } }
+				add_dynamic_modifier = { modifier = GYP_PWRite_Surge }
+				clr_country_flag = GYP_PWRite_Slump_At
+				set_country_flag = GYP_PWRite_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { GYP-PWRite-Index < 40 } check_variable = { GYP-Bond-Index < 40 } }
+			limit = { check_variable = { GYP-PWRite-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = GYP_PWCombo_Both_Low_At } }
-				GYP_PWCombo_Both_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { GYP-PWRite-Index > 60 } check_variable = { GYP-Bond-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = GYP_PWCombo_A_High_At } }
-				GYP_PWCombo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { GYP-PWRite-Index < 40 } check_variable = { GYP-Bond-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = GYP_PWCombo_B_High_At } }
-				GYP_PWCombo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = GYP_PWRite_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_PWRite_Surge } } remove_dynamic_modifier = { modifier = GYP_PWRite_Surge } }
+				add_dynamic_modifier = { modifier = GYP_PWRite_Slump }
+				clr_country_flag = GYP_PWRite_Surge_At
+				set_country_flag = GYP_PWRite_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = GYP_PWCombo_Both_High_At
-						has_country_flag = GYP_PWCombo_Both_Low_At
-						has_country_flag = GYP_PWCombo_A_High_At
-						has_country_flag = GYP_PWCombo_B_High_At
+						has_country_flag = GYP_PWRite_Surge_At
+						has_country_flag = GYP_PWRite_Slump_At
 					}
 				}
-				GYPPW_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_PWRite_Surge } } remove_dynamic_modifier = { modifier = GYP_PWRite_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_PWRite_Slump } } remove_dynamic_modifier = { modifier = GYP_PWRite_Slump } }
+				clr_country_flag = GYP_PWRite_Surge_At
+				clr_country_flag = GYP_PWRite_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = GYP-Bond-Index }
+		if = {
+			limit = { check_variable = { GYP-Bond-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = GYP_Bond_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_Bond_Slump } } remove_dynamic_modifier = { modifier = GYP_Bond_Slump } }
+				add_dynamic_modifier = { modifier = GYP_Bond_Surge }
+				clr_country_flag = GYP_Bond_Slump_At
+				set_country_flag = GYP_Bond_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { GYP-Bond-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = GYP_Bond_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_Bond_Surge } } remove_dynamic_modifier = { modifier = GYP_Bond_Surge } }
+				add_dynamic_modifier = { modifier = GYP_Bond_Slump }
+				clr_country_flag = GYP_Bond_Surge_At
+				set_country_flag = GYP_Bond_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = GYP_Bond_Surge_At
+						has_country_flag = GYP_Bond_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_Bond_Surge } } remove_dynamic_modifier = { modifier = GYP_Bond_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_Bond_Slump } } remove_dynamic_modifier = { modifier = GYP_Bond_Slump } }
+				clr_country_flag = GYP_Bond_Surge_At
+				clr_country_flag = GYP_Bond_Slump_At
 			}
 		}
 	}
@@ -5985,50 +6195,80 @@ GYP_Benevolence_Tier_5_Set = {
 	set_country_flag = GYP_Benevolence_Tier_5_At
 }
 GYP_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	GYP_None = yes
 	if = {
-		limit = {
-			has_variable = GYP-Benevolence-Index
-			has_variable = GYP-Rite-Index
-		}
+		limit = { has_variable = GYP-Rite-Index }
 		if = {
-			limit = { check_variable = { GYP-Rite-Index > 60 } check_variable = { GYP-Benevolence-Index > 60 } }
+			limit = { check_variable = { GYP-Rite-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = GYP_Combo_Twin_High_At } }
-				GYP_Combo_Twin_High_Set = yes
+				limit = { NOT = { has_country_flag = GYP_Rite_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_Rite_Slump } } remove_dynamic_modifier = { modifier = GYP_Rite_Slump } }
+				add_dynamic_modifier = { modifier = GYP_Rite_Surge }
+				clr_country_flag = GYP_Rite_Slump_At
+				set_country_flag = GYP_Rite_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { GYP-Rite-Index < 40 } check_variable = { GYP-Benevolence-Index < 40 } }
+			limit = { check_variable = { GYP-Rite-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = GYP_Combo_Twin_Low_At } }
-				GYP_Combo_Twin_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { GYP-Rite-Index > 60 } check_variable = { GYP-Benevolence-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = GYP_Combo_A_High_At } }
-				GYP_Combo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { GYP-Rite-Index < 40 } check_variable = { GYP-Benevolence-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = GYP_Combo_B_High_At } }
-				GYP_Combo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = GYP_Rite_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_Rite_Surge } } remove_dynamic_modifier = { modifier = GYP_Rite_Surge } }
+				add_dynamic_modifier = { modifier = GYP_Rite_Slump }
+				clr_country_flag = GYP_Rite_Surge_At
+				set_country_flag = GYP_Rite_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = GYP_Combo_Twin_High_At
-						has_country_flag = GYP_Combo_Twin_Low_At
-						has_country_flag = GYP_Combo_A_High_At
-						has_country_flag = GYP_Combo_B_High_At
+						has_country_flag = GYP_Rite_Surge_At
+						has_country_flag = GYP_Rite_Slump_At
 					}
 				}
-				GYP_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_Rite_Surge } } remove_dynamic_modifier = { modifier = GYP_Rite_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_Rite_Slump } } remove_dynamic_modifier = { modifier = GYP_Rite_Slump } }
+				clr_country_flag = GYP_Rite_Surge_At
+				clr_country_flag = GYP_Rite_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = GYP-Benevolence-Index }
+		if = {
+			limit = { check_variable = { GYP-Benevolence-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = GYP_Benevolence_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_Benevolence_Slump } } remove_dynamic_modifier = { modifier = GYP_Benevolence_Slump } }
+				add_dynamic_modifier = { modifier = GYP_Benevolence_Surge }
+				clr_country_flag = GYP_Benevolence_Slump_At
+				set_country_flag = GYP_Benevolence_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { GYP-Benevolence-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = GYP_Benevolence_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_Benevolence_Surge } } remove_dynamic_modifier = { modifier = GYP_Benevolence_Surge } }
+				add_dynamic_modifier = { modifier = GYP_Benevolence_Slump }
+				clr_country_flag = GYP_Benevolence_Surge_At
+				set_country_flag = GYP_Benevolence_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = GYP_Benevolence_Surge_At
+						has_country_flag = GYP_Benevolence_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_Benevolence_Surge } } remove_dynamic_modifier = { modifier = GYP_Benevolence_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = GYP_Benevolence_Slump } } remove_dynamic_modifier = { modifier = GYP_Benevolence_Slump } }
+				clr_country_flag = GYP_Benevolence_Surge_At
+				clr_country_flag = GYP_Benevolence_Slump_At
 			}
 		}
 	}
@@ -6533,50 +6773,80 @@ LYY_Mandate_Tier_5_Set = {
 	set_country_flag = LYY_Mandate_Tier_5_At
 }
 LYYPW_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	LYYPW_None = yes
 	if = {
-		limit = {
-			has_variable = LYY-Mandate-Index
-			has_variable = LYY-Port-Index
-		}
+		limit = { has_variable = LYY-Mandate-Index }
 		if = {
-			limit = { check_variable = { LYY-Port-Index > 60 } check_variable = { LYY-Mandate-Index > 60 } }
+			limit = { check_variable = { LYY-Mandate-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = LYY_PWCombo_Both_High_At } }
-				LYY_PWCombo_Both_High_Set = yes
+				limit = { NOT = { has_country_flag = LYY_Mandate_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Mandate_Slump } } remove_dynamic_modifier = { modifier = LYY_Mandate_Slump } }
+				add_dynamic_modifier = { modifier = LYY_Mandate_Surge }
+				clr_country_flag = LYY_Mandate_Slump_At
+				set_country_flag = LYY_Mandate_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { LYY-Port-Index < 40 } check_variable = { LYY-Mandate-Index < 40 } }
+			limit = { check_variable = { LYY-Mandate-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = LYY_PWCombo_Both_Low_At } }
-				LYY_PWCombo_Both_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { LYY-Port-Index > 60 } check_variable = { LYY-Mandate-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = LYY_PWCombo_A_High_At } }
-				LYY_PWCombo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { LYY-Port-Index < 40 } check_variable = { LYY-Mandate-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = LYY_PWCombo_B_High_At } }
-				LYY_PWCombo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = LYY_Mandate_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Mandate_Surge } } remove_dynamic_modifier = { modifier = LYY_Mandate_Surge } }
+				add_dynamic_modifier = { modifier = LYY_Mandate_Slump }
+				clr_country_flag = LYY_Mandate_Surge_At
+				set_country_flag = LYY_Mandate_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = LYY_PWCombo_Both_High_At
-						has_country_flag = LYY_PWCombo_Both_Low_At
-						has_country_flag = LYY_PWCombo_A_High_At
-						has_country_flag = LYY_PWCombo_B_High_At
+						has_country_flag = LYY_Mandate_Surge_At
+						has_country_flag = LYY_Mandate_Slump_At
 					}
 				}
-				LYYPW_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Mandate_Surge } } remove_dynamic_modifier = { modifier = LYY_Mandate_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Mandate_Slump } } remove_dynamic_modifier = { modifier = LYY_Mandate_Slump } }
+				clr_country_flag = LYY_Mandate_Surge_At
+				clr_country_flag = LYY_Mandate_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = LYY-Port-Index }
+		if = {
+			limit = { check_variable = { LYY-Port-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = LYY_Port_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Port_Slump } } remove_dynamic_modifier = { modifier = LYY_Port_Slump } }
+				add_dynamic_modifier = { modifier = LYY_Port_Surge }
+				clr_country_flag = LYY_Port_Slump_At
+				set_country_flag = LYY_Port_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { LYY-Port-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = LYY_Port_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Port_Surge } } remove_dynamic_modifier = { modifier = LYY_Port_Surge } }
+				add_dynamic_modifier = { modifier = LYY_Port_Slump }
+				clr_country_flag = LYY_Port_Surge_At
+				set_country_flag = LYY_Port_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = LYY_Port_Surge_At
+						has_country_flag = LYY_Port_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Port_Surge } } remove_dynamic_modifier = { modifier = LYY_Port_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Port_Slump } } remove_dynamic_modifier = { modifier = LYY_Port_Slump } }
+				clr_country_flag = LYY_Port_Surge_At
+				clr_country_flag = LYY_Port_Slump_At
 			}
 		}
 	}
@@ -7081,50 +7351,80 @@ LYY_Law_Tier_5_Set = {
 	set_country_flag = LYY_Law_Tier_5_At
 }
 LYY_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	LYY_None = yes
 	if = {
-		limit = {
-			has_variable = LYY-Law-Index
-			has_variable = LYY-Wealth-Index
-		}
+		limit = { has_variable = LYY-Wealth-Index }
 		if = {
-			limit = { check_variable = { LYY-Wealth-Index > 60 } check_variable = { LYY-Law-Index > 60 } }
+			limit = { check_variable = { LYY-Wealth-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = LYY_Combo_Twin_High_At } }
-				LYY_Combo_Twin_High_Set = yes
+				limit = { NOT = { has_country_flag = LYY_Wealth_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Wealth_Slump } } remove_dynamic_modifier = { modifier = LYY_Wealth_Slump } }
+				add_dynamic_modifier = { modifier = LYY_Wealth_Surge }
+				clr_country_flag = LYY_Wealth_Slump_At
+				set_country_flag = LYY_Wealth_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { LYY-Wealth-Index < 40 } check_variable = { LYY-Law-Index < 40 } }
+			limit = { check_variable = { LYY-Wealth-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = LYY_Combo_Twin_Low_At } }
-				LYY_Combo_Twin_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { LYY-Wealth-Index > 60 } check_variable = { LYY-Law-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = LYY_Combo_A_High_At } }
-				LYY_Combo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { LYY-Wealth-Index < 40 } check_variable = { LYY-Law-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = LYY_Combo_B_High_At } }
-				LYY_Combo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = LYY_Wealth_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Wealth_Surge } } remove_dynamic_modifier = { modifier = LYY_Wealth_Surge } }
+				add_dynamic_modifier = { modifier = LYY_Wealth_Slump }
+				clr_country_flag = LYY_Wealth_Surge_At
+				set_country_flag = LYY_Wealth_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = LYY_Combo_Twin_High_At
-						has_country_flag = LYY_Combo_Twin_Low_At
-						has_country_flag = LYY_Combo_A_High_At
-						has_country_flag = LYY_Combo_B_High_At
+						has_country_flag = LYY_Wealth_Surge_At
+						has_country_flag = LYY_Wealth_Slump_At
 					}
 				}
-				LYY_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Wealth_Surge } } remove_dynamic_modifier = { modifier = LYY_Wealth_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Wealth_Slump } } remove_dynamic_modifier = { modifier = LYY_Wealth_Slump } }
+				clr_country_flag = LYY_Wealth_Surge_At
+				clr_country_flag = LYY_Wealth_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = LYY-Law-Index }
+		if = {
+			limit = { check_variable = { LYY-Law-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = LYY_Law_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Law_Slump } } remove_dynamic_modifier = { modifier = LYY_Law_Slump } }
+				add_dynamic_modifier = { modifier = LYY_Law_Surge }
+				clr_country_flag = LYY_Law_Slump_At
+				set_country_flag = LYY_Law_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { LYY-Law-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = LYY_Law_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Law_Surge } } remove_dynamic_modifier = { modifier = LYY_Law_Surge } }
+				add_dynamic_modifier = { modifier = LYY_Law_Slump }
+				clr_country_flag = LYY_Law_Surge_At
+				set_country_flag = LYY_Law_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = LYY_Law_Surge_At
+						has_country_flag = LYY_Law_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Law_Surge } } remove_dynamic_modifier = { modifier = LYY_Law_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = LYY_Law_Slump } } remove_dynamic_modifier = { modifier = LYY_Law_Slump } }
+				clr_country_flag = LYY_Law_Surge_At
+				clr_country_flag = LYY_Law_Slump_At
 			}
 		}
 	}
@@ -7629,50 +7929,80 @@ KQP_World_Tier_5_Set = {
 	set_country_flag = KQP_World_Tier_5_At
 }
 KQPPW_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	KQPPW_None = yes
 	if = {
-		limit = {
-			has_variable = KQP-Renew-Index
-			has_variable = KQP-World-Index
-		}
+		limit = { has_variable = KQP-Renew-Index }
 		if = {
-			limit = { check_variable = { KQP-Renew-Index > 60 } check_variable = { KQP-World-Index > 60 } }
+			limit = { check_variable = { KQP-Renew-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = KQP_PWCombo_Both_High_At } }
-				KQP_PWCombo_Both_High_Set = yes
+				limit = { NOT = { has_country_flag = KQP_Renew_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_Renew_Slump } } remove_dynamic_modifier = { modifier = KQP_Renew_Slump } }
+				add_dynamic_modifier = { modifier = KQP_Renew_Surge }
+				clr_country_flag = KQP_Renew_Slump_At
+				set_country_flag = KQP_Renew_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { KQP-Renew-Index < 40 } check_variable = { KQP-World-Index < 40 } }
+			limit = { check_variable = { KQP-Renew-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = KQP_PWCombo_Both_Low_At } }
-				KQP_PWCombo_Both_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { KQP-Renew-Index > 60 } check_variable = { KQP-World-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = KQP_PWCombo_A_High_At } }
-				KQP_PWCombo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { KQP-Renew-Index < 40 } check_variable = { KQP-World-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = KQP_PWCombo_B_High_At } }
-				KQP_PWCombo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = KQP_Renew_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_Renew_Surge } } remove_dynamic_modifier = { modifier = KQP_Renew_Surge } }
+				add_dynamic_modifier = { modifier = KQP_Renew_Slump }
+				clr_country_flag = KQP_Renew_Surge_At
+				set_country_flag = KQP_Renew_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = KQP_PWCombo_Both_High_At
-						has_country_flag = KQP_PWCombo_Both_Low_At
-						has_country_flag = KQP_PWCombo_A_High_At
-						has_country_flag = KQP_PWCombo_B_High_At
+						has_country_flag = KQP_Renew_Surge_At
+						has_country_flag = KQP_Renew_Slump_At
 					}
 				}
-				KQPPW_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_Renew_Surge } } remove_dynamic_modifier = { modifier = KQP_Renew_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_Renew_Slump } } remove_dynamic_modifier = { modifier = KQP_Renew_Slump } }
+				clr_country_flag = KQP_Renew_Surge_At
+				clr_country_flag = KQP_Renew_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = KQP-World-Index }
+		if = {
+			limit = { check_variable = { KQP-World-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = KQP_World_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_World_Slump } } remove_dynamic_modifier = { modifier = KQP_World_Slump } }
+				add_dynamic_modifier = { modifier = KQP_World_Surge }
+				clr_country_flag = KQP_World_Slump_At
+				set_country_flag = KQP_World_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { KQP-World-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = KQP_World_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_World_Surge } } remove_dynamic_modifier = { modifier = KQP_World_Surge } }
+				add_dynamic_modifier = { modifier = KQP_World_Slump }
+				clr_country_flag = KQP_World_Surge_At
+				set_country_flag = KQP_World_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = KQP_World_Surge_At
+						has_country_flag = KQP_World_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_World_Surge } } remove_dynamic_modifier = { modifier = KQP_World_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_World_Slump } } remove_dynamic_modifier = { modifier = KQP_World_Slump } }
+				clr_country_flag = KQP_World_Surge_At
+				clr_country_flag = KQP_World_Slump_At
 			}
 		}
 	}
@@ -8177,50 +8507,80 @@ KQP_Inertia_Tier_5_Set = {
 	set_country_flag = KQP_Inertia_Tier_5_At
 }
 KQP_RF_Combo = {
+	# 单轴独立机制（2026-12-24 重构）：四象限交叉共振已停用。
+	# 效果只由各单轴数值决定：保留各自五档档位修正，另加各轴独立的极盛(>75)/衰敝(<25)态势。
+	KQP_None = yes
 	if = {
-		limit = {
-			has_variable = KQP-Inertia-Index
-			has_variable = KQP-Reform-Index
-		}
+		limit = { has_variable = KQP-Reform-Index }
 		if = {
-			limit = { check_variable = { KQP-Reform-Index > 60 } check_variable = { KQP-Inertia-Index > 60 } }
+			limit = { check_variable = { KQP-Reform-Index > 75 } }
 			if = {
-				limit = { NOT = { has_country_flag = KQP_Combo_Twin_High_At } }
-				KQP_Combo_Twin_High_Set = yes
+				limit = { NOT = { has_country_flag = KQP_Reform_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_Reform_Slump } } remove_dynamic_modifier = { modifier = KQP_Reform_Slump } }
+				add_dynamic_modifier = { modifier = KQP_Reform_Surge }
+				clr_country_flag = KQP_Reform_Slump_At
+				set_country_flag = KQP_Reform_Surge_At
 			}
 		}
 		else_if = {
-			limit = { check_variable = { KQP-Reform-Index < 40 } check_variable = { KQP-Inertia-Index < 40 } }
+			limit = { check_variable = { KQP-Reform-Index < 25 } }
 			if = {
-				limit = { NOT = { has_country_flag = KQP_Combo_Twin_Low_At } }
-				KQP_Combo_Twin_Low_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { KQP-Reform-Index > 60 } check_variable = { KQP-Inertia-Index < 40 } }
-			if = {
-				limit = { NOT = { has_country_flag = KQP_Combo_A_High_At } }
-				KQP_Combo_A_High_Set = yes
-			}
-		}
-		else_if = {
-			limit = { check_variable = { KQP-Reform-Index < 40 } check_variable = { KQP-Inertia-Index > 60 } }
-			if = {
-				limit = { NOT = { has_country_flag = KQP_Combo_B_High_At } }
-				KQP_Combo_B_High_Set = yes
+				limit = { NOT = { has_country_flag = KQP_Reform_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_Reform_Surge } } remove_dynamic_modifier = { modifier = KQP_Reform_Surge } }
+				add_dynamic_modifier = { modifier = KQP_Reform_Slump }
+				clr_country_flag = KQP_Reform_Surge_At
+				set_country_flag = KQP_Reform_Slump_At
 			}
 		}
 		else = {
 			if = {
 				limit = {
 					OR = {
-						has_country_flag = KQP_Combo_Twin_High_At
-						has_country_flag = KQP_Combo_Twin_Low_At
-						has_country_flag = KQP_Combo_A_High_At
-						has_country_flag = KQP_Combo_B_High_At
+						has_country_flag = KQP_Reform_Surge_At
+						has_country_flag = KQP_Reform_Slump_At
 					}
 				}
-				KQP_None = yes
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_Reform_Surge } } remove_dynamic_modifier = { modifier = KQP_Reform_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_Reform_Slump } } remove_dynamic_modifier = { modifier = KQP_Reform_Slump } }
+				clr_country_flag = KQP_Reform_Surge_At
+				clr_country_flag = KQP_Reform_Slump_At
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = KQP-Inertia-Index }
+		if = {
+			limit = { check_variable = { KQP-Inertia-Index > 75 } }
+			if = {
+				limit = { NOT = { has_country_flag = KQP_Inertia_Surge_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_Inertia_Slump } } remove_dynamic_modifier = { modifier = KQP_Inertia_Slump } }
+				add_dynamic_modifier = { modifier = KQP_Inertia_Surge }
+				clr_country_flag = KQP_Inertia_Slump_At
+				set_country_flag = KQP_Inertia_Surge_At
+			}
+		}
+		else_if = {
+			limit = { check_variable = { KQP-Inertia-Index < 25 } }
+			if = {
+				limit = { NOT = { has_country_flag = KQP_Inertia_Slump_At } }
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_Inertia_Surge } } remove_dynamic_modifier = { modifier = KQP_Inertia_Surge } }
+				add_dynamic_modifier = { modifier = KQP_Inertia_Slump }
+				clr_country_flag = KQP_Inertia_Surge_At
+				set_country_flag = KQP_Inertia_Slump_At
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = KQP_Inertia_Surge_At
+						has_country_flag = KQP_Inertia_Slump_At
+					}
+				}
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_Inertia_Surge } } remove_dynamic_modifier = { modifier = KQP_Inertia_Surge } }
+				if = { limit = { has_dynamic_modifier = { modifier = KQP_Inertia_Slump } } remove_dynamic_modifier = { modifier = KQP_Inertia_Slump } }
+				clr_country_flag = KQP_Inertia_Surge_At
+				clr_country_flag = KQP_Inertia_Slump_At
 			}
 		}
 	}
