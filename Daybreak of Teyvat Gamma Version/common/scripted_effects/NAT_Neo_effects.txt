@@ -28,8 +28,6 @@ NAT_Abyss_Sync = {
 
 		clr_country_flag = NAT_ABY_T7
 
-
-
 		if = {
 
 			limit = { check_variable = { NAT-ABY-Index > 100 } }
@@ -102,8 +100,6 @@ NAT_Grace_Sync = {
 		clr_country_flag = NAT_MVK_T6
 
 		clr_country_flag = NAT_MVK_T7
-
-
 
 		if = {
 
@@ -335,89 +331,7 @@ NAT_Anance_Add_3 = {
 	add_to_variable = { var = NAT-Anance-Index value = 3 }
 }
 
-# ==============================================================
-# 四、月度结算（深渊侵蚀度）
-#       挂载点：common/on_actions/DOT_NAT_on_actions.txt 的 on_monthly_NAT
-# ==============================================================
-
-NAT_ABY_Monthly_Tick = {
-	# —— 4.1 自然漂移（档位越高涨得越快）——
-	if = {
-		limit = { check_variable = { NAT-ABY-Index > 100 } }
-		add_to_variable = { var = NAT-ABY-Index value = 5 }
-	}
-	else_if = {
-		limit = { check_variable = { NAT-ABY-Index > 60 } }
-		add_to_variable = { var = NAT-ABY-Index value = 3 }
-	}
-	else_if = {
-		limit = { check_variable = { NAT-ABY-Index > 30 } }
-		add_to_variable = { var = NAT-ABY-Index value = 2 }
-	}
-	else_if = {
-		limit = { check_variable = { NAT-ABY-Index > 0 } }
-		add_to_variable = { var = NAT-ABY-Index value = 1 }
-	}
-	else_if = {
-		limit = { check_variable = { NAT-ABY-Index > -60 } }
-		add_to_variable = { var = NAT-ABY-Index value = -1 }
-	}
-	else = {
-		add_to_variable = { var = NAT-ABY-Index value = -3 }
-	}
-
-	# —— 4.2 路线丙「秘源核心」：科研快，但深渊在啃噬 ——
-	if = {
-		limit = { has_idea = NAT_Secret_Source_Core }
-		add_to_variable = { var = NAT-ABY-Index value = 1 }
-	}
-
-	# —— 4.3 古龙系古名：每 3 个古名，地脉每 90 天自我修复 3 点 ——
-	if = {
-		limit = {
-			check_variable = { NAT-Anance-Index > 5 }
-			NOT = { has_country_flag = NAT_Anance_Heal_CD }
-		}
-		set_country_flag = { flag = NAT_Anance_Heal_CD days = 90 }
-		add_to_variable = { var = NAT-ABY-Index value = -3 }
-	}
-
-	# —— 4.4 燃素天网：90 天内侵蚀度不再自然上涨（用 flag 表示窗口期）——
-	if = {
-		limit = { has_country_flag = NAT_Ember_Net_Window }
-		add_to_variable = { var = NAT-ABY-Index value = -4 }
-	}
-
-	# —— 4.5 深渊之潮：侵蚀度 > 30 时滚动触发（冷却 180 天）——
-	if = {
-		limit = {
-			check_variable = { NAT-ABY-Index > 30 }
-			NOT = { has_country_flag = NAT_Abyss_Tide_CD }
-		}
-		set_country_flag = { flag = NAT_Abyss_Tide_CD days = 180 }
-		random_list = {
-			45 = {
-				country_event = { id = NAT_Event.500 days = 2 random_days = 8 }
-			}
-			55 = {
-				country_event = { id = NAT_Event.501 days = 2 random_days = 8 }
-			}
-		}
-	}
-
-	# —— 4.6 七级深渊化 —— 深渊之蚀宣战（只触发一次）——
-	if = {
-		limit = {
-			check_variable = { NAT-ABY-Index > 140 }
-			NOT = { has_country_flag = NAT_Abyss_War_Triggered }
-		}
-		NAT_Abyss_War_Trigger = yes
-	}
-
-	NAT_Abyss_Sync = yes
-}
-
-# 深渊之蚀宣战（统一入口：决议「深渊侵蚀中」主动引爆 / 侵蚀度 > 140 自动引爆）
+# 深渊之蚀宣战组合效果（当前无外部调用，保留备用）
 NAT_Abyss_War_Trigger = {
 	set_country_flag = NAT_Abyss_War_Triggered
 	every_owned_state = {
@@ -430,81 +344,7 @@ NAT_Abyss_War_Trigger = {
 	NAT_Abyss_Sync = yes
 }
 
-# ==============================================================
-# 五、月度结算（火神的恩情 / 部族）
-# ==============================================================
-
-NAT_GRACE_Monthly_Tick = {
-	# —— 5.1 自然漂移 ——
-	if = {
-		limit = { check_variable = { MVK-Prestige-Index > 109 } }
-		add_to_variable = { var = MVK-Prestige-Index value = 1 }
-	}
-	else_if = {
-		limit = { check_variable = { MVK-Prestige-Index > 79 } }
-		add_to_variable = { var = MVK-Prestige-Index value = 2 }
-	}
-	else_if = {
-		limit = { check_variable = { MVK-Prestige-Index > 59 } }
-		add_to_variable = { var = MVK-Prestige-Index value = 2 }
-	}
-	else_if = {
-		limit = { check_variable = { MVK-Prestige-Index > 44 } }
-		add_to_variable = { var = MVK-Prestige-Index value = 1 }
-	}
-	else_if = {
-		limit = { check_variable = { MVK-Prestige-Index > 29 } }
-		add_to_variable = { var = MVK-Prestige-Index value = 0 }
-	}
-	else_if = {
-		limit = { check_variable = { MVK-Prestige-Index > 14 } }
-		add_to_variable = { var = MVK-Prestige-Index value = -1 }
-	}
-	else = {
-		add_to_variable = { var = MVK-Prestige-Index value = -2 }
-	}
-
-	# —— 5.2 部族离心（恩情 < 30）：随机一族拒绝输诚 ——
-	if = {
-		limit = {
-			check_variable = { MVK-Prestige-Index < 30 }
-			NOT = { has_country_flag = NAT_Tribe_Strain_CD }
-		}
-		set_country_flag = { flag = NAT_Tribe_Strain_CD days = 90 }
-		random_list = {
-			35 = { country_event = { id = NAT_Event.150 days = 3 random_days = 10 } }
-			65 = { }
-		}
-	}
-
-	# —— 5.3 部族叛乱（恩情 < 15）——
-	if = {
-		limit = {
-			check_variable = { MVK-Prestige-Index < 15 }
-			has_country_flag = NAT_Tribe_Strain_Active
-			NOT = { has_country_flag = NAT_Tribe_Revolt_CD }
-		}
-		set_country_flag = { flag = NAT_Tribe_Revolt_CD days = 120 }
-		random_list = {
-			45 = { country_event = { id = NAT_Event.160 days = 3 random_days = 10 } }
-			55 = { }
-		}
-	}
-
-	# —— 5.4 六盟崩解宣战（恩情 <= 0 且已有部族在闹）——
-	if = {
-		limit = {
-			check_variable = { MVK-Prestige-Index < 1 }
-			has_country_flag = NAT_Tribe_Strain_Active
-			NOT = { has_country_flag = NAT_Covenant_Collapse_Done }
-		}
-		NAT_Covenant_Collapse = yes
-	}
-
-	NAT_Grace_Sync = yes
-}
-
-# 六盟崩解：全部脱离的部族组成联军向纳塔宣战
+# 六盟崩解（当前无外部调用，保留备用；仅设旗标并触发事件 170，不含宣战）
 NAT_Covenant_Collapse = {
 	set_country_flag = NAT_Covenant_Collapse_Done
 	country_event = { id = NAT_Event.170 days = 1 }
@@ -538,15 +378,6 @@ NAT_Annex_Reward = {
 	NAT_Abyss_Add_5 = yes
 	NAT_Grace_Add_8 = yes
 	add_to_variable = { var = NAT-Annexed-Count value = 1 }
-}
-
-# ==============================================================
-# 七、日报同步（保证面板实时）
-# ==============================================================
-
-NAT_Daily_Display_Sync = {
-	NAT_Abyss_Sync = yes
-	NAT_Grace_Sync = yes
 }
 
 # ==============================================================
@@ -667,58 +498,6 @@ NAT_Tribe_Bless_NMN = {
 }
 
 # ==============================================================
-# 九、v3 月度追加结算
-#   燃素储备每月按路线不同消耗/产出
-#   大灵回应度每月自然回归
-#   裂隙每月带来侵蚀
-#   龙缘每月解锁机龙支援
-# ==============================================================
-
-NAT_V3_Monthly_Tick = {
-	# 燃素储备：≥ 60 则每月额外 −1 侵蚀度（燃素天网自持）
-	if = {
-		limit = { check_variable = { NAT-Phyton-Stock > 59 } }
-		add_to_variable = { var = NAT-ABY-Index value = -2 }
-	}
-	# 燃素储备见底则每月 +1 侵蚀（炉火失控）
-	else_if = {
-		limit = { check_variable = { NAT-Phyton-Stock < 10 } }
-		add_to_variable = { var = NAT-ABY-Index value = 1 }
-	}
-
-	# 大灵回应度：> 40 时古名自愈加剧
-	if = {
-		limit = { check_variable = { NAT-Spirit-Index > 39 } }
-		add_to_variable = { var = NAT-ABY-Index value = -2 }
-	}
-
-	# 未封印裂隙每月侵蚀
-	if = {
-		limit = { check_variable = { NAT-Rift-Index > 0 } }
-		add_to_variable = { var = NAT-ABY-Index value = 2 }
-	}
-
-	# 龙缘 ≥ 40：每月触发一次「龙群巡护」事件
-	if = {
-		limit = {
-			check_variable = { NAT-Dragon-Pact > 39 }
-			NOT = { has_country_flag = NAT_Dragon_Patrol_CD }
-		}
-		set_country_flag = { flag = NAT_Dragon_Patrol_CD days = 120 }
-		country_event = { id = NAT_Event.620 days = 2 random_days = 6 }
-	}
-
-	# 恩情高时龙缘缓慢自然增长（人龙共治）
-	if = {
-		limit = { check_variable = { MVK-Prestige-Index > 59 } }
-		add_to_variable = { var = NAT-Dragon-Pact value = 1 }
-	}
-
-	NAT_Abyss_Sync = yes
-	NAT_Grace_Sync = yes
-}
-
-# ==============================================================
 # 十、v3 事件/决议调用的组合效果
 # ==============================================================
 
@@ -773,7 +552,7 @@ NAT_All_Tribes_Unite = {
 	add_war_support = 0.05
 }
 
-# 火神恩情归零的最终惩罚（六盟崩解后）
+# 火神恩情归零的最终惩罚（当前无外部调用，保留备用）
 NAT_Covenant_Collapse_War = {
 	set_country_flag = NAT_Covenant_Collapse_Done
 	country_event = { id = NAT_Event.170 days = 1 }
@@ -786,7 +565,7 @@ NAT_Covenant_Collapse_War = {
 #   1. 宣战必须带**明确的战争目标**（wargoal），不允许裸 declare_war_on；
 #      否则战后和平会议拿不到任何州，赢了也是白赢。
 #   2. 每一场战争都有「战线推进 → 消耗 → 结算」三段，
-#      由 on_weekly_NAT 的 NAT_War_Weekly_Tick 驱动。
+#      原周度 tick 已删除，以下宣战与结算宏均为独立效果（当前未接线）。
 #   3. 战争状态本身要对玩家可见：新增 5 档「深渊战况」动态修正，
 #      由 NAT-War-Index 变量驱动（0 平时 / 20 骚扰 / 40 拉锯 / 60 焦土 / 80 崩溃）。
 #   4. 停战不是免费的：停战期间侵蚀度仍按月累积，玩家要主动压。
@@ -826,7 +605,7 @@ NAT_Declare_Abyss_War = {
 	NAT_Abyss_Sync = yes
 }
 
-# 六盟崩解：六个竞逐之盟组成联军，以「恢复自治」为共同目标
+# 六盟崩解宣战入口（当前无外部调用）：六个竞逐之盟以「恢复自治」为目标
 # 注意不是吞并 —— 他们要的是离开纳塔，赢了就得走
 NAT_Declare_Covenant_War = {
 	set_country_flag = NAT_Covenant_Broken
@@ -900,139 +679,14 @@ NAT_Declare_Purge_War = {
 	}
 }
 
-# --------------------------------------------------------------
-# 11.2 战线周结算（on_weekly_NAT 挂载）
-# 每周根据「当前战争状态」推进一次：拉锯 / 侵蚀加深 / 战线推进
-# --------------------------------------------------------------
-
-NAT_War_Weekly_Tick = {
-	if = {
-		limit = { has_country_flag = NAT_War_Active }
-		NAT_War_Progress = yes
-	}
-	if = {
-		limit = { NOT = { has_country_flag = NAT_War_Active } }
-		NAT_War_Ceasefire_Tick = yes
-	}
-	NAT_War_Sync = yes
-}
-
 # 战争推进：每周把「战况指数」往目标方向推
-NAT_War_Progress = {
-	# —— 目标：胜利方由「谁的战争支持更高」粗略决定 ——
-	# 纳塔在深渊战争中天然占优（主场+六族），但侵蚀度会拖后腿
-	if = {
-		limit = {
-			has_country_flag = NAT_War_vs_Abyss
-			has_war_with = ABY
-		}
-		NAT_War_Progress_Abyss = yes
-	}
-	if = {
-		limit = {
-			has_country_flag = NAT_War_vs_Covenant
-			OR = { has_war_with = NCP has_war_with = NCE has_war_with = NPS has_war_with = NSC has_war_with = NFF has_war_with = NMN }
-		}
-		NAT_War_Progress_Covenant = yes
-	}
-}
-
 # 深渊战线：侵蚀度越高，深渊推进越快；侵蚀度被压住，深渊被反推
-NAT_War_Progress_Abyss = {
-	if = {
-		limit = { check_variable = { NAT-ABY-Index > 79 } }
-		NAT_War_Advance_4 = yes
-		add_stability = -0.01
-		every_owned_state = {
-			limit = { is_core_of = NAT }
-			add_resistance = 0.01
-		}
-	}
-	else_if = {
-		limit = { check_variable = { NAT-ABY-Index > 59 } }
-		NAT_War_Advance_3 = yes
-		add_stability = -0.005
-	}
-	else_if = {
-		limit = { check_variable = { NAT-ABY-Index > 39 } }
-		NAT_War_Advance_2 = yes
-	}
-	else_if = {
-		limit = { check_variable = { NAT-ABY-Index > 19 } }
-		NAT_War_Advance_1 = yes
-	}
-	else = {
-		# 侵蚀度被压到极低 → 反推
-		NAT_War_Retreat_3 = yes
-		NAT_Abyss_Sub_2 = yes
-		add_war_support = 0.01
-	}
-}
-
 # 六盟战线：恩情越高，六盟越难打；恩情崩溃则一路溃退
-NAT_War_Progress_Covenant = {
-	if = {
-		limit = { check_variable = { MVK-Prestige-Index < 20 } }
-		NAT_War_Advance_3 = yes
-		every_owned_state = {
-			limit = { is_core_of = NAT }
-			add_resistance = 0.02
-		}
-	}
-	else_if = {
-		limit = { check_variable = { MVK-Prestige-Index < 40 } }
-		NAT_War_Advance_2 = yes
-	}
-	else_if = {
-		limit = { check_variable = { MVK-Prestige-Index < 60 } }
-		NAT_War_Advance_1 = yes
-	}
-	else = {
-		NAT_War_Retreat_2 = yes
-		add_war_support = 0.01
-	}
-}
-
 # 战况指数前进（带上限 100）
 # 说明：HOI4 的 scripted effect 不支持参数传递（无 $param$ 语法），
 #       故按步长拆成具名宏 NAT_War_Advance_N / NAT_War_Retreat_N。
-NAT_War_Advance_1 = {
-	if = { limit = { check_variable = { NAT-War-Index < 100 } } add_to_variable = { var = NAT-War-Index value = 1 } }
-	NAT_War_Crisis_Check = yes
-}
-NAT_War_Advance_2 = {
-	if = { limit = { check_variable = { NAT-War-Index < 100 } } add_to_variable = { var = NAT-War-Index value = 2 } }
-	NAT_War_Crisis_Check = yes
-}
-NAT_War_Advance_3 = {
-	if = { limit = { check_variable = { NAT-War-Index < 100 } } add_to_variable = { var = NAT-War-Index value = 3 } }
-	NAT_War_Crisis_Check = yes
-}
-NAT_War_Advance_4 = {
-	if = { limit = { check_variable = { NAT-War-Index < 100 } } add_to_variable = { var = NAT-War-Index value = 4 } }
-	NAT_War_Crisis_Check = yes
-}
-
 # 战况指数 >= 80 触发一次「总崩溃」事件（每场战争仅一次）
-NAT_War_Crisis_Check = {
-	if = {
-		limit = { check_variable = { NAT-War-Index > 80 } }
-		if = {
-			limit = { NOT = { has_country_flag = NAT_War_Crisis_Fired } }
-			set_country_flag = NAT_War_Crisis_Fired
-			country_event = { id = NAT_Event.790 days = 1 }
-		}
-	}
-}
-
 # 战况指数后退
-NAT_War_Retreat_2 = {
-	if = { limit = { check_variable = { NAT-War-Index > 2 } } add_to_variable = { var = NAT-War-Index value = -2 } }
-}
-NAT_War_Retreat_3 = {
-	if = { limit = { check_variable = { NAT-War-Index > 3 } } add_to_variable = { var = NAT-War-Index value = -3 } }
-}
-
 # --------------------------------------------------------------
 # 11.3 停战线
 # --------------------------------------------------------------
@@ -1062,15 +716,6 @@ NAT_Ceasefire = {
 }
 
 # 无战事时的月度回落：战况指数缓慢恢复（硝烟散去）
-NAT_War_Ceasefire_Tick = {
-	if = {
-		limit = { check_variable = { NAT-War-Index > 0 } }
-		NAT_War_Retreat_2 = yes
-	}
-	# 停战期间深渊仍在侵蚀
-	NAT_Abyss_Add_1 = yes
-}
-
 # --------------------------------------------------------------
 # 11.4 战争结算（由事件调用）
 # --------------------------------------------------------------
