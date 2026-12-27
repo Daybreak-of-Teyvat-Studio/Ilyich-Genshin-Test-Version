@@ -195,10 +195,11 @@ FON_debug_decision_categories = {
 		}
 		priority = 88
 	}
-	#打开或收起复兴状态分类，不修改发展值。
+	# 只开关测试项，正式复兴工程不受影响。
 	FON_debug_revival_status = {
 		allowed = {
 			OR = {
+				tag = FON
 				tag = FOD
 				tag = FOM
 				tag = HZH
@@ -211,22 +212,1069 @@ FON_debug_decision_categories = {
 		cost = 0
 		fire_only_once = no
 		complete_effect = {
-			if = {
-				limit = { has_country_flag = FON_revival_debug_panel_open }
-				clr_country_flag = FON_revival_debug_panel_open
+			custom_effect_tooltip = FON_revival_toggle_tt
+			hidden_effect = {
+				if = {
+					limit = { has_country_flag = FON_revival_debug_panel_open }
+					clr_country_flag = FON_revival_debug_panel_open
+				}
+				else = { set_country_flag = FON_revival_debug_panel_open }
 			}
-			else = { set_country_flag = FON_revival_debug_panel_open }
 		}
 		priority = 87
 	}
 
 }
 
-# 调试操作集中在读数分类，三组分别测试发展值与等级升级。
+# 枫丹复兴状态
 FON_revival_debug_decision_categories = {
+	# 确认时由决议结算政治点或消费品，倒计时结束才发放发展值。
+	FON_revival_fund_pp = {
+		icon = generic_economy
+		visible = {
+			FON_revival_has_plan = yes
+			OR = {
+				has_decision = FON_revival_fund_pp
+				AND = { FON_revival_select_payment = yes check_variable = { FON_revival_price > 0 } }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FON_revival_confirm_tt
+				FON_revival_quote_valid = yes
+				check_variable = { FON_revival_price > 0 }
+			}
+		}
+		fire_only_once = no
+		cost = ROOT.FON_revival_price
+		days_remove = var:FON_revival_duration
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_begin_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_revival_job = 21 } } }
+				custom_effect_tooltip = FON_revival_patrol_cost_tt
+			}
+			hidden_effect = { FON_revival_begin_work = yes }
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_revival_delivery_tt
+			hidden_effect = { FON_revival_finish_work = yes }
+		}
+		cancel_trigger = { FON_revival_has_plan = no }
+		cancel_effect = { hidden_effect = { FON_revival_discard_quote = yes } }
+		ai_will_do = {
+			factor = 500
+		}
+		priority = 190
+	}
+
+	FON_revival_goods_4 = {
+		icon = generic_economy
+		visible = {
+			FON_revival_has_plan = yes
+			OR = {
+				has_decision = FON_revival_goods_4
+				AND = { FON_revival_select_payment = yes check_variable = { FON_revival_goods = 4 } }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FON_revival_confirm_tt
+				FON_revival_quote_valid = yes
+				check_variable = { FON_revival_goods = 4 }
+			}
+		}
+		fire_only_once = no
+		cost = ROOT.FON_revival_surcharge
+		days_remove = var:FON_revival_duration
+		modifier = { consumer_goods_factor = 0.04 }
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_begin_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_revival_job = 21 } } }
+				custom_effect_tooltip = FON_revival_patrol_cost_tt
+			}
+			hidden_effect = { FON_revival_begin_work = yes }
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_revival_delivery_tt
+			hidden_effect = { FON_revival_finish_work = yes }
+		}
+		cancel_trigger = { FON_revival_has_plan = no }
+		cancel_effect = { hidden_effect = { FON_revival_discard_quote = yes } }
+		ai_will_do = {
+			factor = 500
+			modifier = {
+				factor = 0
+				check_variable = { FON_revival_price > 0 }
+				check_variable = { var = political_power value = FON_revival_price compare = greater_than_or_equals }
+			}
+		}
+		priority = 189
+	}
+
+	FON_revival_goods_5 = {
+		icon = generic_economy
+		visible = {
+			FON_revival_has_plan = yes
+			OR = {
+				has_decision = FON_revival_goods_5
+				AND = { FON_revival_select_payment = yes check_variable = { FON_revival_goods = 5 } }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FON_revival_confirm_tt
+				FON_revival_quote_valid = yes
+				check_variable = { FON_revival_goods = 5 }
+			}
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = var:FON_revival_duration
+		modifier = { consumer_goods_factor = 0.05 }
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_begin_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_revival_job = 21 } } }
+				custom_effect_tooltip = FON_revival_patrol_cost_tt
+			}
+			hidden_effect = { FON_revival_begin_work = yes }
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_revival_delivery_tt
+			hidden_effect = { FON_revival_finish_work = yes }
+		}
+		cancel_trigger = { FON_revival_has_plan = no }
+		cancel_effect = { hidden_effect = { FON_revival_discard_quote = yes } }
+		ai_will_do = {
+			factor = 500
+			modifier = {
+				factor = 0
+				check_variable = { FON_revival_price > 0 }
+				check_variable = { var = political_power value = FON_revival_price compare = greater_than_or_equals }
+			}
+		}
+		priority = 188
+	}
+
+	FON_revival_goods_6 = {
+		icon = generic_economy
+		visible = {
+			FON_revival_has_plan = yes
+			OR = {
+				has_decision = FON_revival_goods_6
+				AND = { FON_revival_select_payment = yes check_variable = { FON_revival_goods = 6 } }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FON_revival_confirm_tt
+				FON_revival_quote_valid = yes
+				check_variable = { FON_revival_goods = 6 }
+			}
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = var:FON_revival_duration
+		modifier = { consumer_goods_factor = 0.06 }
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_begin_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_revival_job = 21 } } }
+				custom_effect_tooltip = FON_revival_patrol_cost_tt
+			}
+			hidden_effect = { FON_revival_begin_work = yes }
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_revival_delivery_tt
+			hidden_effect = { FON_revival_finish_work = yes }
+		}
+		cancel_trigger = { FON_revival_has_plan = no }
+		cancel_effect = { hidden_effect = { FON_revival_discard_quote = yes } }
+		ai_will_do = {
+			factor = 500
+			modifier = {
+				factor = 0
+				check_variable = { FON_revival_price > 0 }
+				check_variable = { var = political_power value = FON_revival_price compare = greater_than_or_equals }
+			}
+		}
+		priority = 187
+	}
+
+	FON_revival_goods_8 = {
+		icon = generic_economy
+		visible = {
+			FON_revival_has_plan = yes
+			OR = {
+				has_decision = FON_revival_goods_8
+				AND = { FON_revival_select_payment = yes check_variable = { FON_revival_goods = 8 } }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FON_revival_confirm_tt
+				FON_revival_quote_valid = yes
+				check_variable = { FON_revival_goods = 8 }
+			}
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = var:FON_revival_duration
+		modifier = { consumer_goods_factor = 0.08 }
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_begin_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { FON_revival_job = 21 } } }
+				custom_effect_tooltip = FON_revival_patrol_cost_tt
+			}
+			hidden_effect = { FON_revival_begin_work = yes }
+		}
+		remove_effect = {
+			custom_effect_tooltip = FON_revival_delivery_tt
+			hidden_effect = { FON_revival_finish_work = yes }
+		}
+		cancel_trigger = { FON_revival_has_plan = no }
+		cancel_effect = { hidden_effect = { FON_revival_discard_quote = yes } }
+		ai_will_do = {
+			factor = 500
+			modifier = {
+				factor = 0
+				check_variable = { FON_revival_price > 0 }
+				check_variable = { var = political_power value = FON_revival_price compare = greater_than_or_equals }
+			}
+		}
+		priority = 186
+	}
+
+	FON_revival_withdraw = {
+		icon = generic_propaganda
+		visible = { FON_revival_pending = yes }
+		available = { FON_revival_pending = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_withdraw_tt
+			hidden_effect = { FON_revival_discard_quote = yes }
+		}
+		ai_will_do = {
+			factor = 500
+			modifier = {
+				factor = 0
+				FON_revival_quote_valid = yes
+				OR = {
+					check_variable = { FON_revival_goods > 0 }
+					check_variable = { var = political_power value = FON_revival_price compare = greater_than_or_equals }
+				}
+			}
+		}
+		priority = 175
+	}
+
+	# 预备金先选主项，再选另一项或放弃副项。
+	FON_revival_prioritize_industry = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_reserve_choosing = yes
+			NOT = { check_variable = { FON_revival_primary = 1 } }
+			check_variable = { FON_revival_industry_gap > 0 } check_variable = { Industry_development_var < 1500 }
+		}
+		available = { FON_revival_reserve_choosing = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { check_variable = { FON_revival_primary = 0 } }
+					set_variable = { FON_revival_primary = 1 }
+				}
+				else = { set_variable = { FON_revival_secondary = 1 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+		priority = 180
+	}
+
+	FON_revival_prioritize_agriculture = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_reserve_choosing = yes
+			NOT = { check_variable = { FON_revival_primary = 2 } }
+			check_variable = { FON_revival_agriculture_gap > 0 } check_variable = { agricultural_development_var < 1500 }
+		}
+		available = { FON_revival_reserve_choosing = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { check_variable = { FON_revival_primary = 0 } }
+					set_variable = { FON_revival_primary = 2 }
+				}
+				else = { set_variable = { FON_revival_secondary = 2 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+		priority = 180
+	}
+
+	FON_revival_prioritize_research = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_reserve_choosing = yes
+			NOT = { check_variable = { FON_revival_primary = 3 } }
+			check_variable = { FON_revival_research_gap > 0 } check_variable = { Research_development_var < 1500 }
+		}
+		available = { FON_revival_reserve_choosing = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { check_variable = { FON_revival_primary = 0 } }
+					set_variable = { FON_revival_primary = 3 }
+				}
+				else = { set_variable = { FON_revival_secondary = 3 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+		priority = 180
+	}
+
+	FON_revival_prioritize_army = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_reserve_choosing = yes
+			NOT = { check_variable = { FON_revival_primary = 4 } }
+			check_variable = { FON_revival_army_gap > 0 } check_variable = { Army_development_var < 1500 }
+		}
+		available = { FON_revival_reserve_choosing = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { check_variable = { FON_revival_primary = 0 } }
+					set_variable = { FON_revival_primary = 4 }
+				}
+				else = { set_variable = { FON_revival_secondary = 4 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+		priority = 180
+	}
+
+	FON_revival_prioritize_control = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_reserve_choosing = yes
+			NOT = { check_variable = { FON_revival_primary = 5 } }
+			check_variable = { FON_revival_control_gap > 0 } check_variable = { Government_Control_development_var < 1600 }
+		}
+		available = { FON_revival_reserve_choosing = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { check_variable = { FON_revival_primary = 0 } }
+					set_variable = { FON_revival_primary = 5 }
+				}
+				else = { set_variable = { FON_revival_secondary = 5 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+		priority = 180
+	}
+
+	FON_revival_waive = {
+		icon = generic_propaganda
+		visible = { FON_revival_reserve_choosing = yes check_variable = { FON_revival_primary > 0 } }
+		available = { FON_revival_reserve_choosing = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = { hidden_effect = { set_variable = { FON_revival_secondary = -1 } } }
+		ai_will_do = { factor = 0 }
+		priority = 179
+	}
+
+	# 项目只登记意向。在本栏确认开工或撤回，已开工的同类方案不再列出。
+	FON_revival_orders = {
+		icon = generic_economy
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_orders_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 1 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = Industry_development_var value = 1500 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 1 }
+				set_variable = { FON_revival_price = 35 }
+				set_variable = { FON_revival_goods = 5 }
+				set_variable = { FON_revival_duration = 90 }
+			}
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				check_variable = { FON_revival_priority > 0 }
+				NOT = { check_variable = { FON_revival_priority = 1 } }
+			}
+			modifier = {
+				factor = 0
+				NOT = { OR = { check_variable = { FON_revival_industry_gap > 0 } check_variable = { FON_revival_agriculture_gap > 0 } } }
+			}
+		}
+		priority = 160
+	}
+
+	FON_revival_grain = {
+		icon = generic_economy
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_grain_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 2 } check_variable = { FON_revival_job = 14 } check_variable = { FON_revival_job = 15 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = agricultural_development_var value = 1500 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 2 }
+				set_variable = { FON_revival_price = 25 }
+				set_variable = { FON_revival_goods = 4 }
+				set_variable = { FON_revival_duration = 90 }
+				set_variable = { FON_revival_surcharge = 0 }
+			}
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				check_variable = { FON_revival_priority > 0 }
+				NOT = { check_variable = { FON_revival_priority = 2 } }
+			}
+			modifier = {
+				factor = 0
+				NOT = { OR = { check_variable = { FON_revival_agriculture_gap > 0 } check_variable = { FON_revival_research_gap > 0 } } }
+			}
+		}
+		priority = 155
+	}
+
+	FON_revival_workshop = {
+		icon = generic_research
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_workshop_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 3 } check_variable = { FON_revival_job = 11 } check_variable = { FON_revival_job = 19 } check_variable = { FON_revival_job = 20 } check_variable = { FON_revival_job = 22 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = Research_development_var value = 1500 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 3 }
+				set_variable = { FON_revival_price = 35 }
+				set_variable = { FON_revival_goods = 5 }
+				set_variable = { FON_revival_duration = 90 }
+			}
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				check_variable = { FON_revival_priority > 0 }
+				NOT = { check_variable = { FON_revival_priority = 3 } }
+			}
+			modifier = {
+				factor = 0
+				NOT = { OR = { check_variable = { FON_revival_research_gap > 0 } check_variable = { FON_revival_army_gap > 0 } } }
+			}
+		}
+		priority = 150
+	}
+
+	FON_revival_watch = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_watch_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 4 } check_variable = { FON_revival_job = 13 } check_variable = { FON_revival_job = 21 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = Army_development_var value = 1500 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 4 }
+				set_variable = { FON_revival_price = 30 }
+				set_variable = { FON_revival_goods = 5 }
+				set_variable = { FON_revival_duration = 90 }
+			}
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				check_variable = { FON_revival_priority > 0 }
+				NOT = { check_variable = { FON_revival_priority = 4 } }
+			}
+			modifier = {
+				factor = 0
+				NOT = { OR = { check_variable = { FON_revival_army_gap > 0 } check_variable = { FON_revival_control_gap > 0 } } }
+			}
+		}
+		priority = 145
+	}
+
+	FON_revival_licenses = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_licenses_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 5 } check_variable = { FON_revival_job = 12 } check_variable = { FON_revival_job = 16 } check_variable = { FON_revival_job = 17 } check_variable = { FON_revival_job = 18 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = Government_Control_development_var value = 1600 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 5 }
+				set_variable = { FON_revival_price = 25 }
+				set_variable = { FON_revival_goods = 4 }
+				set_variable = { FON_revival_duration = 90 }
+				set_variable = { FON_revival_surcharge = 0 }
+			}
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				check_variable = { FON_revival_priority > 0 }
+				NOT = { check_variable = { FON_revival_priority = 5 } }
+			}
+			modifier = {
+				factor = 0
+				NOT = { OR = { check_variable = { FON_revival_control_gap > 0 } check_variable = { FON_revival_industry_gap > 0 } } }
+			}
+		}
+		priority = 140
+	}
+
+	# 本国方案与标准工程共用名额，按实际国策开放。
+	FON_revival_aquabus = {
+		icon = generic_research
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_aquabus_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 3 } check_variable = { FON_revival_job = 11 } check_variable = { FON_revival_job = 19 } check_variable = { FON_revival_job = 20 } check_variable = { FON_revival_job = 22 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+			NOT = { political_power < 40 }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = Research_development_var value = 1500 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 11 }
+				set_variable = { FON_revival_price = 40 }
+				set_variable = { FON_revival_goods = 0 }
+				set_variable = { FON_revival_duration = 60 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		priority = 149
+	}
+
+	FON_revival_court = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_court_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 5 } check_variable = { FON_revival_job = 12 } check_variable = { FON_revival_job = 16 } check_variable = { FON_revival_job = 17 } check_variable = { FON_revival_job = 18 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+			NOT = { political_power < 25 }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = Government_Control_development_var value = 1600 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 12 }
+				set_variable = { FON_revival_price = 25 }
+				set_variable = { FON_revival_goods = 0 }
+				set_variable = { FON_revival_duration = 90 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		priority = 139
+	}
+
+	FON_revival_bonds = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_bonds_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 4 } check_variable = { FON_revival_job = 13 } check_variable = { FON_revival_job = 21 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = Army_development_var value = 1500 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 13 }
+				set_variable = { FON_revival_price = 0 }
+				set_variable = { FON_revival_goods = 8 }
+				set_variable = { FON_revival_duration = 60 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		priority = 144
+	}
+
+	FON_revival_cooperative = {
+		icon = generic_economy
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_cooperative_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 2 } check_variable = { FON_revival_job = 14 } check_variable = { FON_revival_job = 15 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = agricultural_development_var value = 1500 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 14 }
+				set_variable = { FON_revival_price = 25 }
+				set_variable = { FON_revival_goods = 4 }
+				set_variable = { FON_revival_duration = 90 }
+				set_variable = { FON_revival_surcharge = 0 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		priority = 154
+	}
+
+	FON_revival_militia = {
+		icon = generic_economy
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_militia_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 2 } check_variable = { FON_revival_job = 14 } check_variable = { FON_revival_job = 15 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+			NOT = { political_power < 10 }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = agricultural_development_var value = 1500 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 15 }
+				set_variable = { FON_revival_price = 35 }
+				set_variable = { FON_revival_goods = 4 }
+				set_variable = { FON_revival_duration = 90 }
+				set_variable = { FON_revival_surcharge = 10 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		priority = 154
+	}
+
+	FON_revival_council = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_council_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 5 } check_variable = { FON_revival_job = 12 } check_variable = { FON_revival_job = 16 } check_variable = { FON_revival_job = 17 } check_variable = { FON_revival_job = 18 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = Government_Control_development_var value = 1600 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 16 }
+				set_variable = { FON_revival_price = 25 }
+				set_variable = { FON_revival_goods = 4 }
+				set_variable = { FON_revival_duration = 90 }
+				set_variable = { FON_revival_surcharge = 0 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		priority = 139
+	}
+
+	FON_revival_protector = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_protector_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 5 } check_variable = { FON_revival_job = 12 } check_variable = { FON_revival_job = 16 } check_variable = { FON_revival_job = 17 } check_variable = { FON_revival_job = 18 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = Government_Control_development_var value = 1600 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 17 }
+				set_variable = { FON_revival_price = 25 }
+				set_variable = { FON_revival_goods = 4 }
+				set_variable = { FON_revival_duration = 90 }
+				set_variable = { FON_revival_surcharge = 0 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		priority = 139
+	}
+
+	FON_revival_guard = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_guard_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 5 } check_variable = { FON_revival_job = 12 } check_variable = { FON_revival_job = 16 } check_variable = { FON_revival_job = 17 } check_variable = { FON_revival_job = 18 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = Government_Control_development_var value = 1600 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 18 }
+				set_variable = { FON_revival_price = 25 }
+				set_variable = { FON_revival_goods = 4 }
+				set_variable = { FON_revival_duration = 90 }
+				set_variable = { FON_revival_surcharge = 0 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		priority = 139
+	}
+
+	FON_revival_north = {
+		icon = generic_research
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_north_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 3 } check_variable = { FON_revival_job = 11 } check_variable = { FON_revival_job = 19 } check_variable = { FON_revival_job = 20 } check_variable = { FON_revival_job = 22 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = Research_development_var value = 1500 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 19 }
+				set_variable = { FON_revival_price = 0 }
+				set_variable = { FON_revival_goods = 6 }
+				set_variable = { FON_revival_duration = 60 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		priority = 149
+	}
+
+	FON_revival_independent = {
+		icon = generic_research
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_independent_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 3 } check_variable = { FON_revival_job = 11 } check_variable = { FON_revival_job = 19 } check_variable = { FON_revival_job = 20 } check_variable = { FON_revival_job = 22 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = Research_development_var value = 1500 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 20 }
+				set_variable = { FON_revival_price = 35 }
+				set_variable = { FON_revival_goods = 5 }
+				set_variable = { FON_revival_duration = 90 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		priority = 149
+	}
+
+	FON_revival_patrol = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_patrol_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 4 } check_variable = { FON_revival_job = 13 } check_variable = { FON_revival_job = 21 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+			NOT = { political_power < 15 }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			if = {
+				limit = { hidden_trigger = { check_variable = { var = Army_development_var value = 1500 compare = greater_than_or_equals } } }
+				custom_effect_tooltip = FON_revival_overflow_tt
+			}
+			hidden_effect = {
+				set_variable = { FON_revival_job = 21 }
+				set_variable = { FON_revival_price = 15 }
+				set_variable = { FON_revival_goods = 0 }
+				set_variable = { FON_revival_duration = 90 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		priority = 144
+	}
+
+	# 预备金和对外整合工程也占用施工位。
+	FON_revival_reserve = {
+		icon = generic_propaganda
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_reserve_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 8 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+			NOT = { political_power < 30 }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			hidden_effect = {
+				set_variable = { FON_revival_job = 8 }
+				set_variable = { FON_revival_price = 30 }
+				set_variable = { FON_revival_goods = 0 }
+				set_variable = { FON_revival_duration = 60 }
+				FON_revival_choose_reserve = yes
+			}
+		}
+		ai_will_do = {
+			factor = 120
+			modifier = {
+				factor = 0
+				check_variable = { FON_revival_priority > 0 }
+			}
+		}
+		priority = 125
+	}
+
+	FON_revival_customs = {
+		icon = generic_economy
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_customs_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 6 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+			NOT = { political_power < 40 }
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			hidden_effect = {
+				set_variable = { FON_revival_job = 6 }
+				set_variable = { FON_revival_price = 40 }
+				set_variable = { FON_revival_goods = 0 }
+				set_variable = { FON_revival_duration = 60 }
+			}
+		}
+		ai_will_do = {
+			factor = 60
+			modifier = {
+				factor = 0
+				check_variable = { FON_revival_largest_gap > 0 }
+			}
+		}
+		priority = 135
+	}
+
+	FON_revival_credit = {
+		icon = generic_economy
+		visible = {
+			FON_revival_has_plan = yes
+			FON_revival_credit_eligible = yes
+			FON_revival_pending = no
+			NOT = { OR = { check_variable = { FON_revival_job = 7 } } }
+		}
+		available = {
+			FON_revival_can_choose = yes
+		}
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = FON_revival_propose_tt
+			hidden_effect = {
+				set_variable = { FON_revival_job = 7 }
+				set_variable = { FON_revival_price = 0 }
+				set_variable = { FON_revival_goods = 6 }
+				set_variable = { FON_revival_duration = 60 }
+			}
+		}
+		ai_will_do = {
+			factor = 60
+			modifier = {
+				factor = 0
+				check_variable = { FON_revival_largest_gap > 0 }
+			}
+		}
+		priority = 130
+	}
+
+	# 五个测试项必须同时开启调试模式和本栏开关。
 	FON_revival_debug_economy_100 = {
 		icon = generic_economy
-		visible = { is_debug = yes }
+		visible = { FON_revival_debug_visible = yes }
+		available = { FON_revival_debug_visible = yes }
+		ai_will_do = { factor = 0 }
 		cost = 0
 		fire_only_once = no
 		complete_effect = {
@@ -237,7 +1285,9 @@ FON_revival_debug_decision_categories = {
 	}
 	FON_revival_debug_knowledge_100 = {
 		icon = generic_research
-		visible = { is_debug = yes }
+		visible = { FON_revival_debug_visible = yes }
+		available = { FON_revival_debug_visible = yes }
+		ai_will_do = { factor = 0 }
 		cost = 0
 		fire_only_once = no
 		complete_effect = {
@@ -248,7 +1298,9 @@ FON_revival_debug_decision_categories = {
 	}
 	FON_revival_debug_governance_100 = {
 		icon = generic_propaganda
-		visible = { is_debug = yes }
+		visible = { FON_revival_debug_visible = yes }
+		available = { FON_revival_debug_visible = yes }
+		ai_will_do = { factor = 0 }
 		cost = 0
 		fire_only_once = no
 		complete_effect = {
@@ -259,14 +1311,18 @@ FON_revival_debug_decision_categories = {
 	}
 	FON_revival_debug_all_100 = {
 		icon = generic_propaganda
-		visible = { is_debug = yes }
+		visible = { FON_revival_debug_visible = yes }
+		available = { FON_revival_debug_visible = yes }
+		ai_will_do = { factor = 0 }
 		cost = 0
 		fire_only_once = no
 		complete_effect = { FON_revival_debug_add_100 = yes }
 	}
 	FON_revival_debug_all_1500 = {
 		icon = generic_propaganda
-		visible = { is_debug = yes }
+		visible = { FON_revival_debug_visible = yes }
+		available = { FON_revival_debug_visible = yes }
+		ai_will_do = { factor = 0 }
 		cost = 0
 		fire_only_once = no
 		complete_effect = { FON_revival_debug_add_1500 = yes }

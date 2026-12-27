@@ -395,6 +395,9 @@ focus_tree = {
         prerequisite = {
             focus = HZH_ghost_under_water
         }
+        mutually_exclusive = {
+            focus = HZH_attack_fortress
+        }
         relative_position_id = HZH_ghost_under_water
         completion_reward = {
             add_to_variable = { HZH_civil_war_1_modifier_terrain_penalty_reduction = 0.25 }
@@ -427,6 +430,9 @@ focus_tree = {
         }
         prerequisite = {
             focus = HZH_ghost_under_water
+        }
+        mutually_exclusive = {
+            focus = HZH_deep_depth
         }
         relative_position_id = HZH_ghost_under_water
         completion_reward = {
@@ -461,8 +467,6 @@ focus_tree = {
         }
         prerequisite = {
             focus = HZH_deep_depth
-        }
-        prerequisite = {
             focus = HZH_attack_fortress
         }
         relative_position_id = HZH_ghost_under_water
@@ -706,8 +710,6 @@ focus_tree = {
         }
         prerequisite = {
             focus = HZH_attract_Rosula
-        }
-        prerequisite = {
             focus = HZH_attack_Rosula
         }
         relative_position_id = HZH_Snezhnaya_coming
@@ -1033,8 +1035,8 @@ focus_tree = {
     # 唯厄月可知晓
     focus = {
         id = HZH_Balemoon_Know
-        x = 2
-        y = 1
+        x = 0
+        y = 2
         cost = 3
         icon = GFX_goal_FON_Conch_Madeleine  # [修复] 原 icon = GFX_goal_HZH_Balemoon_Know 无对应 sprite；改用 GFX_goal_unknown（其 _shine 变体存在于原版，同时消除 Missing icon / Missing icon shine）
         continue_if_invalid = no
@@ -1048,7 +1050,10 @@ focus_tree = {
             factor = 10
         }
         prerequisite = {
-            focus = HZH_Agony_Repaid
+            focus = HZH_Strength_Defend
+        }
+        prerequisite = {
+            focus = HZH_Invitation_Beheading
         }
         relative_position_id = HZH_Agony_Repaid
         completion_reward = {
@@ -1066,8 +1071,8 @@ focus_tree = {
     # 斩首之邀
     focus = {
         id = HZH_Invitation_Beheading
-        x = 0
-        y = 2
+        x = 2
+        y = 1
         cost = 3
         icon = GFX_goal_FON_Cool_Afternoon_Tea_Break  # [修复] 原 icon = GFX_goal_HZH_Invitation_Beheading 无对应 sprite；改用 GFX_goal_unknown（其 _shine 变体存在于原版，同时消除 Missing icon / Missing icon shine）
         continue_if_invalid = no
@@ -1081,10 +1086,7 @@ focus_tree = {
             factor = 10
         }
         prerequisite = {
-            focus = HZH_Strength_Defend
-        }
-        prerequisite = {
-            focus = HZH_Balemoon_Know
+            focus = HZH_Agony_Repaid
         }
         relative_position_id = HZH_Agony_Repaid
         completion_reward = {
@@ -1123,7 +1125,7 @@ focus_tree = {
             focus = HZH_Sophisticated_Synergy
         }
         prerequisite = {
-            focus = HZH_Invitation_Beheading
+            focus = HZH_Balemoon_Know
         }
         relative_position_id = HZH_Snezhnaya_coming
         completion_reward = {
@@ -1195,6 +1197,17 @@ focus_tree = {
                     HZH_economic_modifier_tooltip2
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_agriculture90_industry70_tt
+				hidden_effect = {
+					set_temp_variable = { agricultural_development_add_var = 90 }
+					agricultural_development_add = yes
+					set_temp_variable = { Industry_development_add_var = 70 }
+					Industry_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -1227,6 +1240,15 @@ focus_tree = {
                     add_idea = HZH_economic_modifier_tooltip3
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_scale80_tt
+				hidden_effect = {
+					set_temp_variable = { Country_Scale_development_add_var = 80 }
+					Country_Scale_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -1261,6 +1283,20 @@ focus_tree = {
                     add_idea = HZH_economic_modifier_tooltip4
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_agriculture110_tt
+				if = {
+					limit = { hidden_trigger = { FON_revival_accelerated = yes } }
+					custom_effect_tooltip = FON_revival_growth_agriculture8_tt
+					hidden_effect = { add_to_variable = { FON_revival_agriculture_bonus = 8 } }
+				}
+				hidden_effect = {
+					set_temp_variable = { agricultural_development_add_var = 110 }
+					agricultural_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -1295,6 +1331,20 @@ focus_tree = {
                     add_idea = HZH_economic_modifier_tooltip5
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_industry200_tt
+				if = {
+					limit = { hidden_trigger = { FON_revival_accelerated = yes } }
+					custom_effect_tooltip = FON_revival_growth_industry10_tt
+					hidden_effect = { add_to_variable = { FON_revival_industry_bonus = 10 } }
+				}
+				hidden_effect = {
+					set_temp_variable = { Industry_development_add_var = 200 }
+					Industry_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -1333,6 +1383,20 @@ focus_tree = {
                     add_idea = HZH_economic_modifier_tooltip6
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_research180_tt
+				if = {
+					limit = { hidden_trigger = { FON_revival_accelerated = yes } }
+					custom_effect_tooltip = FON_revival_growth_research10_tt
+					hidden_effect = { add_to_variable = { FON_revival_research_bonus = 10 } }
+				}
+				hidden_effect = {
+					set_temp_variable = { Research_development_add_var = 180 }
+					Research_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -1366,6 +1430,15 @@ focus_tree = {
                     add_idea = HZH_economic_modifier_tooltip7
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_research90_tt
+				hidden_effect = {
+					set_temp_variable = { Research_development_add_var = 90 }
+					Research_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -1399,6 +1472,15 @@ focus_tree = {
                     add_idea = HZH_economic_modifier_tooltip8
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_control80_tt
+				hidden_effect = {
+					set_temp_variable = { Government_Control_development_add_var = 80 }
+					Government_Control_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -1432,6 +1514,15 @@ focus_tree = {
                     add_idea = HZH_economic_modifier_tooltip9
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_industry70_tt
+				hidden_effect = {
+					set_temp_variable = { Industry_development_add_var = 70 }
+					Industry_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -1465,6 +1556,15 @@ focus_tree = {
                     add_idea = HZH_economic_modifier_tooltip10
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_agriculture120_tt
+				hidden_effect = {
+					set_temp_variable = { agricultural_development_add_var = 120 }
+					agricultural_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -1497,6 +1597,15 @@ focus_tree = {
                     add_idea = HZH_economic_modifier_tooltip11
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_control60_tt
+				hidden_effect = {
+					set_temp_variable = { Government_Control_development_add_var = 60 }
+					Government_Control_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -1531,6 +1640,15 @@ focus_tree = {
                     add_idea = HZH_economic_modifier_tooltip12
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_control70_tt
+				hidden_effect = {
+					set_temp_variable = { Government_Control_development_add_var = 70 }
+					Government_Control_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -1630,6 +1748,20 @@ focus_tree = {
                     HZH_military_modifier_tooltip2
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_army100_tt
+				if = {
+					limit = { hidden_trigger = { FON_revival_accelerated = yes } }
+					custom_effect_tooltip = FON_revival_growth_army8_tt
+					hidden_effect = { add_to_variable = { FON_revival_army_bonus = 8 } }
+				}
+				hidden_effect = {
+					set_temp_variable = { Army_development_add_var = 100 }
+					Army_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -1797,6 +1929,15 @@ focus_tree = {
                     add_idea = HZH_military_modifier_tooltip6
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_army160_tt
+				hidden_effect = {
+					set_temp_variable = { Army_development_add_var = 160 }
+					Army_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -2085,6 +2226,20 @@ focus_tree = {
             add_political_power = 100
             add_command_power = 20
             promote_character = HZH_Liney
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_control100_tt
+				if = {
+					limit = { hidden_trigger = { FON_revival_accelerated = yes } }
+					custom_effect_tooltip = FON_revival_growth_control6_tt
+					hidden_effect = { add_to_variable = { FON_revival_control_bonus = 6 } }
+				}
+				hidden_effect = {
+					set_temp_variable = { Government_Control_development_add_var = 100 }
+					Government_Control_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -2156,6 +2311,15 @@ focus_tree = {
                     add_idea = HZH_political_modifier_tooltip3
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_army100_tt
+				hidden_effect = {
+					set_temp_variable = { Army_development_add_var = 100 }
+					Army_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -2321,6 +2485,15 @@ focus_tree = {
                     add_idea = HZH_political_modifier_tooltip7
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_army100_tt
+				hidden_effect = {
+					set_temp_variable = { Army_development_add_var = 100 }
+					Army_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -2435,10 +2608,9 @@ focus_tree = {
         }
         prerequisite = {
             focus = HZH_Arlecchino_duty
-        }
-        prerequisite = {
             focus = HZH_Peruere_wish
         }
+           
         relative_position_id = HZH_Father_Fontaine
         completion_reward = {
             add_to_variable = { HZH_political_modifier_conscription_factor = -0.05 }
@@ -2450,6 +2622,15 @@ focus_tree = {
                     add_idea = HZH_political_modifier_tooltip8
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_control100_tt
+				hidden_effect = {
+					set_temp_variable = { Government_Control_development_add_var = 100 }
+					Government_Control_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -2517,6 +2698,15 @@ focus_tree = {
                     add_idea = HZH_political_modifier_tooltip10
                 }
             }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_research70_tt
+				hidden_effect = {
+					set_temp_variable = { Research_development_add_var = 70 }
+					Research_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 
@@ -2573,12 +2763,10 @@ focus_tree = {
         }
         prerequisite = {
             focus = HZH_Arlecchino_warning
+            focus = HZH_lesson_save_life
         }
         prerequisite = {
             focus = HZH_liquidate_sin
-        }
-        prerequisite = {
-            focus = HZH_lesson_save_life
         }
         relative_position_id = HZH_Father_Fontaine
         completion_reward = {
@@ -2625,6 +2813,17 @@ focus_tree = {
             mio:FON_aichi_organization = { add_mio_size = 1 add_mio_funds = 600 }
             mio:FON_hailu_shipyard_organization = { add_mio_size = 1 add_mio_funds = 600 }
             mio:FON_roudeng_naval_arsenal_organization = { add_mio_size = 1 add_mio_funds = 600 }
+			if = {
+				limit = { hidden_trigger = { FON_revival_has_plan = yes } }
+				custom_effect_tooltip = FON_revival_gain_scale240_control100_tt
+				hidden_effect = {
+					set_temp_variable = { Country_Scale_development_add_var = 240 }
+					Country_Scale_development_add = yes
+					set_temp_variable = { Government_Control_development_add_var = 100 }
+					Government_Control_development_add = yes
+					FON_revival_review = yes
+				}
+			}
         }
     }
 

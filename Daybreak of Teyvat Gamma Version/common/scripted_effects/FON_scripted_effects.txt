@@ -1289,16 +1289,20 @@ FON_cw_extra_pbf_transport_select_effect = {
 	}
 }
 
-# FON 下属试点：数值变化后，按现有六项门槛重查等级。
+# 调试加点后，按实际精神重查六项等级。
 FON_revival_recheck = {
 	if = {
-		limit = { OR = { tag = FOD tag = FOM tag = HZH tag = PBF } }
+		limit = { OR = { tag = FON FON_is_civil_war_participant_trigger = yes } }
 		Industry_improve = yes
 		agricultural_improve = yes
 		Army_improve = yes
 		Research_improve = yes
 		Government_Control_improve = yes
 		Country_Scale_improve = yes
+		if = {
+			limit = { FON_revival_has_plan = yes }
+			FON_revival_review = yes
+		}
 	}
 }
 
@@ -1326,5 +1330,599 @@ FON_revival_debug_add_1500 = {
 		add_to_variable = { Government_Control_development_var = 1500 }
 		add_to_variable = { Country_Scale_development_var = 1500 }
 		FON_revival_recheck = yes
+	}
+}
+
+# 军事胜利和常规危机结束各走本国入口。统一及读档都不重开。
+FON_revival_start = {
+	if = {
+		limit = {
+			NOT = { has_variable = FON_revival_months }
+			OR = {
+				FON_revival_regular_route = yes
+				FON_is_civil_war_participant_trigger = yes
+			}
+		}
+		# 开局无领土的阵营可能未经过全局初始化，只补缺失的月增。
+		if = {
+			limit = { NOT = { has_variable = Industry_development_monthly_effect } }
+			set_variable = { Industry_development_monthly_effect = 20 }
+		}
+		if = {
+			limit = { NOT = { has_variable = agricultural_development_monthly_effect } }
+			set_variable = { agricultural_development_monthly_effect = 20 }
+		}
+		if = {
+			limit = { NOT = { has_variable = Research_development_monthly_effect } }
+			set_variable = { Research_development_monthly_effect = 20 }
+		}
+		if = {
+			limit = { NOT = { has_variable = Army_development_monthly_effect } }
+			set_variable = { Army_development_monthly_effect = 20 }
+		}
+		if = {
+			limit = { NOT = { has_variable = Government_Control_development_monthly_effect } }
+			set_variable = { Government_Control_development_monthly_effect = 20 }
+		}
+		if = {
+			limit = { NOT = { has_variable = Country_Scale_development_monthly_effect } }
+			set_variable = { Country_Scale_development_monthly_effect = 20 }
+		}
+		set_variable = { FON_revival_months = 0 }
+		set_variable = { FON_revival_industry_bonus = 14 }
+		set_variable = { FON_revival_agriculture_bonus = 14 }
+		set_variable = { FON_revival_research_bonus = 14 }
+		set_variable = { FON_revival_army_bonus = 14 }
+		set_variable = { FON_revival_control_bonus = 16 }
+		FON_revival_forecast = yes
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = FON_revival.1 }
+		}
+	}
+}
+
+# 只按现值和净月增估算。最大缺口用于预备金，未竣工项目另排优先级。
+FON_revival_forecast = {
+	set_temp_variable = { FON_revival_remaining = 24 }
+	subtract_from_temp_variable = { FON_revival_remaining = FON_revival_months }
+	set_variable = { FON_revival_largest_gap = 0 }
+	set_temp_variable = { FON_revival_open_gap = 0 }
+	set_variable = { FON_revival_shortfall = 0 }
+	set_variable = { FON_revival_priority = 0 }
+	set_variable = { FON_revival_industry_net = Industry_development_monthly_effect }
+	add_to_variable = { FON_revival_industry_net = modifier@Industry_development_monthly_modifier }
+	add_to_variable = { FON_revival_industry_net = FON_revival_industry_bonus }
+	set_temp_variable = { FON_revival_projection = FON_revival_industry_net }
+	multiply_temp_variable = { FON_revival_projection = FON_revival_remaining }
+	set_variable = { FON_revival_industry_gap = 1500 }
+	subtract_from_variable = { FON_revival_industry_gap = Industry_development_var }
+	subtract_from_variable = { FON_revival_industry_gap = FON_revival_projection }
+	clamp_variable = { var = FON_revival_industry_gap min = 0 }
+	if = {
+		limit = { check_variable = { FON_revival_industry_gap > FON_revival_largest_gap } }
+		set_variable = { FON_revival_largest_gap = FON_revival_industry_gap }
+		set_variable = { FON_revival_shortfall = 1 }
+	}
+	if = {
+		limit = {
+			NOT = { is_in_array = { FON_revival_finished = 1 } }
+			check_variable = { FON_revival_industry_gap > FON_revival_open_gap }
+		}
+		set_temp_variable = { FON_revival_open_gap = FON_revival_industry_gap }
+		set_variable = { FON_revival_priority = 1 }
+	}
+
+	set_variable = { FON_revival_agriculture_net = agricultural_development_monthly_effect }
+	add_to_variable = { FON_revival_agriculture_net = modifier@agricultural_development_monthly_modifier }
+	add_to_variable = { FON_revival_agriculture_net = FON_revival_agriculture_bonus }
+	set_temp_variable = { FON_revival_projection = FON_revival_agriculture_net }
+	multiply_temp_variable = { FON_revival_projection = FON_revival_remaining }
+	set_variable = { FON_revival_agriculture_gap = 1500 }
+	subtract_from_variable = { FON_revival_agriculture_gap = agricultural_development_var }
+	subtract_from_variable = { FON_revival_agriculture_gap = FON_revival_projection }
+	clamp_variable = { var = FON_revival_agriculture_gap min = 0 }
+	if = {
+		limit = { check_variable = { FON_revival_agriculture_gap > FON_revival_largest_gap } }
+		set_variable = { FON_revival_largest_gap = FON_revival_agriculture_gap }
+		set_variable = { FON_revival_shortfall = 2 }
+	}
+	if = {
+		limit = {
+			NOT = { is_in_array = { FON_revival_finished = 2 } }
+			check_variable = { FON_revival_agriculture_gap > FON_revival_open_gap }
+		}
+		set_temp_variable = { FON_revival_open_gap = FON_revival_agriculture_gap }
+		set_variable = { FON_revival_priority = 2 }
+	}
+
+	set_variable = { FON_revival_research_net = Research_development_monthly_effect }
+	add_to_variable = { FON_revival_research_net = modifier@Research_development_monthly_modifier }
+	add_to_variable = { FON_revival_research_net = FON_revival_research_bonus }
+	set_temp_variable = { FON_revival_projection = FON_revival_research_net }
+	multiply_temp_variable = { FON_revival_projection = FON_revival_remaining }
+	set_variable = { FON_revival_research_gap = 1500 }
+	subtract_from_variable = { FON_revival_research_gap = Research_development_var }
+	subtract_from_variable = { FON_revival_research_gap = FON_revival_projection }
+	clamp_variable = { var = FON_revival_research_gap min = 0 }
+	if = {
+		limit = { check_variable = { FON_revival_research_gap > FON_revival_largest_gap } }
+		set_variable = { FON_revival_largest_gap = FON_revival_research_gap }
+		set_variable = { FON_revival_shortfall = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { is_in_array = { FON_revival_finished = 3 } }
+			check_variable = { FON_revival_research_gap > FON_revival_open_gap }
+		}
+		set_temp_variable = { FON_revival_open_gap = FON_revival_research_gap }
+		set_variable = { FON_revival_priority = 3 }
+	}
+
+	set_variable = { FON_revival_army_net = Army_development_monthly_effect }
+	add_to_variable = { FON_revival_army_net = modifier@Army_development_monthly_modifier }
+	add_to_variable = { FON_revival_army_net = FON_revival_army_bonus }
+	set_temp_variable = { FON_revival_projection = FON_revival_army_net }
+	multiply_temp_variable = { FON_revival_projection = FON_revival_remaining }
+	set_variable = { FON_revival_army_gap = 1500 }
+	subtract_from_variable = { FON_revival_army_gap = Army_development_var }
+	subtract_from_variable = { FON_revival_army_gap = FON_revival_projection }
+	clamp_variable = { var = FON_revival_army_gap min = 0 }
+	if = {
+		limit = { check_variable = { FON_revival_army_gap > FON_revival_largest_gap } }
+		set_variable = { FON_revival_largest_gap = FON_revival_army_gap }
+		set_variable = { FON_revival_shortfall = 4 }
+	}
+	if = {
+		limit = {
+			NOT = { is_in_array = { FON_revival_finished = 4 } }
+			check_variable = { FON_revival_army_gap > FON_revival_open_gap }
+		}
+		set_temp_variable = { FON_revival_open_gap = FON_revival_army_gap }
+		set_variable = { FON_revival_priority = 4 }
+	}
+
+	set_variable = { FON_revival_control_net = Government_Control_development_monthly_effect }
+	add_to_variable = { FON_revival_control_net = modifier@Government_Control_development_monthly_modifier }
+	add_to_variable = { FON_revival_control_net = FON_revival_control_bonus }
+	set_temp_variable = { FON_revival_projection = FON_revival_control_net }
+	multiply_temp_variable = { FON_revival_projection = FON_revival_remaining }
+	set_variable = { FON_revival_control_gap = 1600 }
+	subtract_from_variable = { FON_revival_control_gap = Government_Control_development_var }
+	subtract_from_variable = { FON_revival_control_gap = FON_revival_projection }
+	clamp_variable = { var = FON_revival_control_gap min = 0 }
+	if = {
+		limit = { check_variable = { FON_revival_control_gap > FON_revival_largest_gap } }
+		set_variable = { FON_revival_largest_gap = FON_revival_control_gap }
+		set_variable = { FON_revival_shortfall = 5 }
+	}
+	if = {
+		limit = {
+			NOT = { is_in_array = { FON_revival_finished = 5 } }
+			check_variable = { FON_revival_control_gap > FON_revival_open_gap }
+		}
+		set_temp_variable = { FON_revival_open_gap = FON_revival_control_gap }
+		set_variable = { FON_revival_priority = 5 }
+	}
+
+	set_variable = { FON_revival_scale_net = Country_Scale_development_monthly_effect }
+	add_to_variable = { FON_revival_scale_net = modifier@Country_Scale_development_monthly_modifier }
+	if = {
+		limit = { tag = PBF }
+		set_variable = { FON_revival_support_after = PBF_Our_approval_rating }
+		subtract_from_variable = { FON_revival_support_after = 10 }
+	}
+}
+
+FON_revival_review = {
+	FON_revival_forecast = yes
+	if = {
+		limit = {
+			NOT = { has_country_flag = FON_revival_achieved }
+			FON_revival_unified = yes
+			FON_revival_levels_met = yes
+		}
+		# 仅记录首次结算，后续工程和进阶规模不重复弹窗。
+		set_country_flag = FON_revival_achieved
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = FON_revival.2 }
+		}
+	}
+}
+
+# 在通用发展月结后追加当月增量。先发完第 24 份，再撤去计划和国策加速。
+FON_revival_monthly = {
+	if = {
+		limit = { FON_revival_accelerated = yes }
+		set_temp_variable = { Industry_development_add_var = FON_revival_industry_bonus }
+		Industry_development_add = yes
+		set_temp_variable = { agricultural_development_add_var = FON_revival_agriculture_bonus }
+		agricultural_development_add = yes
+		set_temp_variable = { Research_development_add_var = FON_revival_research_bonus }
+		Research_development_add = yes
+		set_temp_variable = { Army_development_add_var = FON_revival_army_bonus }
+		Army_development_add = yes
+		set_temp_variable = { Government_Control_development_add_var = FON_revival_control_bonus }
+		Government_Control_development_add = yes
+		add_to_variable = { FON_revival_months = 1 }
+		if = {
+			limit = { check_variable = { FON_revival_months = 48 } }
+			set_variable = { FON_revival_industry_bonus = 0 }
+			set_variable = { FON_revival_agriculture_bonus = 0 }
+			set_variable = { FON_revival_research_bonus = 0 }
+			set_variable = { FON_revival_army_bonus = 0 }
+			set_variable = { FON_revival_control_bonus = 0 }
+		}
+	}
+	FON_revival_review = yes
+	if = {
+		limit = {
+			is_ai = no
+			check_variable = { FON_revival_months = 48 }
+			NOT = { has_country_flag = FON_revival_achieved }
+		}
+		country_event = { id = FON_revival.3 }
+	}
+}
+
+# 只清本次选择，不动完工记录或月结进度。
+FON_revival_discard_quote = {
+	clear_variable = FON_revival_job
+	clear_variable = FON_revival_price
+	clear_variable = FON_revival_goods
+	clear_variable = FON_revival_duration
+	clear_variable = FON_revival_surcharge
+	clear_variable = FON_revival_primary
+	clear_variable = FON_revival_secondary
+}
+
+# 国家消失时直接移除付费决议，停止消费品支出，不执行竣工效果。
+FON_revival_close_account = {
+	set_variable = { FON_revival_months = -1 }
+	if = {
+		limit = { has_decision = FON_revival_fund_pp }
+		remove_decision = FON_revival_fund_pp
+	}
+	if = {
+		limit = { has_decision = FON_revival_goods_4 }
+		remove_decision = FON_revival_goods_4
+	}
+	if = {
+		limit = { has_decision = FON_revival_goods_5 }
+		remove_decision = FON_revival_goods_5
+	}
+	if = {
+		limit = { has_decision = FON_revival_goods_6 }
+		remove_decision = FON_revival_goods_6
+	}
+	if = {
+		limit = { has_decision = FON_revival_goods_8 }
+		remove_decision = FON_revival_goods_8
+	}
+	FON_revival_discard_quote = yes
+}
+
+# 北线中断后按自主试制交付，恢复外交也不改回去。
+FON_revival_check_supplies = {
+	if = {
+		limit = {
+			check_variable = { FON_revival_job = 19 }
+			FON_revival_building = yes
+			FON_revival_north_available = no
+		}
+		set_variable = { FON_revival_job = 22 }
+	}
+}
+
+# 政治点由决议扣，刺玫会另在开工时支付支持度。
+FON_revival_begin_work = {
+	if = {
+		limit = { check_variable = { FON_revival_job = 21 } }
+		subtract_from_variable = { PBF_Our_approval_rating = 10 }
+		FON_revival_forecast = yes
+	}
+}
+
+FON_revival_apply_primary = {
+	if = {
+		limit = { check_variable = { FON_revival_primary = 1 } }
+		set_temp_variable = { Industry_development_add_var = 300 }
+		Industry_development_add = yes
+	}
+	else_if = {
+		limit = { check_variable = { FON_revival_primary = 2 } }
+		set_temp_variable = { agricultural_development_add_var = 300 }
+		agricultural_development_add = yes
+	}
+	else_if = {
+		limit = { check_variable = { FON_revival_primary = 3 } }
+		set_temp_variable = { Research_development_add_var = 300 }
+		Research_development_add = yes
+	}
+	else_if = {
+		limit = { check_variable = { FON_revival_primary = 4 } }
+		set_temp_variable = { Army_development_add_var = 300 }
+		Army_development_add = yes
+	}
+	else_if = {
+		limit = { check_variable = { FON_revival_primary = 5 } }
+		set_temp_variable = { Government_Control_development_add_var = 300 }
+		Government_Control_development_add = yes
+	}
+}
+
+FON_revival_apply_secondary = {
+	if = {
+		limit = { check_variable = { FON_revival_secondary = 1 } }
+		set_temp_variable = { Industry_development_add_var = 120 }
+		Industry_development_add = yes
+	}
+	else_if = {
+		limit = { check_variable = { FON_revival_secondary = 2 } }
+		set_temp_variable = { agricultural_development_add_var = 120 }
+		agricultural_development_add = yes
+	}
+	else_if = {
+		limit = { check_variable = { FON_revival_secondary = 3 } }
+		set_temp_variable = { Research_development_add_var = 120 }
+		Research_development_add = yes
+	}
+	else_if = {
+		limit = { check_variable = { FON_revival_secondary = 4 } }
+		set_temp_variable = { Army_development_add_var = 120 }
+		Army_development_add = yes
+	}
+	else_if = {
+		limit = { check_variable = { FON_revival_secondary = 5 } }
+		set_temp_variable = { Government_Control_development_add_var = 120 }
+		Government_Control_development_add = yes
+	}
+}
+
+# 主项按工、农、科、军、政共用五个名额。进阶与预备金另记，统一不重置。
+FON_revival_finish_work = {
+	if = {
+		limit = { FON_revival_has_plan = yes has_variable = FON_revival_job }
+		# 恢复机件与农具订单
+		if = {
+			limit = { check_variable = { FON_revival_job = 1 } NOT = { is_in_array = { FON_revival_finished = 1 } } }
+			set_temp_variable = { Industry_development_add_var = 300 }
+			Industry_development_add = yes
+			set_temp_variable = { agricultural_development_add_var = 120 }
+			agricultural_development_add = yes
+			add_to_array = { FON_revival_finished = 1 }
+		}
+		# 建立粮种与检疫站
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 2 } NOT = { is_in_array = { FON_revival_finished = 2 } } }
+			set_temp_variable = { agricultural_development_add_var = 300 }
+			agricultural_development_add = yes
+			set_temp_variable = { Research_development_add_var = 120 }
+			Research_development_add = yes
+			add_to_array = { FON_revival_finished = 2 }
+		}
+		# 恢复科学院试制车间
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 3 } NOT = { is_in_array = { FON_revival_finished = 3 } } }
+			set_temp_variable = { Research_development_add_var = 300 }
+			Research_development_add = yes
+			set_temp_variable = { Army_development_add_var = 120 }
+			Army_development_add = yes
+			add_to_array = { FON_revival_finished = 3 }
+		}
+		# 整编地方守备队
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 4 } NOT = { is_in_array = { FON_revival_finished = 4 } } }
+			set_temp_variable = { Army_development_add_var = 300 }
+			Army_development_add = yes
+			set_temp_variable = { Government_Control_development_add_var = 120 }
+			Government_Control_development_add = yes
+			add_to_array = { FON_revival_finished = 4 }
+		}
+		# 统一执照和工厂登记
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 5 } NOT = { is_in_array = { FON_revival_finished = 5 } } }
+			set_temp_variable = { Government_Control_development_add_var = 300 }
+			Government_Control_development_add = yes
+			set_temp_variable = { Industry_development_add_var = 120 }
+			Industry_development_add = yes
+			add_to_array = { FON_revival_finished = 5 }
+		}
+		# 巡轨船试验线
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 11 } NOT = { is_in_array = { FON_revival_finished = 3 } } }
+			set_temp_variable = { Research_development_add_var = 240 }
+			Research_development_add = yes
+			set_temp_variable = { Army_development_add_var = 120 }
+			Army_development_add = yes
+			set_temp_variable = { Industry_development_add_var = 60 }
+			Industry_development_add = yes
+			add_to_array = { FON_revival_finished = 3 }
+		}
+		# 新法典下的巡回法庭
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 12 } NOT = { is_in_array = { FON_revival_finished = 5 } } }
+			set_temp_variable = { Government_Control_development_add_var = 180 }
+			Government_Control_development_add = yes
+			set_temp_variable = { Industry_development_add_var = 120 }
+			Industry_development_add = yes
+			set_temp_variable = { Army_development_add_var = 120 }
+			Army_development_add = yes
+			add_to_array = { FON_revival_finished = 5 }
+		}
+		# 皇家军工债券
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 13 } NOT = { is_in_array = { FON_revival_finished = 4 } } }
+			set_temp_variable = { Army_development_add_var = 240 }
+			Army_development_add = yes
+			set_temp_variable = { Government_Control_development_add_var = 120 }
+			Government_Control_development_add = yes
+			set_temp_variable = { Industry_development_add_var = 60 }
+			Industry_development_add = yes
+			add_to_array = { FON_revival_finished = 4 }
+		}
+		# 合作社分粮 · 支援工厂
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 14 } NOT = { is_in_array = { FON_revival_finished = 2 } } }
+			set_temp_variable = { agricultural_development_add_var = 260 }
+			agricultural_development_add = yes
+			set_temp_variable = { Research_development_add_var = 120 }
+			Research_development_add = yes
+			set_temp_variable = { Industry_development_add_var = 40 }
+			Industry_development_add = yes
+			add_to_array = { FON_revival_finished = 2 }
+		}
+		# 合作社分粮 · 支援民兵
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 15 } NOT = { is_in_array = { FON_revival_finished = 2 } } }
+			set_temp_variable = { agricultural_development_add_var = 260 }
+			agricultural_development_add = yes
+			set_temp_variable = { Research_development_add_var = 120 }
+			Research_development_add = yes
+			set_temp_variable = { Army_development_add_var = 40 }
+			Army_development_add = yes
+			add_to_array = { FON_revival_finished = 2 }
+		}
+		# 先锋议会 · 技师登记
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 16 } NOT = { is_in_array = { FON_revival_finished = 5 } } }
+			set_temp_variable = { Government_Control_development_add_var = 220 }
+			Government_Control_development_add = yes
+			set_temp_variable = { Industry_development_add_var = 120 }
+			Industry_development_add = yes
+			set_temp_variable = { Research_development_add_var = 80 }
+			Research_development_add = yes
+			add_to_array = { FON_revival_finished = 5 }
+		}
+		# 护国公爵 · 后备役登记
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 17 } NOT = { is_in_array = { FON_revival_finished = 5 } } }
+			set_temp_variable = { Government_Control_development_add_var = 220 }
+			Government_Control_development_add = yes
+			set_temp_variable = { Industry_development_add_var = 120 }
+			Industry_development_add = yes
+			set_temp_variable = { Army_development_add_var = 80 }
+			Army_development_add = yes
+			add_to_array = { FON_revival_finished = 5 }
+		}
+		# 革命卫队 · 工厂登记
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 18 } NOT = { is_in_array = { FON_revival_finished = 5 } } }
+			set_temp_variable = { Government_Control_development_add_var = 220 }
+			Government_Control_development_add = yes
+			set_temp_variable = { Industry_development_add_var = 200 }
+			Industry_development_add = yes
+			add_to_array = { FON_revival_finished = 5 }
+		}
+		# 北线仪器
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 19 } FON_revival_north_available = yes NOT = { is_in_array = { FON_revival_finished = 3 } } }
+			set_temp_variable = { Research_development_add_var = 340 }
+			Research_development_add = yes
+			set_temp_variable = { Army_development_add_var = 80 }
+			Army_development_add = yes
+			add_to_array = { FON_revival_finished = 3 }
+		}
+		# 自主试制
+		else_if = {
+			limit = { OR = { check_variable = { FON_revival_job = 20 } check_variable = { FON_revival_job = 22 } check_variable = { FON_revival_job = 19 } } NOT = { is_in_array = { FON_revival_finished = 3 } } }
+			set_temp_variable = { Research_development_add_var = 240 }
+			Research_development_add = yes
+			set_temp_variable = { Army_development_add_var = 180 }
+			Army_development_add = yes
+			add_to_array = { FON_revival_finished = 3 }
+		}
+		# 刺玫会巡护
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 21 } NOT = { is_in_array = { FON_revival_finished = 4 } } }
+			set_temp_variable = { Army_development_add_var = 300 }
+			Army_development_add = yes
+			set_temp_variable = { Government_Control_development_add_var = 60 }
+			Government_Control_development_add = yes
+			set_temp_variable = { agricultural_development_add_var = 60 }
+			agricultural_development_add = yes
+			add_to_array = { FON_revival_finished = 4 }
+		}
+		# 调拨预备金
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 8 } NOT = { is_in_array = { FON_revival_supplements = 8 } } }
+			FON_revival_apply_primary = yes
+			FON_revival_apply_secondary = yes
+			add_to_array = { FON_revival_supplements = 8 }
+		}
+		# 重开全境关税与航运结算
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 6 } NOT = { is_in_array = { FON_revival_supplements = 6 } } }
+			set_temp_variable = { Country_Scale_development_add_var = 360 }
+			Country_Scale_development_add = yes
+			add_to_array = { FON_revival_supplements = 6 }
+		}
+		# 恢复枫丹国际信用
+		else_if = {
+			limit = { check_variable = { FON_revival_job = 7 } NOT = { is_in_array = { FON_revival_supplements = 7 } } }
+			set_temp_variable = { Country_Scale_development_add_var = 440 }
+			Country_Scale_development_add = yes
+			add_to_array = { FON_revival_supplements = 7 }
+		}
+		FON_revival_discard_quote = yes
+		FON_revival_review = yes
+	}
+}
+
+# 自动调拨只选有缺口的两项，副项不足时可放弃。
+FON_revival_choose_reserve = {
+	set_variable = { FON_revival_primary = 0 }
+	set_variable = { FON_revival_secondary = 0 }
+	if = {
+		limit = { is_ai = yes }
+		set_variable = { FON_revival_primary = FON_revival_shortfall }
+		set_variable = { FON_revival_secondary = -1 }
+		set_temp_variable = { FON_revival_second_gap = 0 }
+		if = {
+			limit = {
+				NOT = { check_variable = { FON_revival_primary = 1 } }
+				check_variable = { FON_revival_industry_gap > 0 } check_variable = { Industry_development_var < 1500 }
+				check_variable = { FON_revival_industry_gap > FON_revival_second_gap }
+			}
+			set_variable = { FON_revival_secondary = 1 }
+			set_temp_variable = { FON_revival_second_gap = FON_revival_industry_gap }
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { FON_revival_primary = 2 } }
+				check_variable = { FON_revival_agriculture_gap > 0 } check_variable = { agricultural_development_var < 1500 }
+				check_variable = { FON_revival_agriculture_gap > FON_revival_second_gap }
+			}
+			set_variable = { FON_revival_secondary = 2 }
+			set_temp_variable = { FON_revival_second_gap = FON_revival_agriculture_gap }
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { FON_revival_primary = 3 } }
+				check_variable = { FON_revival_research_gap > 0 } check_variable = { Research_development_var < 1500 }
+				check_variable = { FON_revival_research_gap > FON_revival_second_gap }
+			}
+			set_variable = { FON_revival_secondary = 3 }
+			set_temp_variable = { FON_revival_second_gap = FON_revival_research_gap }
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { FON_revival_primary = 4 } }
+				check_variable = { FON_revival_army_gap > 0 } check_variable = { Army_development_var < 1500 }
+				check_variable = { FON_revival_army_gap > FON_revival_second_gap }
+			}
+			set_variable = { FON_revival_secondary = 4 }
+			set_temp_variable = { FON_revival_second_gap = FON_revival_army_gap }
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { FON_revival_primary = 5 } }
+				check_variable = { FON_revival_control_gap > 0 } check_variable = { Government_Control_development_var < 1600 }
+				check_variable = { FON_revival_control_gap > FON_revival_second_gap }
+			}
+			set_variable = { FON_revival_secondary = 5 }
+			set_temp_variable = { FON_revival_second_gap = FON_revival_control_gap }
+		}
 	}
 }
